@@ -1456,7 +1456,7 @@ figcaption{
 .foot-grid{ display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:clamp(26px,3vw,46px); }
 @media(max-width:900px){ .foot-grid{ grid-template-columns:1fr 1fr; } }
 @media(max-width:560px){ .foot-grid{ grid-template-columns:1fr; } }
-.foot h4{ font-family:var(--fm); font-size:.57rem; letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.45); margin:0 0 16px; font-weight:500; }
+.foot h4,.foot .foot-h{ font-family:var(--fm); font-size:.57rem; letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.45); margin:0 0 16px; font-weight:500; }
 .foot a{ color:rgba(255,255,255,.62); transition:color .25s, transform .25s var(--ease); display:block; padding:5px 0; font-size:.93rem; }
 .foot a:hover{ color:#fff; }
 /* .foot a is a more specific selector than .b, so the one button down here

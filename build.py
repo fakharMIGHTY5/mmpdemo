@@ -11,7 +11,7 @@ needs it to be.
     python3 build.py
 """
 
-import json, os, re, shutil, html
+import json, os, re, shutil, html, datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "src")
@@ -23,7 +23,7 @@ OUT = ROOT
 LEAD_ENDPOINT = "/api/lead"
 LEAD_CC = "info@moisturemasterpros.com"
 
-ASSET_V = "151"   # bump to bust the CSS/JS cache after a change
+ASSET_V = "152"   # bump to bust the CSS/JS cache after a change
 
 SITE = {
     "name": "Moisture Master Pros",
@@ -34,7 +34,38 @@ SITE = {
     "tel_href": "+14844280673",
     "url": "https://moisturemasterpros.com",
     "areas": "Greater Philadelphia Area and Northern Delaware",
+    "email": "info@moisturemasterpros.com",
 }
+
+# Pages kept out of search results and the sitemap. case-studies.html is a
+# "coming soon" placeholder: thin pages drag on the rest of the site. Remove
+# it from this set the day real case studies are published.
+NOINDEX = {"case-studies.html"}
+
+# Public profiles that describe the same business. Search engines and AI
+# assistants use these to tie the website to the Google, BBB and social
+# listings, so they all count as one entity.
+SAME_AS = [
+    "https://www.google.com/maps?cid=475303126712915291",
+    "https://www.bbb.org/us/pa/bala-cynwyd/profile/mold-remediation/moisture-master-pros-llc-0241-236084500",
+    "https://www.facebook.com/MoistureMasterProsOfficial/",
+    "https://www.instagram.com/moisturemasterpros",
+    "https://www.youtube.com/@Leaksmoldpro",
+]
+
+CREDENTIALS = [
+    "Pennsylvania Home Improvement Contractor Registration (PA161264)",
+    "Certified Commercial Mold Inspector (CCMI)",
+    "Certified Mold Remediator (CMR)",
+    "Certified Residential Mold Inspector (CCRI)",
+    "Professional Mold Inspection Institute Certification (PMII)",
+    "OSHA Construction Safety Training (30-Hour)",
+    "Thermography Certification",
+    "Water Damage Restoration Certificate",
+    "Better Business Bureau Accredited Business (A+ Rating)",
+]
+
+BUILD_DATE = datetime.date.today().isoformat()
 
 with open(os.path.join(ROOT, "content", "services.json")) as f:
     DATA = json.load(f)
@@ -75,6 +106,8 @@ def icon(name):
 # ----------------------------------------------------------------- chrome
 def head(title, desc, depth, canonical, extra="", jsonld=None):
     # index.html is served at the site root, so canonicalise it there
+    robots = ('\n<meta name="robots" content="noindex, follow">' if canonical in NOINDEX
+              else '\n<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">')
     canonical = "" if canonical == "index.html" else canonical
     ld = ""
     for block in (jsonld or []):
@@ -88,7 +121,7 @@ def head(title, desc, depth, canonical, extra="", jsonld=None):
 <meta name="tel-href" content="{SITE['tel_href']}">
 <meta name="lead-cc" content="{LEAD_CC}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)}</title>
+<title>{html.escape(title)}</title>{robots}
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{SITE['url']}/{canonical}">
 <meta property="og:title" content="{html.escape(title)}">
@@ -99,6 +132,15 @@ def head(title, desc, depth, canonical, extra="", jsonld=None):
 <link rel="icon" href="{rel(depth,'assets/ui/favicon-32.png')}" sizes="32x32">
 <link rel="apple-touch-icon" href="{rel(depth,'assets/ui/favicon-180.png')}">
 <meta property="og:image" content="{SITE['url']}/assets/ui/logo-full.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="{SITE['name']} logo">
+<meta property="og:site_name" content="{SITE['name']}">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{html.escape(title)}">
+<meta name="twitter:description" content="{html.escape(desc)}">
+<meta name="twitter:image" content="{SITE['url']}/assets/ui/logo-full.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -161,7 +203,7 @@ def foot(depth):
             '<a href="%s">%s</a>' % (rel(depth, "services/%s.html" % x["slug"]), html.escape(x["short"]))
             for x in items
         )
-    svc_html = ('<div><h4>Services</h4>%s</div><div><h4>More services</h4>%s<a href="%s">All services</a></div>'
+    svc_html = ('<div><p class="foot-h">Services</p>%s</div><div><p class="foot-h">More services</p>%s<a href="%s">All services</a></div>'
                 % (col(SERVICES[:half]), col(SERVICES[half:]), rel(depth, "services.html")))
     rest = ""
 
@@ -179,7 +221,7 @@ def foot(depth):
       </div>
       {svc_html}
       <div>
-        <h4>Company</h4>
+        <p class="foot-h">Company</p>
         {rest}<a href="{rel(depth,'case-studies.html')}">Case studies</a>
         <a href="{rel(depth,'work.html')}">Photo reports</a>
         <a href="{rel(depth,'commercial.html')}">Commercial</a>
@@ -218,20 +260,62 @@ LOCAL_BUSINESS = {
     "name": SITE["name"],
     "description": "Leak detection, mold remediation, water damage restoration, drainage, foundation and stucco remediation across Greater Philadelphia Area and Northern Delaware.",
     "url": SITE["url"],
-    "telephone": SITE["tel"],
+    "logo": SITE["url"] + "/assets/ui/logo-full.jpg",
+    "image": [SITE["url"] + "/assets/img/hero-door-welcome.jpg",
+              SITE["url"] + "/assets/img/hero-van-rowhouse.jpg"],
+    "telephone": SITE["tel_href"],
+    "email": SITE["email"],
+    "slogan": SITE["tagline"],
+    "founder": {"@type": "Person", "name": "Joshua Kent", "jobTitle": "Founder"},
+    "knowsAbout": [s["title"] for s in SERVICES],
+    "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": c} for c in CREDENTIALS],
+    "memberOf": {"@type": "Organization", "name": "Indoor Air Quality Association (IAQA)"},
+    "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Moisture, mold and water damage services",
+        "itemListElement": [
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["title"],
+             "url": "%s/services/%s.html" % (SITE["url"], s["slug"])}}
+            for s in SERVICES],
+    },
     # Only what the confirmed ZIP list actually covers. Florida is announced
     # but not staffed, so it is deliberately absent from structured data.
     "areaServed": [
-        {"@type": "City", "name": "Philadelphia", "addressRegion": "PA"},
+        {"@type": "City", "name": "Philadelphia",
+         "containedInPlace": {"@type": "State", "name": "Pennsylvania"}},
         {"@type": "State", "name": "Pennsylvania"},
         {"@type": "State", "name": "Delaware"},
     ],
+    # Address confirmed against the company's own privacy policy, the Google
+    # Business profile, the Preservation Alliance partner directory and Birdeye.
+    "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "150 Monument Road, Suite 207, Office 209",
+        "addressLocality": "Bala Cynwyd",
+        "addressRegion": "PA",
+        "postalCode": "19004",
+        "addressCountry": "US",
+    },
+    # Hours taken from the Birdeye listing. CONFIRM WITH JOSH before launch:
+    # if these are wrong, remove the block rather than guessing.
+    "openingHoursSpecification": [
+        {"@type": "OpeningHoursSpecification",
+         "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+         "opens": "06:00", "closes": "19:00"},
+    ],
     "priceRange": "$$-$$$",
     "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.8", "reviewCount": "200"},
-    "sameAs": [
-        "https://www.facebook.com/MoistureMasterProsOfficial/",
-        "https://www.instagram.com/moisturemasterpros",
-    ],
+    "sameAs": SAME_AS,
+}
+
+WEBSITE = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": SITE["url"] + "/#website",
+    "name": SITE["name"],
+    "url": SITE["url"] + "/",
+    "inLanguage": "en-US",
+    "publisher": {"@id": SITE["url"] + "/#business"},
 }
 
 
@@ -239,11 +323,13 @@ def service_schema(s):
     return {
         "@context": "https://schema.org",
         "@type": "Service",
+        "@id": "%s/services/%s.html#service" % (SITE["url"], s["slug"]),
         "name": s["title"],
         "serviceType": s["title"],
-        "description": s["blurb"],
+        "description": s.get("meta", s["blurb"]),
+        "category": CAT_LABEL[s["cat"]],
         "provider": {"@id": SITE["url"] + "/#business"},
-        "areaServed": "Greater Philadelphia Area and Northern Delaware",
+        "areaServed": LOCAL_BUSINESS["areaServed"],
         "url": "%s/services/%s.html" % (SITE["url"], s["slug"]),
     }
 
@@ -265,7 +351,7 @@ def crumb_schema(items):
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE["url"] + "/" + u}
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE["url"] + "/" + ("" if u == "index.html" else u)}
             for i, (n, u) in enumerate(items)
         ],
     }
@@ -898,7 +984,7 @@ def build_service(s):
     write(
         "services/%s.html" % s["slug"],
         title_for(s),
-        s["blurb"],
+        s.get("meta", s["blurb"]),
         body, depth=1, active="services",
         jsonld=[
             LOCAL_BUSINESS,
@@ -910,26 +996,89 @@ def build_service(s):
     )
 
 
+# ----------------------------------------------------------------- crawlers
+# Everyone is allowed. The AI crawlers are named explicitly so nobody later
+# mistakes a blanket rule for an oversight: being readable by ChatGPT,
+# Claude, Perplexity and Gemini is how the business gets recommended in them.
+ROBOTS = """User-agent: *
+Allow: /
+
+# AI search and assistant crawlers, allowed on purpose
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+Allow: /
+
+Sitemap: %s/sitemap.xml
+"""
+
+
+def llms_txt():
+    """A plain-text summary of the business for AI assistants (llmstxt.org).
+    Built from the same content as the pages, so it never drifts from them."""
+    u = SITE["url"]
+    lines = [
+        "# %s" % SITE["name"], "",
+        "> Leak detection, mold remediation, water damage restoration and moisture "
+        "repair for homes and commercial buildings across the %s. "
+        "We find the source of the water before quoting the repair." % SITE["areas"], "",
+        "- Phone: %s" % SITE["tel"],
+        "- Email: %s" % SITE["email"],
+        "- Service area: %s" % SITE["areas"],
+        "- Founder: Joshua Kent",
+        "- Paid assessments: partial (up to two areas) from $500, full property from $750, "
+        "credited against the repair if you go ahead",
+        "- Credentials: " + "; ".join(CREDENTIALS) + "; Indoor Air Quality Association corporate member",
+        "", "## How we work", "",
+        "- We will not remediate mold without finding and fixing the source of the water.",
+        "- We will not restore an interior while the building envelope is still open.",
+        "- We will not test for mold and then sell the remediation. Testing belongs with an independent company.",
+        "- We will not quote a repair we have not diagnosed.",
+        "", "## Services", "",
+    ]
+    for s in SERVICES:
+        lines.append("- [%s](%s/services/%s.html): %s" % (s["title"], u, s["slug"], s["blurb"]))
+    lines += ["", "## Key pages", "",
+              "- [Home](%s/)" % u,
+              "- [All services](%s/services.html)" % u,
+              "- [Commercial property services](%s/commercial.html): %s" % (u, SITE_CONTENT["commercial"]["lead"]),
+              "- [Our work, photo reports](%s/work.html)" % u,
+              "- [About and credentials](%s/about.html)" % u,
+              "- [Contact and FAQ](%s/contact-us.html)" % u,
+              "", "## Frequently asked questions", ""]
+    for f in SITE_CONTENT["faq"]:
+        lines.append("- %s %s" % (f["q"], f["a"]))
+    return "\n".join(lines) + "\n"
+
+
 # ----------------------------------------------------------------- run
 def main():
     PAGE_META = {
-        "index.html": ("Moisture Master Pros | Leak Detection & Mold Remediation",
-                       "We find the water, repair the damage, and prove it is dry. Leak detection, mold remediation, drainage, foundations and stucco across Greater Philadelphia Area and Northern Delaware.", ""),
-        "services.html": ("Our Services | Moisture Master Pros",
+        "index.html": ("Leak Detection & Mold Remediation, Philadelphia | MMP",
+                       "We find the water, fix the damage and prove it is dry. Leak detection, mold remediation and water damage repair across Philadelphia and Northern Delaware.", ""),
+        "services.html": ("Mold, Leak & Water Damage Services | Moisture Master Pros",
                           "Leak detection, mold remediation, water damage, French drains, sump pumps, foundation repair, air sealing, stucco and exterior repair, explained plainly.", "services"),
         "commercial.html": ("Commercial Property Services | Moisture Master Pros",
                             "Service plans, preventive maintenance and emergency readiness for property managers, facilities teams and building owners across Greater Philadelphia Area.", "commercial"),
-        "work.html": ("Our Work | Moisture Master Pros",
-                      "Real assessments, real remediation, real repairs. See what our findings, containment and rebuild work actually look like.", "work"),
-        "about.html": ("About Moisture Master Pros",
-                       "Founded by Joshua Kent. IAQA member, BBB accredited, OSHA certified. Over 2,000 properties across Greater Philadelphia Area.", "about"),
+        "work.html": ("Our Work: Leak & Mold Photo Reports | Moisture Master Pros",
+                      "Real leak detection reports, mold containment and rebuild work from Philadelphia properties. See what our findings and repairs actually look like.", "work"),
+        "about.html": ("About Moisture Master Pros | Philadelphia Mold Experts",
+                       "Founded by Joshua Kent. Certified mold inspectors and remediators, IAQA member, BBB A+ accredited. Over 2,000 properties across Greater Philadelphia.", "about"),
         "case-studies.html": ("Case Studies | Moisture Master Pros",
-                              "Real jobs written up in full: the call, the finding, the repair and what it came to. Coming soon.", "case-studies"),
+                              "Real Moisture Master Pros jobs written up in full: the call, what we found, the repair and what it came to. Philadelphia case studies coming soon.", "case-studies"),
         "leave-a-review.html": ("Leave Us a Review | Moisture Master Pros",
-                                "Review Moisture Master Pros on Google, the Better Business Bureau, Facebook or Yelp. Scan the code or tap the button.", ""),
+                                "Had work done by Moisture Master Pros? Leave us a review on Google, the Better Business Bureau, Facebook or Yelp. Scan the QR code or tap the button.", ""),
         "privacy-policy.html": ("Privacy Policy | Moisture Master Pros",
                                 "How Moisture Master Pros collects, uses, shares and protects personal information from our website, forms and advertising.", ""),
-        "contact-us.html": ("Contact Us | Moisture Master Pros",
+        "contact-us.html": ("Contact Moisture Master Pros | Philadelphia & Delaware",
                             "Send us a message, call " + SITE['tel'] + ", or read the questions people ask before they call. Greater Philadelphia Area and Northern Delaware.", "contact"),
     }
 
@@ -939,6 +1088,10 @@ def main():
             print("  ! missing src/%s, skipped" % fn)
             continue
         ld = [LOCAL_BUSINESS]
+        if fn == "index.html":
+            ld.append(WEBSITE)
+        else:
+            ld.append(crumb_schema([("Home", ""), (title.split(" | ")[0], fn)]))
         if fn == "contact-us.html":
             ld.append(faq_schema(SITE_CONTENT["faq"]))
         write(fn, title, desc, body_of(fn), depth=0, active=active, jsonld=ld)
@@ -948,13 +1101,16 @@ def main():
 
     # sitemap + robots, so the SEO work has something to crawl
     urls = "".join(
-        '  <url><loc>%s/%s</loc></url>\n' % (SITE["url"], "" if p == "index.html" else p)
-        for p in sorted(PAGES))
+        '  <url><loc>%s/%s</loc><lastmod>%s</lastmod></url>\n'
+        % (SITE["url"], "" if p == "index.html" else p, BUILD_DATE)
+        for p in sorted(PAGES) if p not in NOINDEX)
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % urls)
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
-        f.write("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE["url"])
+        f.write(ROBOTS % SITE["url"])
+    with open(os.path.join(OUT, "llms.txt"), "w") as f:
+        f.write(llms_txt())
 
     print("built %d pages" % len(PAGES))
     for p in sorted(PAGES):

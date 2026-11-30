@@ -91,7 +91,8 @@
         "stucco-remediation"
       ],
       "video": "s07",
-      "video_len": "0:15"
+      "video_len": "0:15",
+      "meta": "Leak detection in Philadelphia and Northern Delaware. We find the real source of the water with thermal imaging, moisture meters and drone survey."
     },
     {
       "slug": "french-drains",
@@ -167,7 +168,8 @@
         "water-damage"
       ],
       "video": "s13",
-      "video_len": "0:15"
+      "video_len": "0:15",
+      "meta": "French drains, regrading and exterior drainage in Greater Philadelphia. We move water away from the building before it reaches your foundation."
     },
     {
       "slug": "sump-pumps",
@@ -243,7 +245,8 @@
         "water-damage"
       ],
       "video": "s09",
-      "video_len": "0:15"
+      "video_len": "0:15",
+      "meta": "Sump pump installation in Greater Philadelphia: interior drain lines, pumps sized to your building, battery backup and a discharge that will not come back."
     },
     {
       "slug": "water-damage",
@@ -319,7 +322,8 @@
         "sump-pumps"
       ],
       "video": "s10",
-      "video_len": "0:15"
+      "video_len": "0:15",
+      "meta": "Water damage restoration in Philadelphia and Northern Delaware. Extraction, measured structural drying and rebuild, documented for your insurer."
     },
     {
       "slug": "foundation-repair",
@@ -395,7 +399,8 @@
         "exterior-repairs"
       ],
       "video": "s11",
-      "video_len": "0:15"
+      "video_len": "0:15",
+      "meta": "Foundation crack and wall repair in Greater Philadelphia. We establish whether it is cosmetic or structural, repair it, then waterproof so it holds."
     },
     {
       "slug": "mold-remediation",
@@ -472,7 +477,8 @@
         "air-sealing"
       ],
       "video": "s12",
-      "video_len": "0:15"
+      "video_len": "0:15",
+      "meta": "Mold remediation in Philadelphia and Northern Delaware. Contain, remove, treat and verify, with the moisture source fixed so the mold does not return."
     },
     {
       "slug": "air-sealing",
@@ -548,7 +554,8 @@
         "leak-detection"
       ],
       "video": "s22",
-      "video_len": "0:15"
+      "video_len": "0:15",
+      "meta": "Air sealing and insulation in Greater Philadelphia. Stop the air leakage that carries moisture into walls and roofs, a hidden cause of recurring mold."
     },
     {
       "slug": "stucco-remediation",
@@ -624,7 +631,8 @@
         "mold-remediation"
       ],
       "video": "s14",
-      "video_len": "0:15"
+      "video_len": "0:15",
+      "meta": "Stucco remediation in Greater Philadelphia. We rebuild the flashing and drainage plane behind failed stucco before water rots the sheathing and frame."
     },
     {
       "slug": "exterior-repairs",
@@ -700,7 +708,8 @@
         "foundation-repair"
       ],
       "video": "s15",
-      "video_len": "0:15"
+      "video_len": "0:15",
+      "meta": "Exterior repairs in Philadelphia: roofs, flashing, pointing, parapets, decks and coatings. We stop the water getting in before restoring the inside."
     },
     {
       "slug": "fiberglass-deck-repair",
@@ -768,7 +777,8 @@
         "leak-detection"
       ],
       "video": "s17",
-      "video_len": "0:15"
+      "video_len": "0:15",
+      "meta": "Fiberglass roof deck leak repair for Philadelphia row homes. We find where the deck lets water into the floor below and the wall behind the parapet."
     },
     {
       "slug": "fiberglass-deck-replacement",
@@ -836,7 +846,8 @@
         "interior-repairs"
       ],
       "video": "s18",
-      "video_len": "0:15"
+      "video_len": "0:15",
+      "meta": "Fiberglass roof deck replacement in Philadelphia. When the system has failed, a proper replacement costs less than repairing the same deck twice."
     },
     {
       "slug": "basement-waterproofing",
@@ -904,7 +915,8 @@
         "foundation-repair"
       ],
       "video": "s19",
-      "video_len": "0:15"
+      "video_len": "0:15",
+      "meta": "Basement waterproofing in Greater Philadelphia. We fix the drainage delivering water to your walls first, because paint on a wall is not waterproofing."
     },
     {
       "slug": "masonry-pointing",
@@ -970,7 +982,8 @@
         "stucco-repair",
         "exterior-repairs",
         "historic-preservation"
-      ]
+      ],
+      "meta": "Brick and stone pointing and masonry restoration in Philadelphia. Failed mortar joints let water into a whole elevation. We repoint so walls shed water."
     },
     {
       "slug": "stucco-repair",
@@ -1038,7 +1051,8 @@
         "exterior-repairs"
       ],
       "video": "s21",
-      "video_len": "0:15"
+      "video_len": "0:15",
+      "meta": "Stucco repair and replacement in Greater Philadelphia. Once the water entry is fixed, we put the elevation back with a finish that drains properly."
     },
     {
       "slug": "concrete-repair",
@@ -1106,7 +1120,8 @@
         "basement-waterproofing"
       ],
       "video": "s01",
-      "video_len": "0:15"
+      "video_len": "0:15",
+      "meta": "Concrete repair in Philadelphia for sunken slabs, cracked steps, area wells and patios that send water toward your building instead of away from it."
     },
     {
       "slug": "historic-preservation",
@@ -1174,7 +1189,8 @@
         "exterior-repairs"
       ],
       "video": "s02",
-      "video_len": "0:15"
+      "video_len": "0:15",
+      "meta": "Historic building preservation in Philadelphia. Older masonry has to breathe, so we repair it with compatible materials that let water leave the joint."
     },
     {
       "slug": "winterization",
@@ -1240,7 +1256,8 @@
         "air-sealing",
         "interior-repairs",
         "water-damage"
-      ]
+      ],
+      "meta": "Winterization inspections in Greater Philadelphia. We find the pipes at risk of freezing, in exterior walls, crawl spaces and lofts, before a cold snap."
     },
     {
       "slug": "efflorescence",
@@ -1308,7 +1325,8 @@
         "mold-remediation"
       ],
       "video": "s08",
-      "video_len": "0:10"
+      "video_len": "0:10",
+      "meta": "Efflorescence treatment in Philadelphia. That white salt on your masonry is evidence of water moving through the wall. We find and fix the cause."
     },
     {
       "slug": "odor-investigation",
@@ -1375,7 +1393,8 @@
         "leak-detection"
       ],
       "video": "s04",
-      "video_len": "0:10"
+      "video_len": "0:10",
+      "meta": "Musty odor investigations in Greater Philadelphia. A smell nobody can place is usually water where nobody has looked. We find the source and treat it."
     },
     {
       "slug": "interior-repairs",
@@ -1443,7 +1462,8 @@
         "mold-remediation"
       ],
       "video": "s05",
-      "video_len": "0:10"
+      "video_len": "0:10",
+      "meta": "Interior repairs after water and mold work in Philadelphia. Drywall, plaster, trim, paint and flooring put back, so you do not need another contractor."
     },
     {
       "slug": "flooring",
@@ -1511,7 +1531,8 @@
         "basement-waterproofing"
       ],
       "video": "s06",
-      "video_len": "0:10"
+      "video_len": "0:10",
+      "meta": "Flooring installation after water damage in Greater Philadelphia. We confirm the subfloor is dry before laying a new floor, the most common way jobs fail."
     },
     {
       "slug": "emergency-cleanup",
@@ -1577,7 +1598,8 @@
         "water-damage",
         "leak-detection",
         "interior-repairs"
-      ]
+      ],
+      "meta": "Emergency water cleanup in Philadelphia and Northern Delaware. Extraction, containment and stabilisation in the first hours, when it matters most."
     }
   ]
 }
