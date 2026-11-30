@@ -26,6 +26,56 @@
       "source": "/services/mold-air-testing.html",
       "destination": "/services/mold-remediation.html",
       "permanent": true
+    },
+    {
+      "source": "/leak-detection",
+      "destination": "/services/leak-detection.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/leak-detection/",
+      "destination": "/services/leak-detection.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/mold-remediation",
+      "destination": "/services/mold-remediation.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/mold-remediation/",
+      "destination": "/services/mold-remediation.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/water-damage-restoration",
+      "destination": "/services/water-damage.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/water-damage-restoration/",
+      "destination": "/services/water-damage.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/foundation-repair",
+      "destination": "/services/foundation-repair.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/foundation-repair/",
+      "destination": "/services/foundation-repair.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/basement-water-seepage",
+      "destination": "/services/basement-waterproofing.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/basement-water-seepage/",
+      "destination": "/services/basement-waterproofing.html",
+      "statusCode": 301
     }
   ],
   "rewrites": [

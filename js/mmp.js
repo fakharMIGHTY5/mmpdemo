@@ -1670,8 +1670,8 @@
         var t = $('[data-warn-text]', warn);
         if (t) {
           t.textContent = state === 'soon'
-            ? 'We are opening in Florida but crews are not working there yet. A video consultation is available today.'
-            : 'On-site options are switched off for that address. A video consultation still works, anywhere in the US.';
+            ? 'We are opening in Florida but crews are not working there yet.'
+            : 'On-site options are switched off for that address.';
         }
         var h = $('[data-warn-head]', warn);
         if (h) h.textContent = state === 'soon' ? 'Florida is coming soon' : 'That ZIP is outside our service area';
@@ -1868,7 +1868,7 @@
       areaNote.innerHTML = '<b>' + ICON_SOON +
         (res.state === 'soon' ? 'Florida is coming soon' : 'That ZIP is outside our service area') +
         '</b><p>' + (res.state === 'soon'
-          ? 'We are opening in Florida but crews are not working there yet. Send this anyway, a video consultation works today and we will tell you the moment we are on the ground.'
+          ? 'We are opening in Florida but crews are not working there yet. Send this anyway and we will tell you the moment we are on the ground.'
           : 'Crews do not cover that address yet. Send this anyway, we will tell you what we can do from here and let you know when we reach you.') +
         '</p>';
     }
