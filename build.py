@@ -1079,7 +1079,7 @@ def main():
         "privacy-policy.html": ("Privacy Policy | Moisture Master Pros",
                                 "How Moisture Master Pros collects, uses, shares and protects personal information from our website, forms and advertising.", ""),
         "contact-us.html": ("Contact Moisture Master Pros | Philadelphia & Delaware",
-                            "Send us a message, call " + SITE['tel'] + ", or read the questions people ask before they call. Greater Philadelphia Area and Northern Delaware.", "contact"),
+                            "One short form, or call " + SITE['tel'] + ". Tell us what you are seeing and someone who knows the work will come back to you. Philadelphia and Delaware.", "contact"),
     }
 
     for fn, (title, desc, active) in PAGE_META.items():
