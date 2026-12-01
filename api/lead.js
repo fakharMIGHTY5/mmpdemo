@@ -89,7 +89,12 @@ const COL = {
   date:    process.env.MONDAY_COL_DATE    || 'date4',
   source:  process.env.MONDAY_COL_SOURCE  || 'status',
   client:  process.env.MONDAY_COL_CLIENT  || 'status4__1',
-  details: process.env.MONDAY_COL_DETAILS || 'text26__1'
+  details: process.env.MONDAY_COL_DETAILS || 'text26__1',
+  // No default. The id of "How soon do you want someone?" is not something
+  // to guess at: a wrong id is refused and costs the tidy columns. Until it
+  // is set the answer still reaches the board inside Details, which is
+  // where Quennie's AI prompt already reads it from.
+  urgency: process.env.MONDAY_COL_URGENCY || ''
 };
 
 /* "Form Submission" is one of her existing options. Nothing here invents a
@@ -108,22 +113,32 @@ function isWaitlist(d) {
   return String(d.path || '').toLowerCase() === 'waitlist';
 }
 
-/* One line for the Details column, which is a single line of text. The
-   whole enquiry still goes on as an update underneath. */
-function summary(d) {
+/* One line for the Details column. The whole enquiry always goes on as an
+   update underneath, so nothing here is ever the only copy.
+
+   The cap is an argument because we cannot see the column's type from
+   here: a Monday text column takes far less than a long text one, and
+   guessing high and losing the whole item is worse than a short line.
+   createItem tries LIMITS in order and keeps the first that is accepted.
+
+   Order matters. Urgency and area go first so that a long description is
+   what gets cut, never the thing someone triages on. */
+const LIMITS = [1800, 500, 240];
+
+function summary(d, cap) {
   if (isWaitlist(d)) {
-    return 'OUTSIDE SERVICE AREA. Asked to be told when we cover ' +
-           (d.zip || 'their area') + '.';
+    return ('OUTSIDE SERVICE AREA. Asked to be told when we cover ' +
+            (d.zip || 'their area') + '.').slice(0, cap);
   }
   const bits = [];
   if (d.area) bits.push(d.area);
-  if (d.service) bits.push(d.service);
   if (d.urgency) bits.push(d.urgency);
+  if (d.service) bits.push(d.service);
   if (d.message) bits.push(d.message);
-  return (bits.join('. ') || 'Website enquiry').slice(0, 500);
+  return (bits.join('. ') || 'Website enquiry').slice(0, cap);
 }
 
-function columnValues(d) {
+function columnValues(d, cap) {
   const v = {};
   if (d.email) v[COL.email] = { email: d.email, text: d.email };
   if (d.phone) v[COL.phone] = { phone: usPhone(d.phone), countryShortName: 'US' };
@@ -133,7 +148,8 @@ function columnValues(d) {
   v[COL.date] = { date: new Date().toISOString().slice(0, 10) };
   v[COL.source] = { label: SOURCE };
   v[COL.client] = { label: CLIENT };
-  v[COL.details] = summary(d);
+  v[COL.details] = summary(d, cap);
+  if (COL.urgency && d.urgency) v[COL.urgency] = { label: d.urgency };
   return v;
 }
 
@@ -175,20 +191,34 @@ module.exports = async function handler(req, res) {
       // the title is just the name rather than name plus bracket.
       const title = data.name || data.email || data.phone;
 
-      const cols = columnValues(data);
       const into = group || null;
-      let made;
-      try {
-        made = await monday(token,
-          'mutation ($board: ID!, $group: String, $name: String!, $cols: JSON) {' +
-          '  create_item (board_id: $board, group_id: $group, item_name: $name,' +
-          '               column_values: $cols, create_labels_if_missing: true) { id }' +
-          '}',
-          { board: String(board), group: into, name: title, cols: JSON.stringify(cols) });
-      } catch (e) {
-        // A renamed or deleted column should cost us the tidy fields, not
-        // the lead. Fall back to an item with just the name on it.
-        console.warn('[lead] column mapping refused, falling back:', e.message);
+      const WITH_COLS =
+        'mutation ($board: ID!, $group: String, $name: String!, $cols: JSON) {' +
+        '  create_item (board_id: $board, group_id: $group, item_name: $name,' +
+        '               column_values: $cols, create_labels_if_missing: true) { id }' +
+        '}';
+
+      /* Longest Details line first, then shorter ones. A column that will
+         not take 1800 characters takes 500, and the lead keeps its email,
+         phone, ZIP and date either way. Only when every one of them is
+         refused does it fall back to a bare item, because a renamed column
+         should cost us the tidy fields and never the lead itself. */
+      let made = null, lastErr = null;
+      for (const cap of LIMITS) {
+        try {
+          made = await monday(token, WITH_COLS, {
+            board: String(board), group: into, name: title,
+            cols: JSON.stringify(columnValues(data, cap))
+          });
+          break;
+        } catch (e) {
+          lastErr = e;
+          console.warn('[lead] create refused at ' + cap + ' chars:', e.message);
+        }
+      }
+      if (!made) {
+        console.warn('[lead] column mapping refused, falling back to name only:',
+          lastErr && lastErr.message);
         made = await monday(token,
           'mutation ($board: ID!, $group: String, $name: String!) {' +
           '  create_item (board_id: $board, group_id: $group, item_name: $name) { id }' +
