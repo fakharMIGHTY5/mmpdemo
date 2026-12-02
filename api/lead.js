@@ -18,8 +18,8 @@
  */
 
 const ORDER = [
-  'name', 'phone', 'email', 'zip', 'area', 'path', 'service', 'property',
-  'own', 'urgency', 'when', 'describe', 'message', 'source', 'page'
+  'name', 'phone', 'email', 'zip', 'address', 'area', 'path', 'service',
+  'property', 'own', 'urgency', 'when', 'describe', 'message', 'source', 'page'
 ];
 
 function clean(body) {
@@ -89,13 +89,23 @@ const COL = {
   date:    process.env.MONDAY_COL_DATE    || 'date4',
   source:  process.env.MONDAY_COL_SOURCE  || 'status',
   client:  process.env.MONDAY_COL_CLIENT  || 'status4__1',
-  details: process.env.MONDAY_COL_DETAILS || 'text26__1',
-  // No default. The id of "How soon do you want someone?" is not something
-  // to guess at: a wrong id is refused and costs the tidy columns. Until it
-  // is set the answer still reaches the board inside Details, which is
-  // where Quennie's AI prompt already reads it from.
-  urgency: process.env.MONDAY_COL_URGENCY || ''
+  details: process.env.MONDAY_COL_DETAILS || 'text26__1'
 };
+
+/* Two columns Quennie asked for that we cannot name from here. Neither has
+   a default: a guessed id is refused, and these are written AFTER the item
+   exists precisely so that a wrong one costs nothing but itself. Set either
+   in Vercel and it starts filling on the next lead, with no deploy.
+
+   They go through change_simple_column_value rather than into create_item
+   because it takes a plain string and Monday matches it to a label itself.
+   That means the same code works whether "How soon do you want someone?"
+   turns out to be a text column or the status column it looks like on the
+   board, which is the one thing we could not check from outside. */
+const EXTRA = [
+  ['urgency', process.env.MONDAY_COL_URGENCY || ''],
+  ['address', process.env.MONDAY_COL_ADDRESS || '']
+];
 
 /* "Form Submission" is one of her existing options. Nothing here invents a
    label: a new one would quietly widen a dropdown she reports on. */
@@ -134,6 +144,7 @@ function summary(d, cap) {
   if (d.area) bits.push(d.area);
   if (d.urgency) bits.push(d.urgency);
   if (d.service) bits.push(d.service);
+  if (d.address) bits.push(d.address);
   if (d.message) bits.push(d.message);
   return (bits.join('. ') || 'Website enquiry').slice(0, cap);
 }
@@ -149,7 +160,6 @@ function columnValues(d, cap) {
   v[COL.source] = { label: SOURCE };
   v[COL.client] = { label: CLIENT };
   v[COL.details] = summary(d, cap);
-  if (COL.urgency && d.urgency) v[COL.urgency] = { label: d.urgency };
   return v;
 }
 
@@ -228,6 +238,24 @@ module.exports = async function handler(req, res) {
 
       const id = made && made.create_item && made.create_item.id;
       if (!id) throw new Error('Monday did not return an item id.');
+
+      /* One call per configured column, each in its own try: a column id
+         that is wrong, renamed or left unset loses that one field and
+         nothing else. The item and the update below are already safe. */
+      for (const pair of EXTRA) {
+        const key = pair[0], col = pair[1];
+        if (!col || !data[key]) continue;
+        try {
+          await monday(token,
+            'mutation ($board: ID!, $item: ID!, $col: String!, $val: String!) {' +
+            '  change_simple_column_value (board_id: $board, item_id: $item,' +
+            '      column_id: $col, value: $val, create_labels_if_missing: true) { id }' +
+            '}',
+            { board: String(board), item: String(id), col: col, val: String(data[key]) });
+        } catch (e) {
+          console.warn('[lead] could not write ' + key + ' to ' + col + ':', e.message);
+        }
+      }
 
       const lines = ordered(data).map(function (k) {
         return '*' + label(k) + ':* ' + data[k];
