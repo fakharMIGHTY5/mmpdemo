@@ -23,7 +23,7 @@ OUT = ROOT
 LEAD_ENDPOINT = "/api/lead"
 LEAD_CC = "info@moisturemasterpros.com"
 
-ASSET_V = "155"   # bump to bust the CSS/JS cache after a change
+ASSET_V = "156"   # bump to bust the CSS/JS cache after a change
 
 SITE = {
     "name": "Moisture Master Pros",
@@ -1060,6 +1060,43 @@ def llms_txt():
 
 
 # ----------------------------------------------------------------- run
+# British spellings have now been reported twice by the client. Rather than
+# rely on remembering, every build checks the pages it just wrote. It only
+# warns: a spelling should never stop a deploy. Add to the list as needed.
+BRITISH = (
+    "enquir|labour|neighbour|travelled|travelling|cancelled|modelling|labelled|"
+    "fibre|centre|centred|metre|litre|theatre|calibre|colour|favour|favourite|"
+    "behaviour|harbour|honour|humour|odour|rumour|vapour|armour|flavour|"
+    "catalogue|dialogue|analogue|defence|offence|licence|pretence|practise|"
+    "organis|recognis|realis|specialis|minimis|maximis|prioritis|summaris|"
+    "analyse|apologis|authoris|utilis|aluminium|mould|plough|storey|kerb|tyre|"
+    "draught|sceptical|cheque|ageing|judgement|programme|whilst|amongst|"
+    "speciality|manoeuvre|fulfil|instalment|enrolment|skilful|marvellous"
+)
+
+
+def check_spelling():
+    """Warn about British spellings in the text a visitor actually reads."""
+    import html as _html
+    found = []
+    for name in sorted(PAGES):
+        path = os.path.join(OUT, name)
+        if not os.path.exists(path):
+            continue
+        with open(path) as f:
+            raw = f.read()
+        body = re.sub(r"<!--.*?-->", " ", raw, flags=re.S)
+        body = re.sub(r"<(script|style)\b.*?</\1>", " ", body, flags=re.S | re.I)
+        body = _html.unescape(re.sub(r"<[^>]+>", " ", body))
+        for m in re.finditer(r"\b(" + BRITISH + r")[a-z]*\b", body, re.I):
+            found.append((name, m.group(0)))
+    if found:
+        print("\n  !! British spellings in the built pages:")
+        for name, word in sorted(set(found)):
+            print("     %-38s %s" % (name, word))
+    return found
+
+
 def main():
     PAGE_META = {
         "index.html": ("Leak Detection & Mold Remediation, Philadelphia | MMP",
@@ -1115,6 +1152,7 @@ def main():
     print("built %d pages" % len(PAGES))
     for p in sorted(PAGES):
         print("  ", p)
+    check_spelling()
 
 
 if __name__ == "__main__":

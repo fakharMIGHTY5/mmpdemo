@@ -75,7 +75,7 @@ async function monday(token, query, variables) {
 }
 
 /* Column ids on MMP's Inquiries board, the one Quennie actually works
-   from. She encodes every enquiry here by hand whatever the source, so
+   from. She encodes every inquiry here by hand whatever the source, so
    the website is just another entry in "Source of Inquiry" rather than a
    parallel system. A board with different columns only needs these
    changed, and anything the board refuses is dropped rather than losing
@@ -123,7 +123,7 @@ function isWaitlist(d) {
   return String(d.path || '').toLowerCase() === 'waitlist';
 }
 
-/* One line for the Details column. The whole enquiry always goes on as an
+/* One line for the Details column. The whole inquiry always goes on as an
    update underneath, so nothing here is ever the only copy.
 
    The cap is an argument because we cannot see the column's type from
@@ -146,7 +146,7 @@ function summary(d, cap) {
   if (d.service) bits.push(d.service);
   if (d.address) bits.push(d.address);
   if (d.message) bits.push(d.message);
-  return (bits.join('. ') || 'Website enquiry').slice(0, cap);
+  return (bits.join('. ') || 'Website inquiry').slice(0, cap);
 }
 
 function columnValues(d, cap) {
@@ -265,7 +265,7 @@ module.exports = async function handler(req, res) {
         'mutation ($item: ID!, $body: String!) {' +
         '  create_update (item_id: $item, body: $body) { id }' +
         '}',
-        { item: String(id), body: 'New enquiry from the website.\n\n' + lines });
+        { item: String(id), body: 'New inquiry from the website.\n\n' + lines });
     }
 
     if (hook) {

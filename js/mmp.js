@@ -1,5 +1,5 @@
 /* ============================================================
-   Moisture Master Pros — site behaviour
+   Moisture Master Pros — site behavior
    One file, no dependencies. Every block guards its own markup,
    so any page can carry any subset of these features.
    ============================================================ */
@@ -410,7 +410,7 @@
       }
       /* Fuzz, not spokes. These start out at the rim of the mass and run a
          short way past it, so the colony gets a ragged edge. Long threads
-         from the centre read as a spider, which is what the first pass did. */
+         from the center read as a spider, which is what the first pass did. */
       var fil = [], fn = 60 + Math.floor(rnd() * 40);
       for (var f = 0; f < fn; f++) {
         var fa = rnd() * 6.283;
@@ -1774,7 +1774,7 @@
 
     /* Any lead form in the funnel that is NOT the questionnaire. The
        questionnaire carries data-lead too, and without :not() this picked
-       the same form the quiz handler is already on, so every enquiry was
+       the same form the quiz handler is already on, so every inquiry was
        sent twice and arrived on the board as two identical items. */
     var form = $('form[data-lead]:not([data-quiz])', root);
     if (form) {
