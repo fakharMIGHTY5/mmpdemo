@@ -121,15 +121,15 @@
   <div class="inner mid" style="max-width:720px">
     <div data-r>
       <p class="kicker">Start here</p>
-      <h2 class="d2" style="margin-bottom:24px">Check the property ZIP.</h2>
+      <h2 class="d2" style="margin-bottom:24px">Tell us about the building.</h2>
+      <p class="t1" style="margin-bottom:clamp(30px,4vh,44px)">One line on what the building is doing is enough to start a conversation.</p>
     </div>
-    <div class="zip" data-zip data-zip-next="contact-us.html" data-zip-restore data-r data-d="1">
-      <form class="zip-form">
-        <input type="text" inputmode="numeric" placeholder="Property ZIP code" aria-label="Property ZIP code" maxlength="5">
-        <button class="b" type="submit">Check my area</button>
+    <div class="ask" data-ask data-ask-next="contact-us.html" data-r data-d="1">
+      <form class="ask-form">
+        <input type="text" name="say" placeholder="Water coming through the parking deck" aria-label="Tell us what you are seeing" maxlength="160" autocomplete="off">
+        <button class="b" type="submit">Get started</button>
       </form>
-      <div class="zip-out" data-zip-out></div>
-      <p class="zip-note">Or call {{TEL}}</p>
+      <p class="ask-note">Or call <a href="tel:{{TEL_HREF}}">{{TEL}}</a></p>
     </div>
   </div>
 </section>

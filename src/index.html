@@ -244,15 +244,15 @@
   <div class="inner mid" style="max-width:860px">
     <div data-r>
       <p class="kicker">Start here</p>
-      <h2 class="d2" style="margin-bottom:22px">Check your ZIP code.</h2>
-      <p class="t1" style="margin-bottom:clamp(32px,5vh,46px)">We will tell you whether a crew works at that address, and if we are not there yet, we will let you know when we reach you.</p>
+      <h2 class="d2" style="margin-bottom:22px">Tell us what is going on.</h2>
+      <p class="t1" style="margin-bottom:clamp(32px,5vh,46px)">One line is enough to start. Say what you are seeing and someone who knows the work will come back to you with what it most likely is.</p>
     </div>
-    <div class="zip" data-zip data-zip-next="contact-us.html" data-zip-restore data-r data-d="1">
-      <form class="zip-form">
-        <input type="text" inputmode="numeric" placeholder="Property ZIP code" aria-label="Property ZIP code" maxlength="5">
-        <button class="b" type="submit">Check my area</button>
+    <div class="ask" data-ask data-ask-next="contact-us.html" data-r data-d="1">
+      <form class="ask-form">
+        <input type="text" name="say" placeholder="Damp patch on the basement wall" aria-label="Tell us what you are seeing" maxlength="160" autocomplete="off">
+        <button class="b" type="submit">Get started</button>
       </form>
-      <div class="zip-out" data-zip-out></div>
+      <p class="ask-note">Or call <a href="tel:{{TEL_HREF}}">{{TEL}}</a> and talk to a person</p>
     </div>
   </div>
 </section>

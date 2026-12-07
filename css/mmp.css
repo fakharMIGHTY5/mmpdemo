@@ -214,7 +214,6 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
    that sits beside a label gets sized here rather than per-icon. */
 .b svg,.lnk svg,.callbar a svg,.pill svg,.foot a svg{ width:17px; height:17px; flex:none; }
 .b{ white-space:nowrap; }
-.zip-out .b{ white-space:normal; }
 .navy .b,.blue .b{ background:#fff; color:var(--navy); box-shadow:none; }
 .navy .b:hover,.blue .b:hover{ background:#fff; color:var(--blue-deep); }
 .navy .b-ghost,.blue .b-ghost{ background:transparent; color:#fff; box-shadow:inset 0 0 0 1.5px var(--line-inv); }
@@ -405,7 +404,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 
 /* ---------- Phone-sized corrections ---------- */
 @media(max-width:760px){
-  .zip-out .row .b{ width:100%; }
+  .lead-out .row .b{ width:100%; }
 
   /* There is no cursor to sweep with, and the bare thermal patch with no
      reticle around it reads as a rendering fault rather than a scan. */
@@ -759,86 +758,70 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 
 
 /* ============================================================
-   ZIP GATE — the first question the site asks
+   THE ONE-LINE START
+   What stands at the foot of a page now. Same pill the ZIP gate
+   wore, because it was the one part of that idea worth keeping.
    ============================================================ */
-.zip{
-  width:min(560px,100%); margin:0 auto; position:relative;
-}
-.zip{ text-shadow:none; }
-.zip-form{
+.ask{ width:min(620px,100%); margin:0 auto; position:relative; text-shadow:none; }
+.ask-form{
   display:flex; gap:8px; padding:8px; border-radius:100px;
   background:rgba(6,18,38,.88); border:1px solid rgba(255,255,255,.3);
   backdrop-filter:blur(18px) saturate(1.3); -webkit-backdrop-filter:blur(18px) saturate(1.3);
   box-shadow:0 20px 50px -24px rgba(0,0,0,.7);
 }
-.zip-form input{
+.ask-form input{
   flex:1; min-width:0; height:50px; padding:0 22px; border:0; background:transparent;
-  font-family:var(--f); font-size:1rem; color:#fff; letter-spacing:.02em;
+  font-family:var(--f); font-size:1rem; color:#fff; letter-spacing:.01em;
 }
-.zip-form input::placeholder{ color:rgba(255,255,255,.55); }
-.zip-form input:focus{ outline:none; }
-.zip-form .b{ height:50px; flex:none; }
-.zip-note{
+.ask-form input::placeholder{ color:rgba(255,255,255,.55); }
+.ask-form input:focus{ outline:none; }
+.ask-form .b{ height:50px; flex:none; }
+.ask-note{
   margin:14px 0 0; font-family:var(--fm); font-size:.58rem; letter-spacing:.18em;
   text-transform:uppercase; color:rgba(255,255,255,.5);
 }
-/* light variant, for the funnel page */
-.zip.light .zip-form{
+.ask-note a{ color:rgba(255,255,255,.8); }
+.ask-note a:hover{ color:#fff; }
+/* light variant, for a pale panel */
+.ask.light .ask-form{
   background:var(--white); border-color:var(--line); backdrop-filter:none;
   box-shadow:0 20px 44px -30px rgba(10,31,61,.45);
 }
-.zip.light .zip-form input{ color:var(--ink); }
-.zip.light .zip-form input::placeholder{ color:var(--ink-3); }
-.zip.light .zip-note{ color:var(--ink-3); }
+.ask.light .ask-form input{ color:var(--ink); }
+.ask.light .ask-form input::placeholder{ color:var(--ink-3); }
+.ask.light .ask-note{ color:var(--ink-3); }
+.ask.light .ask-note a{ color:var(--blue); }
 
-/* Phone sized corrections for the ZIP gate.
-   These have to live AFTER the rules above, not up with the other phone
-   corrections: the selectors match with the same specificity, so the later
-   one wins and the earlier block was being thrown away.
-
-   flex:none matters most. The base rule gives the input flex:1, which is a
-   flex-basis of 0 on the main axis. Turning the form into a column puts the
-   main axis vertical, so that basis governed the height and the box
-   collapsed to the 19px of its own text on every phone. */
+/* On a phone the pill becomes a stack. flex:none matters most: the base
+   rule gives the input flex:1, a flex-basis of 0 on the main axis, and
+   turning the form into a column makes that axis vertical, so the box
+   collapses to the height of its own text. */
 @media(max-width:760px){
-  .zip-form{ flex-direction:column; border-radius:24px; padding:10px; }
-  .zip-form input{ flex:none; height:52px; padding:0 14px; text-align:center; }
-  .zip-form .b{ width:100%; }
+  .ask-form{ flex-direction:column; border-radius:24px; padding:10px; }
+  .ask-form input{ flex:none; height:52px; padding:0 16px; text-align:center; }
+  .ask-form .b{ width:100%; }
 }
 
-.zip-out{
+/* The panel the contact form turns into once it has sent. It used to
+   borrow the ZIP answer's styling; now that the gate is gone it owns it,
+   under a name that says what it is. popIn lives here because several
+   other things still use it. */
+.lead-out{
   margin-top:16px; border-radius:16px; padding:18px 22px; text-align:left;
   display:none; animation:popIn .4s var(--ease);
   backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
 }
-.zip-out.show{ display:block; }
-/* The waiting list form sits inside the ZIP answer, so it borrows the
-   gate's pill shape rather than looking like a second form bolted on. */
-.zip-wait{
-  display:flex; gap:8px; margin-top:16px; flex-wrap:wrap;
-}
-.zip-wait input{
-  flex:1 1 220px; min-width:0; height:46px; padding:0 18px; border-radius:100px;
-  border:1px solid var(--line); background:#fff; color:var(--ink); font:inherit; font-size:.95rem;
-}
-.zip-wait input:focus{ outline:2px solid var(--blue); outline-offset:1px; }
-.zip-wait .b{ flex:none; }
-@media(max-width:560px){ .zip-wait .b{ width:100%; } }
-
-.zip-out.ok{ background:rgba(4,54,40,.9); border:1px solid rgba(23,166,115,.5); }
-.zip-out.no{ background:rgba(2,28,42,.9); border:1px solid rgba(53,197,223,.42); }
-.zip-out.bad{ background:rgba(62,16,15,.9); border:1px solid rgba(216,69,63,.5); }
-.zip.light .zip-out.ok,.zip-out.light.ok{ background:var(--green-pale); border-color:rgba(23,166,115,.3); }
-.zip.light .zip-out.no,.zip-out.light.no{ background:#FDF4E6; border-color:rgba(224,145,42,.35); }
-.zip.light .zip-out.bad,.zip-out.light.bad{ background:#FCECEB; border-color:rgba(216,69,63,.3); }
-.zip-out b{ display:flex; align-items:center; gap:9px; font-size:1rem; font-weight:700; letter-spacing:-.02em; }
-.zip-out b svg{ width:17px; height:17px; flex:none; }
-.zip-out p{ margin:7px 0 0; font-size:.92rem; line-height:1.55; color:rgba(255,255,255,.75); }
-.zip.light .zip-out p,.zip-out.light p{ color:var(--ink-2); }
-/* The box is built by the script on light panels too, where it has the
-   light class but no .zip.light wrapper to inherit from. */
-.zip-out .row{ margin-top:14px; }
-.zip-out .b{ height:46px; font-size:.92rem; }
+.lead-out.show{ display:block; }
+.lead-out.ok{ background:rgba(4,54,40,.9); border:1px solid rgba(23,166,115,.5); }
+.lead-out.no{ background:rgba(2,28,42,.9); border:1px solid rgba(53,197,223,.42); }
+.lead-out.light.ok{ background:var(--green-pale); border-color:rgba(23,166,115,.3); }
+.lead-out.light.no{ background:#FDF4E6; border-color:rgba(224,145,42,.35); }
+.lead-out b{ display:flex; align-items:center; gap:9px; font-size:1rem; font-weight:700; letter-spacing:-.02em; }
+.lead-out b svg{ width:17px; height:17px; flex:none; }
+.lead-out p{ margin:7px 0 0; font-size:.92rem; line-height:1.55; color:rgba(255,255,255,.75); }
+.lead-out.light p{ color:var(--ink-2); }
+.lead-out .row{ margin-top:14px; }
+.lead-out .b{ height:46px; font-size:.92rem; white-space:normal; }
 @keyframes popIn{ from{ opacity:0; transform:translateY(10px) } to{ opacity:1; transform:none } }
 
 /* ============================================================

@@ -105,9 +105,9 @@
   }
 
   function bookUrl(q) {
-    var hint = document.querySelector('[data-zip-next]');
-    var base = hint && hint.getAttribute('data-zip-next')
-      ? hint.getAttribute('data-zip-next')
+    var hint = document.querySelector('[data-ask-next]');
+    var base = hint && hint.getAttribute('data-ask-next')
+      ? hint.getAttribute('data-ask-next')
       : (/\/services\//.test(location.pathname) ? '../contact-us.html' : 'contact-us.html');
     return base + (q || '');
   }
@@ -182,100 +182,23 @@
   var ICON_SOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.4V12l3 1.8"/></svg>';
   var ICON_NO  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.2v.2"/></svg>';
 
-  /* Somebody outside the map is still worth knowing about, so the answer
-     takes an email rather than handing them two buttons that led back to
-     the page they were already on. It posts the same way every other form
-     does, and lands on the board marked as a waiting list signup. */
-  function waitForm(zip, why) {
-    return '<form class="zip-wait" data-wait data-wait-zip="' + zip + '" data-wait-why="' + why + '">' +
-      '<input type="email" name="email" placeholder="Your email address" aria-label="Your email address" required>' +
-      '<button class="b b-sm" type="submit">Tell me when you reach me</button>' +
-      '</form>';
-  }
-
-  document.addEventListener('submit', function (e) {
-    var f = e.target.closest ? e.target.closest('[data-wait]') : null;
-    if (!f) return;
-    e.preventDefault();
-    if (!f.reportValidity()) return;
-    var email = f.querySelector('[name=email]').value.trim();
-    if (!email) return;
-    var btn = f.querySelector('[type=submit]');
-    var was = btn.textContent;
-    btn.textContent = 'Sending\u2026';
-    btn.disabled = true;
-    sendLead({
-      name: 'Waiting list, ' + f.getAttribute('data-wait-why'),
-      email: email,
-      zip: f.getAttribute('data-wait-zip'),
-      path: 'waitlist',
-      message: 'Asked to be told when Moisture Master Pros covers ' +
-               f.getAttribute('data-wait-zip') + '.'
-    }).then(function (r) {
-      var p = document.createElement('p');
-      p.style.cssText = 'margin:14px 0 0;font-weight:600';
-      p.textContent = r.ok
-        ? 'Thank you, we will be in touch the moment we reach you.'
-        : 'That did not send. Email info@moisturemasterpros.com and we will add you.';
-      f.replaceWith(p);
-    });
-  });
-
-  /* ---------- ZIP gates (there may be several on a page) ---------- */
-  $$('[data-zip]').forEach(function (gate) {
-    var form = $('form', gate);
-    var input = $('input', gate);
-    var out = $('[data-zip-out]', gate);
-    if (!form || !input || !out) return;
-
-    function render(z) {
-      var res = lookupZip(z);
-      var tone = res.state === 'in' ? 'ok' : res.state === 'bad' ? 'bad' : 'no';
-      out.className = 'zip-out show ' + tone + (gate.classList.contains('light') ? ' light' : '');
-
-      if (res.state === 'bad') {
-        out.innerHTML = '<b>' + ICON_NO + 'That does not look like a ZIP code</b>' +
-          '<p>Enter the five digit ZIP of the property you need help with.</p>';
-        return;
-      }
-      saveZip(z, res);
-      var next = gate.getAttribute('data-zip-next') || bookUrl();
-
-      if (res.state === 'in') {
-        var inFunnel = !!gate.closest('[data-funnel]');
-        out.innerHTML = '<b>' + ICON_OK + 'Good news, we cover ' + res.name + '</b>' +
-          '<p>A Moisture Master Pros crew works in ' + z + '.' +
-          (inFunnel ? ' A few questions next.' : '') + '</p>' +
-          (inFunnel ? '' :
-            '<div class="row">' +
-              '<a class="b b-sm" href="' + next + '?zip=' + z + '">Get started</a>' +
-              '<a class="b b-sm b-ghost" href="tel:' + tel(1) + '">Call ' + tel() + '</a>' +
-            '</div>');
-      } else if (res.state === 'soon') {
-        out.innerHTML = '<b>' + ICON_SOON + 'Florida is coming soon</b>' +
-          '<p>We are opening in Florida but crews are not working there yet. ' +
-          'Leave your email and we will tell you the moment we are live near you.</p>' +
-          waitForm(z, 'florida');
-      } else {
-        out.innerHTML = '<b>' + ICON_NO + 'We do not cover ' + z + ' yet</b>' +
-          '<p>Crews work across Philadelphia, the surrounding suburbs and northern Delaware. ' +
-          'Leave your email and we will tell you when we reach you.</p>' +
-          waitForm(z, 'out of area');
-      }
-      document.dispatchEvent(new CustomEvent('mmp:zip', { detail: { zip: z, res: res } }));
-    }
-
+  /* ---------------------------------------------------------------
+     THE ONE LINE THAT STARTS A LEAD
+     The ZIP gate used to stand here and ask a question nobody came to
+     answer. This asks the only thing we actually need to hear first,
+     then hands it to the real form with that line already filled in,
+     so nothing anyone types has to be typed twice.
+     --------------------------------------------------------------- */
+  $$('[data-ask]').forEach(function (box) {
+    var form = $('form', box);
+    var input = $('input', box);
+    if (!form || !input) return;
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      render(input.value.trim());
+      var next = box.getAttribute('data-ask-next') || 'contact-us.html';
+      var said = input.value.trim().slice(0, 160);
+      location.href = next + (said ? '?say=' + encodeURIComponent(said) : '');
     });
-    input.addEventListener('input', function () {
-      input.value = input.value.replace(/[^\d]/g, '').slice(0, 5);
-    });
-
-    // A ZIP already answered earlier in the visit, or handed over in the URL.
-    var pre = new URLSearchParams(location.search).get('zip') || readZip().zip;
-    if (pre && gate.hasAttribute('data-zip-restore')) { input.value = pre; render(pre); }
   });
 
   /* =========================================================
@@ -1841,6 +1764,14 @@
       if (/^[a-z-]{1,24}$/.test(wanted)) pathField.value = wanted;
     }
 
+    /* Whatever they typed into the one-line box on another page is the
+       hardest field on this form, so it arrives already written. */
+    var sayField = $('[name=message]', form);
+    if (sayField && !sayField.value) {
+      var said = new URLSearchParams(location.search).get('say') || '';
+      if (said) sayField.value = said.slice(0, 500);
+    }
+
     /* A ZIP typed into a gate elsewhere on the site is already known, so
        carry it over rather than asking for it twice. */
     var zipField = $('[name=zip]', form);
@@ -1891,7 +1822,7 @@
         busy(form, false);
         var first = data.name ? String(data.name).split(' ')[0].replace(/[<>&]/g, '') : '';
         var done = document.createElement('div');
-        done.className = 'zip-out ' + (onDark ? '' : 'light ') + (r.ok ? 'ok' : 'no') + ' show';
+        done.className = 'lead-out ' + (onDark ? '' : 'light ') + (r.ok ? 'ok' : 'no') + ' show';
         done.style.marginTop = '0';
         done.innerHTML = r.ok
           ? '<b>' + ICON_OK + 'Message sent</b>' +

@@ -107,16 +107,15 @@
   <div class="inner mid" style="max-width:820px">
     <div data-r>
       <p class="kicker">Work with us</p>
-      <h2 class="d2" style="margin-bottom:22px">Start with your ZIP code.</h2>
-      <p class="t1" style="margin-bottom:clamp(30px,4vh,44px)">Or call {{TEL}} and talk to a person.</p>
+      <h2 class="d2" style="margin-bottom:22px">Tell us what is going on.</h2>
+      <p class="t1" style="margin-bottom:clamp(30px,4vh,44px)">One line about what you are seeing, and we will take it from there.</p>
     </div>
-    <div class="zip" data-zip data-zip-next="contact-us.html" data-zip-restore data-r data-d="1">
-      <form class="zip-form">
-        <input type="text" inputmode="numeric" placeholder="Property ZIP code" aria-label="Property ZIP code" maxlength="5">
-        <button class="b" type="submit">Check my area</button>
+    <div class="ask" data-ask data-ask-next="contact-us.html" data-r data-d="1">
+      <form class="ask-form">
+        <input type="text" name="say" placeholder="Musty smell in the basement after it rains" aria-label="Tell us what you are seeing" maxlength="160" autocomplete="off">
+        <button class="b" type="submit">Get started</button>
       </form>
-      <div class="zip-out" data-zip-out></div>
-      <p class="zip-note">Greater Philadelphia Area &middot; Northern Delaware</p>
+      <p class="ask-note">Or call <a href="tel:{{TEL_HREF}}">{{TEL}}</a> and talk to a person</p>
     </div>
   </div>
 </section>
