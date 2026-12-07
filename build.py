@@ -23,7 +23,7 @@ OUT = ROOT
 LEAD_ENDPOINT = "/api/lead"
 LEAD_CC = "info@moisturemasterpros.com"
 
-ASSET_V = "157"   # bump to bust the CSS/JS cache after a change
+ASSET_V = "158"   # bump to bust the CSS/JS cache after a change
 
 SITE = {
     "name": "Moisture Master Pros",
@@ -206,7 +206,7 @@ def price_cards():
   </div>
 </section>
 
-<section class="panel panel-auto paper">
+<section class="panel panel-auto paper" id="commercial">
   <div class="inner">
     <div class="pr-head" data-r>
       <p class="kicker">Commercial</p>
@@ -220,25 +220,25 @@ def price_cards():
 
 
 def price_strip():
-    """The home page, directly under the hero: the three residential
-    prices at a glance and a way through to the page."""
+    """The home page, directly under the hero. The same cards as the pricing
+    page, rendered from the same function, so the two can never fall out of
+    step. Two ways through underneath, residential and commercial, because
+    Lynn wanted those kept apart wherever they appear."""
     P = SITE_CONTENT["pricing"]
-    rows = "".join(
-        f"""<a class="ps-row" href="pricing.html">
-          <span class="ps-name">{html.escape(c['name'].replace(' Inspection', ''))}</span>
-          <span class="ps-line"></span>
-          <span class="ps-price">{html.escape(c['price'])}</span>
-        </a>""" for c in P["residential"])
+    cards = "".join(price_card(c) for c in P["residential"])
     return f"""<section class="panel panel-tight">
-  <div class="inner ps" data-r>
-    <div class="ps-say">
+  <div class="inner">
+    <div class="ps-head" data-r>
       <p class="kicker">Assessments and inspections</p>
       <h2 class="d2">Choose the right inspection.</h2>
       <p class="t1">{html.escape(P['lead'])}</p>
-      <a class="ps-more" href="pricing.html">Explore pricing {icon('chev')}</a>
     </div>
-    <div class="ps-list">
-      {rows}
+    <div class="pc-grid">{cards}</div>
+    <div class="ps-cta" data-r>
+      <div class="row mid">
+        <a class="b" href="pricing.html">Explore residential</a>
+        <a class="b b-line" href="pricing.html#commercial">Explore commercial</a>
+      </div>
       <p class="ps-fine">Commercial is priced on the building. {html.escape(P['credit'])}</p>
     </div>
   </div>

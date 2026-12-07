@@ -107,29 +107,22 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
    commercial, and the whole thing reachable straight off the home page.
    --------------------------------------------------------------------- */
 
-/* The home page strip: what it costs at a glance, and a way through. */
-.ps{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(44px,7vw,120px); align-items:center; }
-.ps-say .d2{ margin:18px 0 0; max-width:14ch; }
-.ps-say .t1{ margin:20px 0 0; max-width:46ch; }
-.ps-more{
-  display:inline-flex; align-items:center; gap:9px; margin-top:clamp(26px,3.6vh,36px);
-  font-family:var(--fm); font-size:.62rem; letter-spacing:.17em; text-transform:uppercase;
-  font-weight:600; color:var(--blue); text-decoration:none;
+/* The home page section: the same cards as the pricing page, a heading
+   that sits over the middle of them, and two ways through underneath. */
+.ps-head{ max-width:54ch; margin:0 auto clamp(40px,5.5vh,66px); text-align:center; }
+.ps-head .d2{ margin:18px 0 0; }
+.ps-head .t1{ margin:20px auto 0; max-width:50ch; color:var(--ink-2); }
+.ps-cta{ margin-top:clamp(36px,5vh,56px); text-align:center; }
+.ps-fine{
+  margin:clamp(20px,2.6vh,28px) auto 0; max-width:60ch;
+  font-size:.8rem; line-height:1.6; color:var(--ink-3);
 }
-.ps-more svg{ width:13px; height:13px; transition:transform .25s var(--ease); }
-.ps-more:hover svg{ transform:translateX(4px); }
-
-.ps-list{ border-top:1px solid var(--line); }
-.ps-row{
-  display:flex; align-items:baseline; gap:14px; padding:clamp(17px,2.4vh,24px) 2px;
-  border-bottom:1px solid var(--line); text-decoration:none; color:inherit;
-  transition:padding-left .25s var(--ease);
+@media(max-width:760px){
+  .ps-head{ text-align:left; margin-inline:0; }
+  .ps-head .t1{ margin-inline:0; }
+  .ps-cta .row{ flex-direction:column; align-items:stretch; }
+  .ps-cta .b{ justify-content:center; }
 }
-.ps-row:hover{ padding-left:10px; }
-.ps-name{ font:600 1.02rem/1.3 var(--fd); letter-spacing:-.01em; color:var(--ink); }
-.ps-line{ flex:1; border-bottom:1px dotted var(--line); transform:translateY(-4px); }
-.ps-price{ font:700 1.3rem/1 var(--fd); letter-spacing:-.02em; color:var(--blue); white-space:nowrap; }
-.ps-fine{ margin:16px 0 0; font-size:.8rem; line-height:1.6; color:var(--ink-3); }
 
 /* The cards themselves. Vertical, and they stay vertical. */
 .pr-head{ max-width:62ch; margin-bottom:clamp(40px,5.5vh,66px); }
@@ -179,14 +172,10 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 .pc-go{ width:100%; justify-content:center; }
 
 @media(max-width:980px){
-  .ps{ grid-template-columns:1fr; gap:clamp(32px,5vh,48px); }
-  .ps-say .d2,.ps-say .t1{ max-width:none; }
   .pc-grid{ grid-template-columns:1fr; max-width:520px; margin-inline:auto; }
   .pc-one{ grid-template-columns:1fr; }
 }
 @media(max-width:560px){
-  .ps-name{ font-size:.95rem; }
-  .ps-price{ font-size:1.16rem; }
   .pc-tag{ left:50%; transform:translateX(-50%); }
 }
 .inner{ width:100%; max-width:min(var(--maxw),100%); min-width:0; margin-inline:auto; }
@@ -1550,6 +1539,10 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   .crumb a{ display:inline-block; padding-block:7px; }
 }
 .phead .row{ row-gap:12px; }
+/* With only a crumb and a heading in it, the full page-head padding leaves
+   a hole above the first card. */
+.phead-slim{ padding-bottom:clamp(36px,5.5vh,64px); }
+.phead-slim .phead-in{ grid-template-columns:1fr; }
 
 /* ---------- Two-column split ---------- */
 .two{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(30px,5vw,80px); align-items:center; }
