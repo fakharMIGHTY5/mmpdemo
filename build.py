@@ -23,7 +23,7 @@ OUT = ROOT
 LEAD_ENDPOINT = "/api/lead"
 LEAD_CC = "info@moisturemasterpros.com"
 
-ASSET_V = "156"   # bump to bust the CSS/JS cache after a change
+ASSET_V = "157"   # bump to bust the CSS/JS cache after a change
 
 SITE = {
     "name": "Moisture Master Pros",
@@ -150,6 +150,101 @@ def head(title, desc, depth, canonical, extra="", jsonld=None):
 """
 
 
+def book_url():
+    """Housecall Pro's own widget builds its booking link this way, so we
+    derive ours from the same two values rather than storing a third thing
+    that can go stale. Using it as the href means the button works as an
+    ordinary link before any script has loaded, and still works if their
+    script never loads at all."""
+    b = SITE_CONTENT["pricing"]["book"]
+    return "https://book.housecallpro.com/book/%s/%s?v2=true" % (b["org"], b["token"])
+
+
+def price_card(c):
+    """One vertical card. Lynn asked for vertical, and they stay vertical
+    on a phone rather than becoming a carousel nobody swipes."""
+    inc = "".join("<li>%s</li>" % html.escape(x) for x in c["inc"])
+    pick = " is-pick" if c.get("pick") else ""
+    tag = '<span class="pc-tag">Most asked for</span>' if c.get("pick") else ""
+    qual = '<span class="pc-qual">%s</span>' % html.escape(c["qual"]) if c.get("qual") else ""
+    if c["price"].startswith("$"):
+        money = ('<span class="pc-from">Starting at</span>'
+                 '<span class="pc-num">%s</span>%s' % (html.escape(c["price"]), qual))
+        cta = ('<a class="b pc-go" href="%s" data-book rel="noopener">Book now</a>'
+               % book_url())
+    else:
+        money = ('<span class="pc-from">Scope</span>'
+                 '<span class="pc-talk">%s</span>' % html.escape(c["price"]))
+        cta = ('<a class="b b-line pc-go" href="tel:%s">Call to discuss</a>'
+               % SITE["tel_href"])
+    return f"""<article class="pc{pick}" data-r>
+      {tag}
+      <h3 class="pc-name">{html.escape(c['name'])}</h3>
+      <p class="pc-for">{html.escape(c['for'])}</p>
+      <ul class="pc-inc">{inc}</ul>
+      <div class="pc-foot">
+        <p class="pc-price">{money}</p>
+        {cta}
+      </div>
+    </article>"""
+
+
+def price_cards():
+    """The pricing page itself: residential, then commercial kept well
+    apart from it, which is what Lynn asked for."""
+    P = SITE_CONTENT["pricing"]
+    res = "".join(price_card(c) for c in P["residential"])
+    com = price_card(P["commercial"])
+    return f"""<section class="panel panel-auto">
+  <div class="inner">
+    <div class="pr-head" data-r>
+      <p class="kicker">Residential</p>
+      <h2 class="d2">For a house, a condo or a rowhome.</h2>
+      <p class="t1">{html.escape(P['credit'])}</p>
+    </div>
+    <div class="pc-grid">{res}</div>
+  </div>
+</section>
+
+<section class="panel panel-auto paper">
+  <div class="inner">
+    <div class="pr-head" data-r>
+      <p class="kicker">Commercial</p>
+      <h2 class="d2">For a building, a portfolio or a multi-unit.</h2>
+      <p class="t1">Priced on what the building actually needs, because no two of them are the same.</p>
+    </div>
+    <div class="pc-grid pc-one">{com}</div>
+    <p class="pr-note" data-r>{html.escape(P['note'])}</p>
+  </div>
+</section>"""
+
+
+def price_strip():
+    """The home page, directly under the hero: the three residential
+    prices at a glance and a way through to the page."""
+    P = SITE_CONTENT["pricing"]
+    rows = "".join(
+        f"""<a class="ps-row" href="pricing.html">
+          <span class="ps-name">{html.escape(c['name'].replace(' Inspection', ''))}</span>
+          <span class="ps-line"></span>
+          <span class="ps-price">{html.escape(c['price'])}</span>
+        </a>""" for c in P["residential"])
+    return f"""<section class="panel panel-tight">
+  <div class="inner ps" data-r>
+    <div class="ps-say">
+      <p class="kicker">Assessments and inspections</p>
+      <h2 class="d2">Choose the right inspection.</h2>
+      <p class="t1">{html.escape(P['lead'])}</p>
+      <a class="ps-more" href="pricing.html">Explore pricing {icon('chev')}</a>
+    </div>
+    <div class="ps-list">
+      {rows}
+      <p class="ps-fine">Commercial is priced on the building. {html.escape(P['credit'])}</p>
+    </div>
+  </div>
+</section>"""
+
+
 def nav(depth, active=""):
     items = []
     for s in SERVICES:
@@ -173,6 +268,7 @@ def nav(depth, active=""):
           <a href="{rel(depth,'services.html')}"><b>All services</b><span>See everything we fix</span></a>
         </div>
       </div>
+      <a href="{rel(depth,'pricing.html')}"{cur('pricing')}>Pricing</a>
       <a href="{rel(depth,'case-studies.html')}"{cur('case-studies')}>Case Studies</a>
       <a href="{rel(depth,'about.html')}"{cur('about')}>About</a>
       <a href="{rel(depth,'contact-us.html')}"{cur('contact')}>Contact</a>
@@ -222,7 +318,8 @@ def foot(depth):
       {svc_html}
       <div>
         <p class="foot-h">Company</p>
-        {rest}<a href="{rel(depth,'case-studies.html')}">Case studies</a>
+        {rest}<a href="{rel(depth,'pricing.html')}">Pricing</a>
+        <a href="{rel(depth,'case-studies.html')}">Case studies</a>
         <a href="{rel(depth,'work.html')}">Photo reports</a>
         <a href="{rel(depth,'commercial.html')}">Commercial</a>
         <a href="{rel(depth,'about.html')}">About</a>
@@ -343,6 +440,45 @@ def faq_schema(faqs):
              "acceptedAnswer": {"@type": "Answer", "text": f["a"]}}
             for f in faqs
         ],
+    }
+
+
+def price_schema():
+    """The prices are on the page for people; this puts the same numbers
+    where Google and the AI crawlers read them, from the same one source
+    in site.json, so the two can never drift apart."""
+    P = SITE_CONTENT["pricing"]
+    items = []
+    for c in P["residential"] + [P["commercial"]]:
+        offer = {
+            "@type": "Offer",
+            "name": c["name"],
+            "description": c["for"],
+            "availableAtOrFrom": {"@type": "Place", "name": "Greater Philadelphia Area"},
+            "itemOffered": {"@type": "Service", "name": c["name"],
+                            "serviceType": "Moisture and mold inspection",
+                            "provider": {"@type": "HomeAndConstructionBusiness", "name": SITE["name"]}},
+        }
+        if c["price"].startswith("$"):
+            offer["priceCurrency"] = "USD"
+            offer["priceSpecification"] = {
+                "@type": "PriceSpecification",
+                "priceCurrency": "USD",
+                "minPrice": c["price"].replace("$", "").replace(",", ""),
+                "valueAddedTaxIncluded": False,
+            }
+        else:
+            offer["priceSpecification"] = {"@type": "PriceSpecification",
+                                           "priceCurrency": "USD",
+                                           "description": c["price"]}
+        items.append(offer)
+    return {
+        "@context": "https://schema.org",
+        "@type": "OfferCatalog",
+        "name": "Inspection pricing",
+        "url": SITE["url"] + "/pricing.html",
+        "itemListElement": items,
+        "disambiguatingDescription": P["note"],
     }
 
 
@@ -571,6 +707,9 @@ def body_of(name):
     t = t.replace("{{SVC_CARDS}}", svc_cards())
     t = t.replace("{{SVC_CARDS_6}}", svc_cards(limit=6))
     t = t.replace("{{SVC_CATS}}", svc_cat_buttons())
+    t = t.replace("{{PRICING}}", price_cards())
+    t = t.replace("{{PRICE_STRIP}}", price_strip())
+    t = t.replace("{{BOOK_URL}}", book_url())
     t = t.replace("{{QUIZ}}", quiz_block())
     t = t.replace("{{QUIZ_DATA}}", quiz_data())
     t = t.replace("{{QUIZ_INTRO}}", html.escape(SITE_CONTENT["quiz"]["intro"]))
@@ -1103,6 +1242,8 @@ def main():
                        "We find the water, fix the damage and prove it is dry. Leak detection, mold remediation and water damage repair across Philadelphia and Northern Delaware.", ""),
         "services.html": ("Mold, Leak & Water Damage Services | Moisture Master Pros",
                           "Leak detection, mold remediation, water damage, French drains, sump pumps, foundation repair, air sealing, stucco and exterior repair, explained plainly.", "services"),
+        "pricing.html": ("Inspection Pricing | Moisture Master Pros",
+                         "What a leak and mold inspection costs in Philadelphia. Partial from $500, full from $750, litigation-level from $1,250, commercial priced on the building.", "pricing"),
         "commercial.html": ("Commercial Property Services | Moisture Master Pros",
                             "Service plans, preventive maintenance and emergency readiness for property managers, facilities teams and building owners across Greater Philadelphia Area.", "commercial"),
         "work.html": ("Our Work: Leak & Mold Photo Reports | Moisture Master Pros",
@@ -1131,6 +1272,8 @@ def main():
             ld.append(crumb_schema([("Home", ""), (title.split(" | ")[0], fn)]))
         if fn == "contact-us.html":
             ld.append(faq_schema(SITE_CONTENT["faq"]))
+        if fn == "pricing.html":
+            ld.append(price_schema())
         write(fn, title, desc, body_of(fn), depth=0, active=active, jsonld=ld)
 
     for s in SERVICES:

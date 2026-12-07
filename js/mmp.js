@@ -1915,6 +1915,76 @@
   });
 
   /* =========================================================
+     HOUSECALL PRO BOOKING
+
+     Every [data-book] is already an ordinary link to the booking page,
+     so booking works with no script at all, with the script blocked, or
+     if Housecall Pro is having a bad day.
+
+     Their widget is loaded on the first click and never on a page view.
+     That keeps a third party script we do not control off every visit,
+     which matters here: a form service in the request path is what got
+     this site flagged as malware once before, and the pages have just
+     been tuned for speed. If the script loads, the booking form opens
+     over the page. If it does not, the click falls through to the link.
+     ========================================================= */
+  (function () {
+    var links = $$('[data-book]');
+    if (!links.length) return;
+
+    // The href IS book.housecallpro.com/book/<org>/<token>?v2=true, which
+    // is exactly what their script builds, so the two cannot drift apart.
+    var m = (links[0].getAttribute('href') || '').match(/\/book\/([^\/]+)\/([^\/?#]+)/);
+    if (!m) return;
+
+    var state = 'idle';
+    var waiting = [];
+
+    function ready() { return !!(window.HCPWidget && window.HCPWidget.openModal); }
+
+    function load(cb) {
+      if (state === 'ready') return cb(true);
+      if (state === 'failed') return cb(false);
+      waiting.push(cb);
+      if (state === 'loading') return;
+      state = 'loading';
+
+      var done = false;
+      function finish(ok) {
+        if (done) return;
+        done = true;
+        state = ok ? 'ready' : 'failed';
+        waiting.splice(0).forEach(function (f) { f(ok); });
+      }
+
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://online-booking.housecallpro.com/script.js?token=' +
+              encodeURIComponent(m[2]) + '&orgName=' + encodeURIComponent(m[1]);
+      s.onload = function () { finish(ready()); };
+      s.onerror = function () { finish(false); };
+      // Their script can answer and still not define the widget, so do not
+      // leave somebody looking at a dead button either way.
+      setTimeout(function () { finish(ready()); }, 4000);
+      document.head.appendChild(s);
+    }
+
+    links.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (state === 'failed') return;              // let the link do its job
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        e.preventDefault();
+        a.setAttribute('aria-busy', 'true');
+        load(function (ok) {
+          a.removeAttribute('aria-busy');
+          if (ok) window.HCPWidget.openModal();
+          else window.location.href = a.getAttribute('href');
+        });
+      });
+    });
+  })();
+
+  /* =========================================================
      YEAR
      ========================================================= */
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });

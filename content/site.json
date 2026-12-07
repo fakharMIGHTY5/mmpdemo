@@ -389,5 +389,58 @@
         "body": "Several answers point to active, spreading water. At this stage the difference between a drying job and a full remediation is often days, not weeks. Book an assessment, or call us if water is moving right now."
       }
     ]
+  },
+  "pricing": {
+    "lead": "Every inspection starts with a reading rather than an opinion. Pick the one that matches what you are dealing with, or call and we will tell you which it is.",
+    "book": {
+      "org": "Moisture-Master-Pros",
+      "token": "e90404cd273f4515965648b6535501e8"
+    },
+    "residential": [
+      {
+        "name": "Partial Inspection",
+        "price": "$500",
+        "for": "A focused concern in up to two areas.",
+        "inc": [
+          "Up to two areas of concern",
+          "Thermal imaging and visual mold inspection",
+          "Findings with documentation and repair recommendations"
+        ]
+      },
+      {
+        "name": "Full Inspection",
+        "price": "$750",
+        "qual": "Homes 2,500 sq ft or less",
+        "pick": true,
+        "for": "Systemic issues, or more than one concern at once.",
+        "inc": [
+          "Guaranteed leak tracing",
+          "Thermal imaging and visual mold inspection",
+          "Detailed findings report, documented to substantiate what we found"
+        ]
+      },
+      {
+        "name": "Litigation-Level Inspection",
+        "price": "$1,250",
+        "for": "Matters that need expanded inspection documentation.",
+        "inc": [
+          "Expanded inspection and leak tracing",
+          "Thermal imaging and visual mold inspection",
+          "Detailed findings report, documented to substantiate what we found"
+        ]
+      }
+    ],
+    "commercial": {
+      "name": "Commercial Inspection",
+      "price": "Discuss with our team",
+      "for": "Commercial, institutional and multi-unit properties.",
+      "inc": [
+        "Scope tailored to the building and the reported conditions",
+        "Thermal imaging and visual mold inspection",
+        "Detailed findings and supporting documentation"
+      ]
+    },
+    "note": "Starting prices apply to the base scope. The full inspection starts at $750 for homes 2,500 sq ft or less. Larger and luxury properties, and added areas such as attic or crawlspace inspections, may cost more. Visual mold inspection is not mold testing: sampling and testing are not included.",
+    "credit": "The fee is credited against the repair if you go ahead with us."
   }
 }
