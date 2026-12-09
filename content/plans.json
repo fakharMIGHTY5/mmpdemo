@@ -1,0 +1,604 @@
+{
+ "_note": "Taken from the seven Service Plan Brochure PDFs in Quennie's Google Drive folder, all dated 3 September 2025 and owned by info@moisturemasterpros.com: MMP Plan Overview, and a Service Plan, Preventive Maintenance Plan and Emergency Readiness Plan for each of Residential and Commercial. The tier contents and the exclusions are lifted from those brochures and should not be changed without asking. The brochures carry no prices, so this page carries none either. The brochures also give 1-833-466-4788 and 150 Monument Road, Suite 207, Bala Cynwyd PA 19004, neither of which matches the site; the site's own number is used here pending confirmation.",
+ "intro": "Three plans, five tiers, for homes and for commercial buildings. Every tier includes everything in the tier below it.",
+ "lead": "Most of what we are called out for was visible months earlier to somebody looking for it. A plan is us doing the looking, on a schedule, so the first you hear of a problem is from us rather than from the ceiling.",
+ "cumulative": "Each tier includes everything in the tiers beneath it. Gold is Silver plus what is listed, Platinum is Gold plus what is listed, and so on up.",
+ "rates": "Special rates for AAA and AARP members.",
+ "pricing_note": "Plans are priced on the property, so there is no list price. Tell us the building and we will tell you what the tiers cost for it.",
+ "sectors": [
+  {
+   "key": "residential",
+   "label": "Residential",
+   "blurb": "For homeowners. Inspections of the house, the systems in it and the ground around it."
+  },
+  {
+   "key": "commercial",
+   "label": "Commercial",
+   "blurb": "For property managers, facilities teams and owners. Hotels, apartment buildings, condos and offices."
+  }
+ ],
+ "plans": [
+  {
+   "sector": "residential",
+   "slug": "residential-service-plan",
+   "name": "Service Plan",
+   "head": "Two inspections a year, before anything is wrong.",
+   "lead": "A standing relationship rather than a call-out. We come out on a schedule, look at the things that fail quietly, and write up what we find.",
+   "about": "Interior and exterior inspections, advanced leak and mold detection, and checks on the structure itself. Higher tiers add more visits, more systems and a bigger discount on any work that comes out of them.",
+   "helps": [
+    [
+     "Prevent costly repairs",
+     "Two inspections a year, plumbing and water heater included, catch things while they are still small."
+    ],
+    [
+     "Find hidden problems",
+     "Thermal imaging and moisture readings find leaks behind finishes before they become structural."
+    ],
+    [
+     "Keep the structure sound",
+     "Windows, doors, pointing and grading checked on a cycle rather than after a failure."
+    ],
+    [
+     "Protect your family's health",
+     "Mold and microbial growth inspection, so a damp smell gets a cause rather than a candle."
+    ],
+    [
+     "Get ready for the season",
+     "Winter weatherization and grounds checks before the weather does the testing for you."
+    ],
+    [
+     "Save on the work itself",
+     "Up to 25 percent off major repairs and emergency call-outs."
+    ]
+   ],
+   "tiers": [
+    {
+     "name": "Silver",
+     "sub": "",
+     "includes": [
+      "Two home inspections per year"
+     ],
+     "excludes": "Major repairs, mold remediation and emergency services."
+    },
+    {
+     "name": "Gold",
+     "sub": "Silver plus",
+     "includes": [
+      "Brick pointing inspection",
+      "Material transition seam inspection"
+     ],
+     "excludes": "Major repairs, advanced diagnostics and emergency services beyond what is specified."
+    },
+    {
+     "name": "Platinum",
+     "sub": "Gold plus",
+     "includes": [
+      "Two additional home inspections",
+      "Odor-related inspection",
+      "10 percent discount on major services"
+     ],
+     "excludes": "Major structural repairs, extensive mold remediation and emergency services beyond what is specified."
+    },
+    {
+     "name": "Triple Platinum",
+     "sub": "Platinum plus",
+     "includes": [
+      "Comprehensive structural inspection",
+      "Grading inspection",
+      "Thermal imaging and moisture inspection",
+      "20 percent discount on major services"
+     ],
+     "excludes": "Extensive repairs or upgrades not listed in the plan. Additional emergency services beyond the included limit."
+    },
+    {
+     "name": "Elite",
+     "sub": "Triple Platinum plus",
+     "includes": [
+      "Plumbing inspection",
+      "Water heater inspection",
+      "HVAC inspection",
+      "Sump pump and French drain inspection",
+      "Stucco inspection",
+      "Mold and microbial growth inspection",
+      "Advanced energy efficiency assessments",
+      "Pool leak inspection",
+      "Detailed grounds and landscape water inspection",
+      "Detailed reports with photos after each inspection",
+      "Follow-up visits",
+      "Priority scheduling",
+      "25 percent discount on major repairs and emergency responses"
+     ],
+     "excludes": "Extensive structural modifications or installations not specified in the plan."
+    }
+   ]
+  },
+  {
+   "sector": "residential",
+   "slug": "residential-preventive-maintenance-plan",
+   "name": "Preventive Maintenance Plan",
+   "head": "The cheapest water damage is the kind that never happens.",
+   "lead": "Foundation, structure, grading and caulking checked on a cycle. Winter weatherization and moisture sensors where they are needed.",
+   "about": "Every tier is a number of visits a year and what gets looked at on each one. Higher tiers add 24/7 support, a dedicated account manager, quarterly written reports and up to 25 percent off anything that needs doing.",
+   "helps": [
+    [
+     "Foundation stability",
+     "Routine checks for settling and water damage, before a crack becomes a quote."
+    ],
+    [
+     "Structural integrity",
+     "Ongoing assessment of the elements holding the house up."
+    ],
+    [
+     "Grading and drainage",
+     "Water sent away from the building rather than into it."
+    ],
+    [
+     "Window and door seals",
+     "Caulking inspected before the draft turns into damp."
+    ],
+    [
+     "Moisture detection",
+     "Sensors and inspections that find a leak before the ceiling does."
+    ],
+    [
+     "Energy efficiency",
+     "Annual tune-ups and assessments that show up on the utility bill."
+    ],
+    [
+     "24/7 support",
+     "Round-the-clock assistance and priority scheduling in an emergency."
+    ],
+    [
+     "Seasonal and custom care",
+     "Tailored seasonal services and detailed maintenance reports."
+    ]
+   ],
+   "tiers": [
+    {
+     "name": "Silver",
+     "sub": "",
+     "includes": [
+      "One home inspection per year"
+     ],
+     "excludes": "Major structural repairs, extensive remediation or services beyond the inspection scope."
+    },
+    {
+     "name": "Gold",
+     "sub": "Silver plus",
+     "includes": [
+      "Two home inspections per year",
+      "Moisture sensor installation",
+      "Customized maintenance plans",
+      "Annual tune-ups"
+     ],
+     "excludes": "Major repairs beyond minor sealing, emergency services outside the plan, or structural modifications."
+    },
+    {
+     "name": "Platinum",
+     "sub": "Gold plus",
+     "includes": [
+      "Three home inspections per year",
+      "Energy efficiency assessments",
+      "10 percent discount on foundation repairs, mold remediation, water damage restoration and additional sealant work"
+     ],
+     "excludes": "Structural repairs or emergency responses beyond the plan scope."
+    },
+    {
+     "name": "Triple Platinum",
+     "sub": "Platinum plus",
+     "includes": [
+      "Four home inspections per year",
+      "Quarterly inspections for continuous monitoring",
+      "Comprehensive health and safety assessment",
+      "Priority scheduling for faster response times",
+      "20 percent discount on major services"
+     ],
+     "excludes": "Extensive modifications or upgrades beyond the preventive scope."
+    },
+    {
+     "name": "Elite",
+     "sub": "Triple Platinum plus",
+     "includes": [
+      "Five home inspections per year",
+      "24/7 support line",
+      "Dedicated account manager",
+      "Annual comprehensive property health review",
+      "Follow-up visits",
+      "Access to our online courses for property owners and managers",
+      "Quarterly detailed preventive maintenance reports",
+      "Customized seasonal maintenance services",
+      "Foundation inspection",
+      "Structural inspection",
+      "Grading inspection",
+      "Window and door caulking inspection",
+      "Winter weatherization checks",
+      "Grounds and landscape water inspection",
+      "Pool leak inspection",
+      "25 percent discount on all required services, major repairs included"
+     ],
+     "excludes": "Any modifications, repairs or services beyond those specified in the plan."
+    }
+   ]
+  },
+  {
+   "sector": "residential",
+   "slug": "residential-emergency-readiness-plan",
+   "name": "Emergency Readiness Plan",
+   "head": "A plan agreed before the burst, not during it.",
+   "lead": "Rapid, specialized support when something goes wrong at home. We already hold your details, so the first hour is not spent gathering them.",
+   "about": "Certified technicians with thermal imaging to find hidden leaks fast, mold inspection and remediation, and water damage restoration. Tiers set how many emergency visits are included and how quickly we get to you.",
+   "helps": [
+    [
+     "Burst pipes",
+     "A 24/7 hotline and, on higher tiers, unlimited visits."
+    ],
+    [
+     "Severe storms",
+     "Priority scheduling and multiple emergency visits."
+    ],
+    [
+     "Winter weather",
+     "Thermal imaging and winter checks that find the problem early."
+    ],
+    [
+     "Flooding",
+     "Emergency inspection with moisture sensors and landscape checks."
+    ],
+    [
+     "Structural damage",
+     "Grading and drainage inspection, with enhanced support higher up."
+    ],
+    [
+     "Pool leaks",
+     "Pool leak inspection on the top tiers."
+    ],
+    [
+     "Health and safety",
+     "Immediate action on mold, with comprehensive inspection."
+    ],
+    [
+     "Emergency drills",
+     "Quarterly drills and preparedness checks on higher tiers."
+    ]
+   ],
+   "tiers": [
+    {
+     "name": "Silver",
+     "sub": "",
+     "includes": [
+      "One emergency visit per year"
+     ],
+     "excludes": "Additional emergency visits beyond the one included."
+    },
+    {
+     "name": "Gold",
+     "sub": "Silver plus",
+     "includes": [
+      "Up to two emergency visits per year",
+      "Semi-annual thermal imaging inspection"
+     ],
+     "excludes": "More than two emergency visits per year, major repairs and structural modifications."
+    },
+    {
+     "name": "Platinum",
+     "sub": "Gold plus",
+     "includes": [
+      "Up to four emergency visits per year",
+      "10 percent discount on major services"
+     ],
+     "excludes": "More than four emergency visits per year, major repairs and extensive mold remediation."
+    },
+    {
+     "name": "Triple Platinum",
+     "sub": "Platinum plus",
+     "includes": [
+      "Comprehensive emergency preparedness inspection",
+      "20 percent discount on major services"
+     ],
+     "excludes": "Structural repairs or modifications beyond included services."
+    },
+    {
+     "name": "Elite",
+     "sub": "Triple Platinum plus",
+     "includes": [
+      "Unlimited emergency visits per year",
+      "24/7 emergency hotline access",
+      "Dedicated emergency response team",
+      "Detailed emergency response plan",
+      "Priority scheduling for emergency services",
+      "Quarterly thermal imaging inspection",
+      "Annual thermal imaging inspection",
+      "Emergency inspection with moisture sensors",
+      "Quarterly emergency drills and preparedness checks",
+      "Integration with local emergency services",
+      "Grading and drainage emergency inspection",
+      "Pool leak emergency inspection",
+      "Detailed grounds and landscape water inspection",
+      "Window and door caulking inspection",
+      "Winter weatherization checks",
+      "Detailed reports with photos after each inspection",
+      "25 percent discount on all emergency services and required repairs"
+     ],
+     "excludes": "Any additional repairs or services outside the specified scope."
+    }
+   ]
+  },
+  {
+   "sector": "commercial",
+   "slug": "commercial-service-plan",
+   "name": "Service Plan",
+   "head": "The same diagnostics, on a schedule, with documentation.",
+   "lead": "Regular inspection of structural and operational elements, advanced diagnostics, and priority support. Built to stop unplanned downtime rather than react to it.",
+   "about": "For hotels, apartment buildings, condos and offices. Tiered so the frequency and the depth of inspection match the building, with discounts on any work that comes out of it.",
+   "helps": [
+    [
+     "Comprehensive property management",
+     "HVAC, plumbing and structural components inspected across the portfolio."
+    ],
+    [
+     "Proactive problem solving",
+     "Thermal imaging and moisture detection find hidden issues before they interrupt operations."
+    ],
+    [
+     "Tailored plans",
+     "Tiers designed around condos, offices and hotels rather than a house."
+    ],
+    [
+     "Health and safety assurance",
+     "Mold inspection that keeps the environment safe and compliant for tenants, staff and guests."
+    ],
+    [
+     "Insurance assistance",
+     "Claims streamlined and documentation kept to the standard your insurer expects."
+    ]
+   ],
+   "tiers": [
+    {
+     "name": "Silver",
+     "sub": "",
+     "includes": [
+      "Two property inspections per year"
+     ],
+     "excludes": "Major repairs, mold remediation and emergency services."
+    },
+    {
+     "name": "Gold",
+     "sub": "Silver plus",
+     "includes": [
+      "Brick pointing inspection",
+      "Material transition seam inspection"
+     ],
+     "excludes": "Major repairs, advanced diagnostics and emergency services beyond what is specified."
+    },
+    {
+     "name": "Platinum",
+     "sub": "Gold plus",
+     "includes": [
+      "Two additional property inspections",
+      "Odor-related inspection",
+      "10 percent discount on major services"
+     ],
+     "excludes": "Major structural repairs, extensive mold remediation and emergency services beyond what is specified."
+    },
+    {
+     "name": "Triple Platinum",
+     "sub": "Platinum plus",
+     "includes": [
+      "Comprehensive structural inspection",
+      "Grading inspection",
+      "Thermal imaging and moisture inspection",
+      "20 percent discount on major services"
+     ],
+     "excludes": "Extensive repairs or upgrades not listed in the plan. Additional emergency services beyond the included limit."
+    },
+    {
+     "name": "Elite",
+     "sub": "Triple Platinum plus",
+     "includes": [
+      "Plumbing inspection",
+      "Water heater inspection",
+      "HVAC inspection",
+      "Sump pump and French drain inspection",
+      "Stucco inspection",
+      "Mold and microbial growth inspection",
+      "Advanced energy efficiency assessments",
+      "Pool leak inspection",
+      "Detailed grounds and landscape water inspection",
+      "Detailed reports with photos after each inspection",
+      "Follow-up visits",
+      "Priority scheduling",
+      "25 percent discount on major repairs and emergency responses"
+     ],
+     "excludes": "Extensive structural modifications or installations not specified in the plan."
+    }
+   ]
+  },
+  {
+   "sector": "commercial",
+   "slug": "commercial-preventive-maintenance-plan",
+   "name": "Preventive Maintenance Plan",
+   "head": "Small failures found while they are still small.",
+   "lead": "Detailed interior and exterior inspection using thermal imaging and drone survey, on a cycle, so the building is maintained rather than repaired.",
+   "about": "Certified technicians diagnosing hidden leaks and mold concerns before they affect the structure or the operation. Higher tiers add quarterly monitoring, a dedicated account manager and written reports every quarter.",
+   "helps": [
+    [
+     "Enhanced structural integrity",
+     "Foundation and structural issues found early, before severe damage and a large bill."
+    ],
+    [
+     "Effective drainage management",
+     "Routine grounds and drainage inspection keeps water moving the right way."
+    ],
+    [
+     "Moisture control",
+     "Advanced sensors and inspection catch hidden moisture before mold follows."
+    ],
+    [
+     "Seasonal readiness",
+     "Customized seasonal maintenance for the weather that is actually coming."
+    ],
+    [
+     "Improved energy efficiency",
+     "Assessments that cut operational cost as well as risk."
+    ],
+    [
+     "Educational tools",
+     "Depending on tier, access to our online courses for owners and managers."
+    ]
+   ],
+   "tiers": [
+    {
+     "name": "Silver",
+     "sub": "",
+     "includes": [
+      "One property inspection per year"
+     ],
+     "excludes": "Major structural repairs, extensive remediation or services beyond the inspection scope."
+    },
+    {
+     "name": "Gold",
+     "sub": "Silver plus",
+     "includes": [
+      "Two property inspections per year",
+      "Moisture sensor installation",
+      "Customized maintenance plans",
+      "Annual tune-ups"
+     ],
+     "excludes": "Major repairs beyond minor sealing, emergency services outside the plan, or structural modifications."
+    },
+    {
+     "name": "Platinum",
+     "sub": "Gold plus",
+     "includes": [
+      "Three property inspections per year",
+      "Energy efficiency assessments",
+      "10 percent discount on foundation repairs, mold remediation, water damage restoration and additional sealant work"
+     ],
+     "excludes": "Structural repairs or emergency responses beyond the plan scope."
+    },
+    {
+     "name": "Triple Platinum",
+     "sub": "Platinum plus",
+     "includes": [
+      "Four property inspections per year",
+      "Quarterly inspections for continuous monitoring",
+      "Comprehensive health and safety assessment",
+      "Priority scheduling for faster response times",
+      "20 percent discount on major services"
+     ],
+     "excludes": "Extensive modifications or upgrades beyond the preventive scope."
+    },
+    {
+     "name": "Elite",
+     "sub": "Triple Platinum plus",
+     "includes": [
+      "Five property inspections per year",
+      "24/7 support line",
+      "Dedicated account manager",
+      "Annual comprehensive property health review",
+      "Follow-up visits",
+      "Access to our online courses for property owners and managers",
+      "Quarterly detailed preventive maintenance reports",
+      "Customized seasonal maintenance services",
+      "Foundation inspection",
+      "Structural inspection",
+      "Grading inspection",
+      "Window and door caulking inspection",
+      "Winter weatherization checks",
+      "Grounds and landscape water inspection",
+      "Pool leak inspection",
+      "25 percent discount on all required services, major repairs included"
+     ],
+     "excludes": "Any modifications, repairs or services beyond those specified in the plan."
+    }
+   ]
+  },
+  {
+   "sector": "commercial",
+   "slug": "commercial-emergency-readiness-plan",
+   "name": "Emergency Readiness Plan",
+   "head": "The building keeps running, even during the emergency.",
+   "lead": "For hotels, apartments, condos and offices. Thermal imaging inspections to find vulnerabilities in advance, priority scheduling and a 24/7 hotline when something gives way.",
+   "about": "Tiers set how often we inspect and how many emergency visits are included, with discounts from 10 to 25 percent on major repairs and emergency work.",
+   "helps": [
+    [
+     "Flooding or storm damage",
+     "Grading, drainage and pool leak emergency inspection find water problems fast."
+    ],
+    [
+     "Unexpected leaks or HVAC failures",
+     "24/7 hotline and priority scheduling keep tenant disruption short."
+    ],
+    [
+     "Fire or structural emergency",
+     "Quarterly drills and integration with local emergency services, with a dedicated response team."
+    ],
+    [
+     "Winter readiness",
+     "Weatherization and sealant inspection against ice buildup and cold-weather leaks."
+    ]
+   ],
+   "tiers": [
+    {
+     "name": "Silver",
+     "sub": "",
+     "includes": [
+      "One emergency visit per year"
+     ],
+     "excludes": "Additional emergency visits beyond the one included."
+    },
+    {
+     "name": "Gold",
+     "sub": "Silver plus",
+     "includes": [
+      "Up to two emergency visits per year",
+      "Semi-annual thermal imaging inspection"
+     ],
+     "excludes": "More than two emergency visits per year, major repairs and structural modifications."
+    },
+    {
+     "name": "Platinum",
+     "sub": "Gold plus",
+     "includes": [
+      "Up to four emergency visits per year",
+      "10 percent discount on major services"
+     ],
+     "excludes": "More than four emergency visits per year, major repairs and extensive mold remediation."
+    },
+    {
+     "name": "Triple Platinum",
+     "sub": "Platinum plus",
+     "includes": [
+      "Comprehensive emergency preparedness inspection",
+      "20 percent discount on major services"
+     ],
+     "excludes": "Structural repairs or modifications beyond included services."
+    },
+    {
+     "name": "Elite",
+     "sub": "Triple Platinum plus",
+     "includes": [
+      "Unlimited emergency visits per year",
+      "24/7 emergency hotline access",
+      "Dedicated emergency response team",
+      "Detailed emergency response plan",
+      "Priority scheduling for emergency services",
+      "Quarterly thermal imaging inspection",
+      "Annual thermal imaging inspection",
+      "Emergency inspection with moisture sensors",
+      "Quarterly emergency drills and preparedness checks",
+      "Integration with local emergency services",
+      "Grading and drainage emergency inspection",
+      "Pool leak emergency inspection",
+      "Detailed grounds and landscape water inspection",
+      "Window and door caulking inspection",
+      "Winter weatherization checks",
+      "Detailed reports with photos after each inspection",
+      "25 percent discount on all emergency services and required repairs"
+     ],
+     "excludes": "Any additional repairs or services outside the specified scope."
+    }
+   ]
+  }
+ ]
+}

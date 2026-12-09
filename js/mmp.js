@@ -718,6 +718,26 @@
   }
 
   /* =========================================================
+     PLANS — residential / commercial switch
+     Both sectors are in the markup. Six plans on one page is more
+     than anyone reads, and nobody picking a plan for a house wants
+     to scroll past the hotel tiers to find it.
+     ========================================================= */
+  var pswitch = $('[data-plan-switch]');
+  if (pswitch) {
+    var sectors = $$('[data-sector]');
+    var jumps = $$('[data-sector-link]');
+    pswitch.addEventListener('click', function (e) {
+      var btn = e.target.closest('button');
+      if (!btn) return;
+      var want = btn.getAttribute('data-plan-go');
+      $$('button', pswitch).forEach(function (b) { b.setAttribute('aria-current', String(b === btn)); });
+      sectors.forEach(function (sec) { sec.hidden = sec.getAttribute('data-sector') !== want; });
+      jumps.forEach(function (j) { j.hidden = j.getAttribute('data-sector-link') !== want; });
+    });
+  }
+
+  /* =========================================================
      BEFORE / AFTER
      ========================================================= */
   $$('[data-ba]').forEach(function (ba) {

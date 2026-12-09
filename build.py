@@ -23,7 +23,7 @@ OUT = ROOT
 LEAD_ENDPOINT = "/api/lead"
 LEAD_CC = "info@moisturemasterpros.com"
 
-ASSET_V = "166"   # bump to bust the CSS/JS cache after a change
+ASSET_V = "168"   # bump to bust the CSS/JS cache after a change
 
 SITE = {
     "name": "Moisture Master Pros",
@@ -73,6 +73,8 @@ with open(os.path.join(ROOT, "content", "site.json")) as f:
     SITE_CONTENT = json.load(f)
 with open(os.path.join(ROOT, "content", "cases.json")) as f:
     CASES = json.load(f)
+with open(os.path.join(ROOT, "content", "plans.json")) as f:
+    PLANS = json.load(f)
 SERVICES = DATA["services"]
 CATS = DATA["categories"]
 BY_SLUG = {s["slug"]: s for s in SERVICES}
@@ -275,6 +277,7 @@ def nav(depth, active=""):
         </div>
       </div>
       <a href="{rel(depth,'pricing.html')}"{cur('pricing')}>Pricing</a>
+      <a href="{rel(depth,'plans.html')}"{cur('plans')}>Plans</a>
       <a href="{rel(depth,'case-studies.html')}"{cur('case-studies')}>Case Studies</a>
       <a href="{rel(depth,'about.html')}"{cur('about')}>About</a>
       <a href="{rel(depth,'contact-us.html')}"{cur('contact')}>Contact</a>
@@ -325,6 +328,7 @@ def foot(depth):
       <div>
         <p class="foot-h">Company</p>
         {rest}<a href="{rel(depth,'pricing.html')}">Pricing</a>
+        <a href="{rel(depth,'plans.html')}">Service plans</a>
         <a href="{rel(depth,'case-studies.html')}">Case studies</a>
         <a href="{rel(depth,'work.html')}">Photo reports</a>
         <a href="{rel(depth,'commercial.html')}">Commercial</a>
@@ -729,6 +733,14 @@ def body_of(name):
     t = t.replace("{{CASES_HOME}}", cases_home())
     t = t.replace("{{CASES_N}}", str(len(CASES["cases"])))
     t = t.replace("{{CASES_INTRO}}", html.escape(CASES["intro"]))
+    t = t.replace("{{PLAN_BLOCKS}}", plans_body())
+    t = t.replace("{{PLAN_SWITCH}}", plans_switch())
+    t = t.replace("{{PLAN_JUMP}}", plans_jump())
+    t = t.replace("{{PLAN_INTRO}}", html.escape(PLANS["intro"]))
+    t = t.replace("{{PLAN_LEAD}}", html.escape(PLANS["lead"]))
+    t = t.replace("{{PLAN_CUMULATIVE}}", html.escape(PLANS["cumulative"]))
+    t = t.replace("{{PLAN_RATES}}", html.escape(PLANS["rates"]))
+    t = t.replace("{{PLAN_PRICING_NOTE}}", html.escape(PLANS["pricing_note"]))
     return t
 
 
@@ -767,6 +779,85 @@ def cases_home(limit=3):
     order the index uses, and the button carries people to the rest."""
     return '<div class="cs-minis">%s</div>' % "".join(
         case_card(c) for c in CASES["cases"][:limit])
+
+
+def plan_tier(ti, i, n):
+    """One tier. The brochures express these cumulatively, so Gold reads as
+    'Silver plus these', and the card has to say so or the lists look like
+    Gold has fewer services than Silver rather than four more."""
+    sub = (f'<span class="pt-sub">{html.escape(ti["sub"])}</span>'
+           if ti["sub"] else '<span class="pt-sub">Where it starts</span>')
+    inc = "".join("<li>%s</li>" % html.escape(x) for x in ti["includes"])
+    exc = (f'<p class="pt-not"><b>Not covered</b> {html.escape(ti["excludes"])}</p>'
+           if ti.get("excludes") else "")
+    return f"""
+        <div class="pt" data-r>
+          <div class="pt-head">
+            <span class="pt-n">{i} of {n}</span>
+            <h4>{html.escape(ti["name"])}</h4>
+            {sub}
+          </div>
+          <ul class="pt-list">{inc}</ul>
+          {exc}
+        </div>"""
+
+
+def plan_block(pl):
+    """One plan: the pitch, what it is for, then its five tiers."""
+    tiers = "".join(plan_tier(t, i + 1, len(pl["tiers"]))
+                    for i, t in enumerate(pl["tiers"]))
+    helps = "".join(
+        f'<li><strong>{html.escape(h)}</strong> {html.escape(b)}</li>'
+        for h, b in pl["helps"])
+    return f"""
+      <article class="plan-block" id="{pl['slug']}" data-r>
+        <div class="plan-top">
+          <div>
+            <p class="kicker">{html.escape(pl["name"])}</p>
+            <h3 class="d3">{html.escape(pl["head"])}</h3>
+            <p class="t1">{html.escape(pl["lead"])}</p>
+            <p class="plan-about">{html.escape(pl["about"])}</p>
+          </div>
+          <ul class="signs plan-helps">{helps}</ul>
+        </div>
+        <div class="pt-grid">{tiers}</div>
+      </article>"""
+
+
+def plans_for(key):
+    return [p for p in PLANS["plans"] if p["sector"] == key]
+
+
+def plans_body():
+    """Both sectors in the markup, one shown at a time. Six plans is a lot of
+    page, and nobody reads the commercial tiers to pick a plan for a house."""
+    out = []
+    for i, sec in enumerate(PLANS["sectors"]):
+        blocks = "".join(plan_block(p) for p in plans_for(sec["key"]))
+        out.append(
+            '<div class="plan-sector" data-sector="%s"%s>'
+            '<p class="plan-sector-lede">%s</p>%s</div>'
+            % (sec["key"], "" if i == 0 else ' hidden', html.escape(sec["blurb"]), blocks))
+    return "".join(out)
+
+
+def plans_switch():
+    return "".join(
+        '<button data-plan-go="%s"%s>%s</button>'
+        % (sec["key"], ' aria-current="true"' if i == 0 else "", html.escape(sec["label"]))
+        for i, sec in enumerate(PLANS["sectors"]))
+
+
+def plans_jump():
+    """A short contents list, because the page is long and somebody arriving
+    from a phone call wants one of the three, not all three."""
+    rows = []
+    for i, sec in enumerate(PLANS["sectors"]):
+        for p in plans_for(sec["key"]):
+            rows.append('<a class="pj" href="#%s" data-sector-link="%s"%s>%s</a>'
+                        % (p["slug"], sec["key"], "" if i == 0 else " hidden",
+                           html.escape(p["name"])))
+    return "".join(rows)
 
 
 def case_photo(ph, depth=1, wide=False):
@@ -1363,10 +1454,20 @@ def llms_txt():
     for c in CASES["cases"]:
         lines.append("- [%s](%s/case-studies/%s.html): %s"
                      % (c["title"], u, c["slug"], c["dek"]))
+    lines += ["", "## Service plans", "",
+              "Ongoing plans for homes and commercial buildings, in three kinds "
+              "(Service, Preventive Maintenance, Emergency Readiness) and five "
+              "tiers each (Silver, Gold, Platinum, Triple Platinum, Elite). "
+              "Each tier includes everything in the tier below it. Plans are "
+              "priced on the property, so no list price is published.", ""]
+    for pl in PLANS["plans"]:
+        lines.append("- [%s %s](%s/plans.html#%s): %s"
+                     % (pl["sector"].capitalize(), pl["name"], u, pl["slug"], pl["lead"]))
     lines += ["", "## Key pages", "",
               "- [Home](%s/)" % u,
               "- [All services](%s/services.html)" % u,
               "- [Case studies](%s/case-studies.html)" % u,
+              "- [Residential and commercial service plans](%s/plans.html)" % u,
               "- [Commercial property services](%s/commercial.html): %s" % (u, SITE_CONTENT["commercial"]["lead"]),
               "- [Our work, photo reports](%s/work.html)" % u,
               "- [About and credentials](%s/about.html)" % u,
@@ -1423,6 +1524,8 @@ def main():
                           "Leak detection, mold remediation, water damage, French drains, sump pumps, foundation repair, air sealing, stucco and exterior repair, explained plainly.", "services"),
         "pricing.html": ("Inspection Pricing | Moisture Master Pros",
                          "What a leak and mold inspection costs in Philadelphia. Partial from $500, full from $750, litigation-level from $1,250, commercial priced on the building.", "pricing"),
+        "plans.html": ("Residential & Commercial Service Plans | Moisture Master Pros",
+                       "Service, preventive maintenance and emergency readiness plans for homes and commercial buildings. Five tiers, from one inspection a year to unlimited emergency visits.", "plans"),
         "commercial.html": ("Commercial Property Services | Moisture Master Pros",
                             "Service plans, preventive maintenance and emergency readiness for property managers, facilities teams and building owners across Greater Philadelphia Area.", "commercial"),
         "work.html": ("Our Work: Leak & Mold Photo Reports | Moisture Master Pros",
