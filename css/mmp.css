@@ -776,12 +776,23 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 .ask-form input::placeholder{ color:rgba(255,255,255,.55); }
 .ask-form input:focus{ outline:none; }
 .ask-form .b{ height:50px; flex:none; }
+/* The number used to sit in this line at .58rem, half-opacity, letter-spaced
+   and uppercase: styled as a footnote on the one line of the page that asks
+   someone to pick up the phone. Lynn called it on 7 December. The words round
+   it stay quiet; the number itself is now the loudest thing in the box after
+   the button, and tall enough to be a thumb target on a phone. */
 .ask-note{
-  margin:14px 0 0; font-family:var(--fm); font-size:.58rem; letter-spacing:.18em;
-  text-transform:uppercase; color:rgba(255,255,255,.5);
+  margin:20px 0 0; font-family:var(--fm); font-size:.62rem; letter-spacing:.14em;
+  text-transform:uppercase; color:rgba(255,255,255,.55); line-height:2;
 }
-.ask-note a{ color:rgba(255,255,255,.8); }
-.ask-note a:hover{ color:#fff; }
+.ask-note a{
+  display:inline-block; vertical-align:middle; margin:0 8px; padding:2px 0;
+  font-family:var(--fd); font-size:clamp(27px,2.7vw,36px); font-weight:700;
+  letter-spacing:-.02em; text-transform:none; color:#fff;
+  border-bottom:2px solid rgba(255,255,255,.3);
+  transition:color .3s var(--ease), border-color .3s var(--ease);
+}
+.ask-note a:hover{ color:#fff; border-bottom-color:var(--sky); }
 /* light variant, for a pale panel */
 .ask.light .ask-form{
   background:var(--white); border-color:var(--line); backdrop-filter:none;
@@ -790,7 +801,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 .ask.light .ask-form input{ color:var(--ink); }
 .ask.light .ask-form input::placeholder{ color:var(--ink-3); }
 .ask.light .ask-note{ color:var(--ink-3); }
-.ask.light .ask-note a{ color:var(--blue); }
+.ask.light .ask-note a{ color:var(--blue); border-bottom-color:rgba(6,42,94,.24); }
 
 /* On a phone the pill becomes a stack. flex:none matters most: the base
    rule gives the input flex:1, a flex-basis of 0 on the main axis, and
@@ -800,6 +811,10 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   .ask-form{ flex-direction:column; border-radius:24px; padding:10px; }
   .ask-form input{ flex:none; height:52px; padding:0 16px; text-align:center; }
   .ask-form .b{ width:100%; }
+  /* Inline, the number is wide enough on a phone to push the words after it
+     onto a second line and split the phrase. Giving it its own line keeps
+     "and talk to a person" whole and makes the tap target the full height. */
+  .ask-note a{ display:block; width:max-content; margin:10px auto; }
 }
 
 /* The panel the contact form turns into once it has sent. It used to

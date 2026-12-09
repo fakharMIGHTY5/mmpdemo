@@ -23,7 +23,7 @@ OUT = ROOT
 LEAD_ENDPOINT = "/api/lead"
 LEAD_CC = "info@moisturemasterpros.com"
 
-ASSET_V = "163"   # bump to bust the CSS/JS cache after a change
+ASSET_V = "166"   # bump to bust the CSS/JS cache after a change
 
 SITE = {
     "name": "Moisture Master Pros",
@@ -919,7 +919,7 @@ def build_case(c, others):
         <input type="text" name="say" placeholder="Where it is, and how long it has been going on" aria-label="Tell us what you are seeing" maxlength="160" autocomplete="off">
         <button class="b" type="submit">Get started</button>
       </form>
-      <p class="ask-note">Or call <a href="tel:{SITE['tel_href']}">{SITE['tel']}</a> &middot; Philadelphia and northern Delaware</p>
+      <p class="ask-note">Or call <a href="tel:{SITE['tel_href']}">{SITE['tel']}</a> and talk to a person</p>
     </div>
   </div>
 </section>
@@ -1287,7 +1287,7 @@ def build_service(s):
         <input type="text" name="say" placeholder="Where it is, and how long it has been going on" aria-label="Tell us what you are seeing" maxlength="160" autocomplete="off">
         <button class="b" type="submit">Get started</button>
       </form>
-      <p class="ask-note">Or call <a href="tel:{SITE['tel_href']}">{SITE['tel']}</a> &middot; Philadelphia and northern Delaware</p>
+      <p class="ask-note">Or call <a href="tel:{SITE['tel_href']}">{SITE['tel']}</a> and talk to a person</p>
     </div>
   </div>
 </section>
