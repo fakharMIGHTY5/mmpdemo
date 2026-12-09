@@ -23,7 +23,7 @@ OUT = ROOT
 LEAD_ENDPOINT = "/api/lead"
 LEAD_CC = "info@moisturemasterpros.com"
 
-ASSET_V = "159"   # bump to bust the CSS/JS cache after a change
+ASSET_V = "163"   # bump to bust the CSS/JS cache after a change
 
 SITE = {
     "name": "Moisture Master Pros",
@@ -37,10 +37,10 @@ SITE = {
     "email": "info@moisturemasterpros.com",
 }
 
-# Pages kept out of search results and the sitemap. case-studies.html is a
-# "coming soon" placeholder: thin pages drag on the rest of the site. Remove
-# it from this set the day real case studies are published.
-NOINDEX = {"case-studies.html"}
+# Pages kept out of search results and the sitemap. Nothing is held back now
+# that Lynn's eighteen case studies are published; the set stays because the
+# next placeholder will want it.
+NOINDEX = set()
 
 # Public profiles that describe the same business. Search engines and AI
 # assistants use these to tie the website to the Google, BBB and social
@@ -104,11 +104,17 @@ def icon(name):
 
 
 # ----------------------------------------------------------------- chrome
-def head(title, desc, depth, canonical, extra="", jsonld=None):
+def head(title, desc, depth, canonical, extra="", jsonld=None, share=None):
     # index.html is served at the site root, so canonicalise it there
     robots = ('\n<meta name="robots" content="noindex, follow">' if canonical in NOINDEX
               else '\n<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">')
     canonical = "" if canonical == "index.html" else canonical
+    # A case study shares better as the job photograph than as the logo.
+    img, img_w, img_h, img_alt = (
+        (SITE["url"] + "/" + share["img"], share["w"], share["h"], share["alt"])
+        if share else
+        (SITE["url"] + "/assets/ui/logo-full.jpg", 1080, 1080, SITE["name"] + " logo"))
+    card = "summary_large_image" if share else "summary"
     ld = ""
     for block in (jsonld or []):
         ld += '\n<script type="application/ld+json">%s</script>' % json.dumps(block, indent=0).replace("</", "<\\/")
@@ -131,16 +137,16 @@ def head(title, desc, depth, canonical, extra="", jsonld=None):
 <meta name="theme-color" content="#00557F">
 <link rel="icon" href="{rel(depth,'assets/ui/favicon-32.png')}" sizes="32x32">
 <link rel="apple-touch-icon" href="{rel(depth,'assets/ui/favicon-180.png')}">
-<meta property="og:image" content="{SITE['url']}/assets/ui/logo-full.jpg">
-<meta property="og:image:width" content="1080">
-<meta property="og:image:height" content="1080">
-<meta property="og:image:alt" content="{SITE['name']} logo">
+<meta property="og:image" content="{html.escape(img)}">
+<meta property="og:image:width" content="{img_w}">
+<meta property="og:image:height" content="{img_h}">
+<meta property="og:image:alt" content="{html.escape(img_alt)}">
 <meta property="og:site_name" content="{SITE['name']}">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="{card}">
 <meta name="twitter:title" content="{html.escape(title)}">
 <meta name="twitter:description" content="{html.escape(desc)}">
-<meta name="twitter:image" content="{SITE['url']}/assets/ui/logo-full.jpg">
+<meta name="twitter:image" content="{html.escape(img)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -497,8 +503,8 @@ def crumb_schema(items):
 PAGES = []
 
 
-def write(path, title, desc, body, depth=0, active="", jsonld=None, extra=""):
-    full = head(title, desc, depth, path, extra, jsonld) + nav(depth, active) + body + foot(depth)
+def write(path, title, desc, body, depth=0, active="", jsonld=None, extra="", share=None):
+    full = head(title, desc, depth, path, extra, jsonld, share) + nav(depth, active) + body + foot(depth)
     dest = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     with open(dest, "w") as f:
@@ -719,76 +725,225 @@ def body_of(name):
     t = t.replace("{{PLANS}}", plans_block())
     t = t.replace("{{SECTORS}}", "".join(
         "<li>%s</li>" % html.escape(x) for x in SITE_CONTENT["commercial"]["sectors"]))
-    t = t.replace("{{CASES}}", cases_block())
-    t = t.replace("{{CASES_3}}", cases_block(limit=3, compact=True))
-    t = t.replace("{{CASE_FILTERS}}", case_filters())
+    t = t.replace("{{CASES}}", cases_index())
+    t = t.replace("{{CASES_HOME}}", cases_home())
+    t = t.replace("{{CASES_N}}", str(len(CASES["cases"])))
+    t = t.replace("{{CASES_INTRO}}", html.escape(CASES["intro"]))
     return t
 
 
-def case_filters():
-    seen, out = [], ['<button data-cgo="all" aria-current="true">Everything</button>']
+def case_slug_by_service():
+    """Which services have a written case study behind them. Used to put a
+    link on the service page, so a reader who is already convinced of the
+    problem can go and read how one of these actually ran."""
+    out = {}
     for c in CASES["cases"]:
-        if c["sector"] not in seen:
-            seen.append(c["sector"])
-            out.append('<button data-cgo="%s">%s</button>'
-                       % (c["sector"].lower(), html.escape(c["sector"])))
-    return "".join(out)
+        out.setdefault(c["svc"], []).append(c)
+    return out
 
 
-def cases_block(limit=None, compact=False, depth=0):
-    """Each case is a dossier: what the caller said, what we found, what we did.
-    The two are deliberately different, because that gap is the whole pitch."""
-    items = CASES["cases"][:limit] if limit else CASES["cases"]
-    out = []
-    for c in items:
-        stats = "".join(
-            '<div><b>%s</b><span>%s</span></div>' % (html.escape(v), html.escape(k))
-            for k, v in c["stats"])
-
-        if c.get("map"):
-            media = (f'<div class="ba" data-ba style="--p:52%">'
-                     f'<img src="{rel(depth, c["raw"])}" alt="{html.escape(c["alt"])}" loading="lazy">'
-                     f'<img class="after" src="{rel(depth, c["map"])}" alt="{html.escape(c["alt"])}" loading="lazy">'
-                     f'<span class="handle"></span><span class="lbl l">Photograph</span>'
-                     f'<span class="lbl r">Finding</span></div>')
-        else:
-            media = (f'<div class="fig"><img src="{rel(depth, c["raw"])}" '
-                     f'alt="{html.escape(c["alt"])}" loading="lazy"></div>')
-
-        if compact:
-            # on the home row every card uses the plain crop, so the three line up
-            flat = (f'<div class="fig"><img src="{rel(depth, c["raw"])}" '
-                    f'alt="{html.escape(c["alt"])}" loading="lazy"></div>')
-            out.append(f"""
-      <a class="cs-mini" href="{rel(depth,'case-studies.html')}" data-r>
-        {flat}
+def case_card(c, depth=0):
+    """The card used on the index and on the home page. One crop, one tag,
+    one title, so a row of them lines up whatever the photographs do."""
+    lead = c["photos"][0]
+    return f"""
+      <a class="cs-mini" href="{rel(depth, 'case-studies/%s.html' % c['slug'])}" data-r>
+        <div class="fig"><img src="{rel(depth, lead['img'])}" alt="{html.escape(c['title'])}: {html.escape(lead['label'].lower())}" loading="lazy" width="{lead['w']}" height="{lead['h']}"></div>
         <span class="cs-mini-tag">{html.escape(c['sector'])} &middot; {html.escape(c['service'])}</span>
         <h3>{html.escape(c['title'])}</h3>
-        <span class="lnk">Read the file {icon('arrow')}</span>
-      </a>""")
-            continue
+        <span class="lnk">Read the case study {icon('arrow')}</span>
+      </a>"""
 
-        out.append(f"""
-      <article class="cs" id="{c['id']}" data-sector="{c['sector'].lower()}" data-r>
-        <div class="cs-side">
-          <span class="cs-n">{c['n']}</span>
-          <span class="cs-sector">{html.escape(c['sector'])}</span>
-        </div>
-        <div class="cs-body">
-          <p class="cs-place">{html.escape(c['place'])} &middot; {html.escape(c['service'])}</p>
-          <h3 class="cs-title">{html.escape(c['title'])}</h3>
-          <div class="cs-media">{media}</div>
-          <dl class="cs-story">
-            <dt>What they told us</dt><dd>{html.escape(c['said'])}</dd>
-            <dt>What we found</dt><dd>{html.escape(c['found'])}</dd>
-            <dt>What we did</dt><dd>{html.escape(c['did'])}</dd>
-            <dt>How it ended</dt><dd>{html.escape(c['out'])}</dd>
-          </dl>
-          <div class="cs-stats">{stats}</div>
-          <a class="lnk" href="{rel(depth,'services/%s.html' % c['svc'])}">More on {html.escape(c['service'].lower())} {icon('arrow')}</a>
-        </div>
-      </article>""")
-    return "".join(out)
+
+def cases_index():
+    """Every case, alphabetically by name, which is how Lynn asked for them."""
+    return '<div class="cs-minis cs-all">%s</div>' % "".join(
+        case_card(c) for c in CASES["cases"])
+
+
+def cases_home(limit=3):
+    """A short row on the home page. The newest work is not necessarily the
+    most useful, so these are simply the first three alphabetically, the same
+    order the index uses, and the button carries people to the rest."""
+    return '<div class="cs-minis">%s</div>' % "".join(
+        case_card(c) for c in CASES["cases"][:limit])
+
+
+def case_photo(ph, depth=1, wide=False):
+    cap = ph["cap"].strip()
+    note = (f'<figcaption><b>{html.escape(ph["label"])}</b>'
+            + (f' {html.escape(cap)}' if cap else '') + '</figcaption>')
+    cls = "cg-fig wide" if wide else "cg-fig"
+    return (f'<figure class="{cls}">'
+            f'<img src="{rel(depth, ph["img"])}" alt="{html.escape(ph["label"])}"'
+            f' loading="lazy" width="{ph["w"]}" height="{ph["h"]}">{note}</figure>')
+
+
+def case_schema(c):
+    """An Article per case, so the write-ups can be read by search engines and
+    by the assistants people now ask instead of searching."""
+    url = "%s/case-studies/%s.html" % (SITE["url"], c["slug"])
+    return {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": url + "#article",
+        "headline": "%s: %s" % (c["title"], c["dek"]),
+        "description": c["dek"],
+        "articleSection": "Case study",
+        "about": {"@type": "Service", "name": c["service"],
+                  "url": "%s/services/%s.html" % (SITE["url"], c["svc"])},
+        "author": {"@type": "Organization", "name": SITE["name"], "url": SITE["url"]},
+        "publisher": {"@id": SITE["url"] + "/#business"},
+        "mainEntityOfPage": url,
+        "image": ["%s/%s" % (SITE["url"], ph["img"]) for ph in c["photos"][:6]],
+        "isPartOf": {"@type": "CollectionPage",
+                     "name": "Case Studies",
+                     "url": SITE["url"] + "/case-studies.html"},
+    }
+
+
+def build_case(c, others):
+    d = 1
+    lead = c["photos"][0]
+    # The gallery carries every photograph, the lead one included. It is the
+    # record of the job, and leaving the opening shot out of it breaks the
+    # before-and-after pairs on the shorter cases.
+    rest = c["photos"]
+    steps = "".join(
+        f'''<li><span class="n">{i + 1:02d}</span><div><h3>{html.escape(h)}</h3>
+          <p>{html.escape(b)}</p></div></li>'''
+        for i, (h, b) in enumerate(c["solution"]["steps"]))
+    gallery = "".join(
+        case_photo(ph, d, wide=(len(rest) % 2 == 1 and i == len(rest) - 1))
+        for i, ph in enumerate(rest))
+    more = "".join(case_card(o, d) for o in others)
+
+    body = f"""
+<section class="phead phead-case">
+  <div class="phead-in">
+    <div class="phead-txt">
+      <p class="crumb"><a href="{rel(d,'index.html')}">Home</a> &nbsp;/&nbsp; <a href="{rel(d,'case-studies.html')}">Case studies</a> &nbsp;/&nbsp; {html.escape(c['title'])}</p>
+      <span class="pill warm">{html.escape(c['sector'])} &middot; {html.escape(c['service'])}</span>
+      <h1 class="d2" style="margin:20px 0 22px;max-width:18ch">{html.escape(c['title'])}</h1>
+      <p class="t1" style="max-width:54ch">{html.escape(c['dek'])}</p>
+      <div class="row" style="margin-top:32px">
+        <a class="b" href="{rel(d,'contact-us.html')}">Tell us what you are seeing</a>
+        <a class="b b-ghost" href="tel:{SITE['tel_href']}">{icon('phone')} {SITE['tel']}</a>
+      </div>
+    </div>
+    <figure class="phead-fig phead-shot">
+      <img src="{rel(d, lead['img'])}" alt="{html.escape(c['title'])}: {html.escape(lead['label'].lower())}" width="{lead['w']}" height="{lead['h']}">
+      <figcaption>{html.escape(lead['label'])}{(' &middot; ' + html.escape(lead['cap'])) if lead['cap'] else ''}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="panel panel-auto">
+  <div class="inner">
+    <div class="two wide-l">
+      <div data-r>
+        <p class="kicker">01 The problem</p>
+        <p class="t1">{html.escape(c['problem'])}</p>
+      </div>
+      <div data-r data-d="1">
+        <p class="kicker">02 The investigation</p>
+        <p class="t1">{html.escape(c['investigation'])}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel panel-tight navy" data-nav="navy">
+  <div class="inner" style="max-width:760px">
+    <div data-r>
+      <p class="kicker">The homeowner takeaway</p>
+      <h2 class="d3" style="margin:0 0 18px">{html.escape(c['takeaway']['head'])}</h2>
+      <p class="t1">{html.escape(c['takeaway']['body'])}</p>
+    </div>
+  </div>
+</section>
+
+<section class="panel panel-auto">
+  <div class="inner">
+    <div style="max-width:56ch" data-r>
+      <p class="kicker">03 The solution</p>
+      <h2 class="d3">{html.escape(c['solution']['head'])}</h2>
+      <p class="t1" style="margin-top:16px">{html.escape(c['solution']['lead'])}</p>
+    </div>
+    <ol class="cs-steps" data-r data-d="1">{steps}</ol>
+  </div>
+</section>
+
+<section class="panel panel-auto paper">
+  <div class="inner">
+    <div data-r style="margin-bottom:clamp(26px,4vh,40px)">
+      <p class="kicker">From the job</p>
+      <h2 class="d3">What it looked like.</h2>
+    </div>
+    <div class="cg" data-r data-d="1">{gallery}</div>
+  </div>
+</section>
+
+<section class="panel panel-auto">
+  <div class="inner" style="max-width:860px">
+    <div data-r>
+      <p class="kicker">04 The result</p>
+      <p class="d3" style="margin:0 0 clamp(26px,4vh,36px)">{html.escape(c['result'])}</p>
+      <a class="lnk" href="{rel(d,'services/%s.html' % c['svc'])}">More on {html.escape(c['service'].lower())} {icon('arrow')}</a>
+    </div>
+  </div>
+</section>
+
+<section class="panel panel-auto paper">
+  <div class="inner">
+    <div class="mid" data-r style="margin-bottom:clamp(30px,5vh,50px)">
+      <p class="kicker">More case studies</p>
+      <h2 class="d3">Other jobs, written up the same way.</h2>
+    </div>
+    <div class="cs-minis">{more}</div>
+    <div class="row mid" style="margin-top:clamp(34px,5vh,52px)">
+      <a class="b b-ghost" href="{rel(d,'case-studies.html')}">All {len(CASES['cases'])} case studies</a>
+    </div>
+  </div>
+</section>
+
+<section class="panel panel-auto navy" data-nav="navy">
+  <div class="inner mid" style="max-width:760px">
+    <div data-r>
+      <p class="kicker">Next step</p>
+      <h2 class="d2" style="margin-bottom:20px">Seeing something like this?</h2>
+      <p class="t1" style="margin-bottom:clamp(28px,4vh,40px)">One line is enough. We will tell you whether this is the thing you are dealing with and what it takes to find out for certain.</p>
+    </div>
+    <div class="ask" data-ask data-ask-next="{rel(d,'contact-us.html')}" data-r data-d="1">
+      <form class="ask-form">
+        <input type="text" name="say" placeholder="Where it is, and how long it has been going on" aria-label="Tell us what you are seeing" maxlength="160" autocomplete="off">
+        <button class="b" type="submit">Get started</button>
+      </form>
+      <p class="ask-note">Or call <a href="tel:{SITE['tel_href']}">{SITE['tel']}</a> &middot; Philadelphia and northern Delaware</p>
+    </div>
+  </div>
+</section>
+"""
+    title = "%s Case Study | %s" % (c["title"], SITE["name"])
+    if len(title) > 62:
+        title = "%s | %s Case Study" % (c["service"], SITE["name"])
+    # The standfirst alone is about fifty characters, which Google pads out
+    # with whatever it finds. Giving it the problem as well fills the snippet
+    # with the sentence a worried homeowner would recognise.
+    desc = "%s %s" % (c["dek"], c["problem"])
+    if len(desc) > 185:
+        desc = desc[:182].rsplit(" ", 1)[0] + "..."
+    write(
+        "case-studies/%s.html" % c["slug"],
+        title, desc,
+        body, depth=1, active="case-studies",
+        share={"img": lead["img"], "w": lead["w"], "h": lead["h"],
+               "alt": "%s: %s" % (c["title"], lead["label"].lower())},
+        jsonld=[LOCAL_BUSINESS, case_schema(c),
+                crumb_schema([("Home", "index.html"),
+                              ("Case Studies", "case-studies.html"),
+                              (c["title"], "case-studies/%s.html" % c["slug"])])],
+    )
 
 
 def quiz_block():
@@ -1024,6 +1179,23 @@ def build_service(s):
         for r in s["related"] if r in BY_SLUG
     )
 
+    # If Lynn has written up a job in this category, put it here. A reader who
+    # has got this far is already convinced of the problem; what they want next
+    # is to see one of these actually run.
+    mine = case_slug_by_service().get(s["slug"], [])
+    svc_cases = ""
+    if mine:
+        svc_cases = f"""
+<section class="panel panel-auto" id="case-studies">
+  <div class="inner">
+    <div class="mid" data-r style="margin-bottom:clamp(30px,5vh,50px)">
+      <p class="kicker">{'Case studies' if len(mine) > 1 else 'Case study'}</p>
+      <h2 class="d3">{'Jobs' if len(mine) > 1 else 'A job'} we wrote up in full.</h2>
+    </div>
+    <div class="cs-minis{' two-up' if len(mine) == 2 else ''}">{''.join(case_card(c, 1) for c in mine)}</div>
+  </div>
+</section>"""
+
     start_label = {
         "inspection": "Book a paid inspection",
         "project": "Discuss this project",
@@ -1092,7 +1264,8 @@ def build_service(s):
 </section>
 {svc_form(s, d)}
 
-<section class="panel panel-auto">
+{svc_cases}
+<section class="panel panel-auto paper">
   <div class="inner">
     <div class="mid" data-r style="margin-bottom:clamp(30px,5vh,50px)">
       <p class="kicker">Related work</p>
@@ -1184,9 +1357,16 @@ def llms_txt():
     ]
     for s in SERVICES:
         lines.append("- [%s](%s/services/%s.html): %s" % (s["title"], u, s["slug"], s["blurb"]))
+    lines += ["", "## Case studies", "",
+              "Real Moisture Master Pros jobs: the problem, the investigation, "
+              "the repair and the result, with job photographs.", ""]
+    for c in CASES["cases"]:
+        lines.append("- [%s](%s/case-studies/%s.html): %s"
+                     % (c["title"], u, c["slug"], c["dek"]))
     lines += ["", "## Key pages", "",
               "- [Home](%s/)" % u,
               "- [All services](%s/services.html)" % u,
+              "- [Case studies](%s/case-studies.html)" % u,
               "- [Commercial property services](%s/commercial.html): %s" % (u, SITE_CONTENT["commercial"]["lead"]),
               "- [Our work, photo reports](%s/work.html)" % u,
               "- [About and credentials](%s/about.html)" % u,
@@ -1277,6 +1457,14 @@ def main():
 
     for s in SERVICES:
         build_service(s)
+
+    # Each case gets its own page. "others" is the three that follow it
+    # alphabetically, wrapping round, so every case points at three more and
+    # none of them is a dead end.
+    all_cases = CASES["cases"]
+    for i, c in enumerate(all_cases):
+        others = [all_cases[(i + k) % len(all_cases)] for k in (1, 2, 3)]
+        build_case(c, others)
 
     # sitemap + robots, so the SEO work has something to crawl
     urls = "".join(

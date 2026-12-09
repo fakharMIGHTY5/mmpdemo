@@ -2844,3 +2844,79 @@ a.cu-line:hover b{ color:var(--blue); }
   font:500 10px/1.7 var(--fm); letter-spacing:.16em; text-transform:uppercase;
   color:var(--ink-3);
 }
+
+/* ===========================================================
+   CASE STUDY PAGES
+   Lynn's eighteen write-ups, one page each. The grid of cards
+   reuses .cs-mini from the home row so the two never drift.
+   =========================================================== */
+.cs-minis.cs-all{ grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(18px,2.2vw,26px); }
+.cs-minis.two-up{ grid-template-columns:repeat(2,minmax(0,1fr)); max-width:720px; }
+
+/* The lead photograph in the page head. Unlike the service pages, which
+   carry a drawn scene, a case study has the real job to show. */
+.phead-case .phead-fig{ aspect-ratio:auto; background:transparent; overflow:visible; }
+.phead-shot img{ width:100%; height:auto; display:block;
+  border-radius:clamp(16px,1.8vw,26px); background:var(--paper); }
+.phead-shot figcaption{
+  margin:12px 2px 0; font:500 10px/1.7 var(--fm); letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-3);
+}
+/* The case photographs are portrait as often as landscape. A fixed ratio
+   keeps the page head from growing a third taller on the tall ones. */
+.phead-shot img{ aspect-ratio:4/3; object-fit:cover; }
+
+/* The four solution steps. The service pages use .pr-steps for the same
+   shape but carry no rule for it, so this one stands on its own. */
+.cs-steps{ list-style:none; margin:clamp(34px,5vh,56px) 0 0; padding:0;
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:clamp(18px,2vw,26px); counter-reset:none; }
+.cs-steps li{ display:grid; gap:12px; padding:clamp(20px,2vw,26px);
+  background:var(--white); border:1px solid var(--line); border-radius:20px; }
+.cs-steps .n{ font:700 13px/1 var(--fm); letter-spacing:.12em; color:var(--blue); }
+.cs-steps h3{ font:700 clamp(16px,1.3vw,18.5px)/1.34 var(--fd); letter-spacing:-.015em;
+  color:var(--ink); margin:0; }
+.cs-steps p{ margin:0; color:var(--muted); font-size:15px; line-height:1.68; }
+
+/* The job photographs. Two up, with the odd one out running full width so a
+   row is never left half empty. */
+.cg{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(16px,2vw,24px); }
+.cg-fig{ margin:0; }
+.cg-fig.wide{ grid-column:1 / -1; }
+.cg-fig img{ width:100%; aspect-ratio:4/3; object-fit:cover; display:block;
+  border-radius:18px; background:var(--white); }
+.cg-fig.wide img{ aspect-ratio:16/7; }
+/* The site-wide figcaption rule is uppercase mono, which is right for a
+   one-word credit and wrong for a sentence. These carry both. */
+.cg-fig figcaption{ margin:12px 2px 0; color:var(--muted); font-family:var(--f);
+  font-size:14px; line-height:1.6; letter-spacing:0; text-transform:none; }
+.cg-fig figcaption b{ display:block; margin-bottom:5px;
+  font:500 10px/1.8 var(--fm); letter-spacing:.16em; text-transform:uppercase;
+  color:var(--blue); }
+
+@media(max-width:900px){
+  .cs-minis.cs-all{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .cs-minis.two-up{ grid-template-columns:1fr; }
+  .phead-case .phead-fig{ display:none; }
+}
+@media(max-width:620px){
+  .cs-minis.cs-all{ grid-template-columns:1fr; }
+  .cg{ grid-template-columns:1fr; }
+  .cg-fig.wide{ grid-column:auto; }
+}
+
+/* The twenty-two service pages have carried .pr-steps since they were built,
+   with no rule behind it, so "How the work runs" rendered as a bulleted list
+   reading "- 01". Found while building the case studies, which sit on the
+   same pages. The shape matches .cs-steps; the colours suit the navy panel. */
+.pr-steps{ list-style:none; margin:0; padding:0; display:grid; gap:0; }
+.pr-steps li{ display:grid; gap:8px; padding:22px 0;
+  border-top:1px solid rgba(255,255,255,.14); }
+.pr-steps li:first-child{ border-top:0; padding-top:0; }
+.pr-steps .n{ font:500 11px/1.8 var(--fm); letter-spacing:.16em; color:var(--sky); }
+.pr-steps h3{ margin:0; font:700 clamp(16px,1.3vw,19px)/1.34 var(--fd);
+  letter-spacing:-.015em; color:#fff; }
+.pr-steps p{ margin:0; color:rgba(255,255,255,.72); font-size:15px; line-height:1.68;
+  max-width:52ch; }

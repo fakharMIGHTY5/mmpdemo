@@ -1,21 +1,52 @@
-<section class="soon">
-  <div class="soon-in">
-    <p class="kicker">Case studies</p>
-    <h1 class="d1">Coming soon.</h1>
-    <p class="soon-lead">We are writing these up properly: the call, what we actually found, what it took to put right, and what it came to. Real jobs, with the photographs and the readings that went with them.</p>
+<section class="phead phead-slim">
+  <div class="phead-in">
+    <div class="phead-txt">
+      <p class="crumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Case studies</p>
+      <h1 class="d2" style="margin:0 0 22px;max-width:20ch">What people call about is rarely what is wrong.</h1>
+      <p class="t1" style="max-width:56ch">{{CASES_INTRO}}</p>
+    </div>
+  </div>
+</section>
 
-    <ul class="soon-list">
-      <li><span>01</span> A ceiling stain that was not the roof</li>
-      <li><span>02</span> A basement that flooded every heavy rain</li>
-      <li><span>03</span> Recurring mold in three units of one stack</li>
-      <li><span>04</span> A front elevation that looked fine from the pavement</li>
-      <li><span>05</span> A common room floor lifting with no visible water</li>
-      <li><span>06</span> A portfolio survey before the winter</li>
-    </ul>
+<section class="panel panel-tight">
+  <div class="inner">
+    <div class="cs-bar" data-r>
+      <p class="cs-count"><b>{{CASES_N}}</b> &nbsp;case studies &middot; listed A to Z</p>
+      <p class="cs-note">Two more are with the team for final checks</p>
+    </div>
 
-    <div class="row" style="margin-top:clamp(36px,5vh,52px)">
-      <a class="b" href="work.html">See our photo reports</a>
-      <a class="b b-ghost" href="contact-us.html">Talk to us about your property</a>
+    {{CASES}}
+  </div>
+</section>
+
+<section class="panel panel-auto paper">
+  <div class="inner" style="max-width:860px">
+    <div data-r>
+      <p class="kicker">Why these read the way they do</p>
+      <h2 class="d3" style="margin-bottom:22px">A reading, not an opinion.</h2>
+      <p class="t1">Every one of these started with somebody describing a stain, a smell or a damp patch. None of them ended where the caller thought it would. That gap is the whole job: finding the water before anybody spends money putting the wall back.</p>
+      <p class="t1" style="margin-top:18px">The photographs are from the jobs themselves. Where a case documents an inspection rather than a completed repair, it says so.</p>
+    </div>
+    <div class="row" style="margin-top:clamp(32px,5vh,48px)">
+      <a class="b" href="contact-us.html">Tell us what you are seeing</a>
+      <a class="b b-line" href="services.html">See all 22 services</a>
+    </div>
+  </div>
+</section>
+
+<section class="panel panel-auto navy" data-nav="navy">
+  <div class="inner mid" style="max-width:760px">
+    <div data-r>
+      <p class="kicker">Next step</p>
+      <h2 class="d2" style="margin-bottom:20px">Tell us what is going on.</h2>
+      <p class="t1" style="margin-bottom:clamp(28px,4vh,40px)">One line is enough. We will tell you whether this is the thing you are dealing with and what it takes to find out for certain.</p>
+    </div>
+    <div class="ask" data-ask data-ask-next="contact-us.html" data-r data-d="1">
+      <form class="ask-form">
+        <input type="text" name="say" placeholder="Damp patch on the basement wall" aria-label="Tell us what you are seeing" maxlength="160" autocomplete="off">
+        <button class="b" type="submit">Get started</button>
+      </form>
+      <p class="ask-note">Or call <a href="tel:{{TEL_HREF}}">{{TEL}}</a> and talk to a person</p>
     </div>
   </div>
 </section>

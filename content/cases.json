@@ -1,186 +1,1239 @@
 {
-  "_note": "Representative project write ups for the demo, matched to the real assessment photography in assets/img. Every figure here is illustrative and must be replaced with real job records before this page goes live.",
-  "intro": "Six jobs, start to finish. What the caller described, what we actually found, what it took to put right, and what it cost.",
+  "_note": "Written by Lynn Hoban from Moisture Master Pros job records and signed off 12.2.26 to 12.5.26. The wording of problem, investigation, takeaway, solution and result is hers and should not be reworded without asking her. Photographs and captions are lifted from the same PDFs. Two further cases are with Josh for correction and will bring this to 20.",
+  "intro": "Eighteen jobs, written up the way we work them. What the homeowner saw, what the inspection found, what the repair involved and how each one finished.",
   "cases": [
     {
-      "id": "c1",
-      "n": "01",
+      "slug": "basement-waterproofing",
+      "title": "Basement Waterproofing",
+      "dek": "Targeted remediation and protective coating for interior crawlspace foundation walls.",
+      "svc": "basement-waterproofing",
+      "service": "Basement Waterproofing",
       "sector": "Residential",
-      "title": "A ceiling stain that was not the roof",
-      "place": "Row home, South Philadelphia",
-      "service": "Leak Detection",
-      "svc": "leak-detection",
-      "said": "Brown ring on the bedroom ceiling, growing slowly. Two roofers had already been out and found nothing wrong up top.",
-      "found": "Thermal showed a cooler band running away from the stain toward the bathroom wall, not toward the roof. The supply line to the shower valve had a pinhole leak soaking the joist bay and tracking sideways before it showed.",
-      "did": "Opened a single section of ceiling directly over the valve, replaced the failed run, dried the cavity to meter, then closed and finished it.",
-      "out": "One opening instead of a roof replacement. Ceiling repainted the same week.",
-      "stats": [
-        [
-          "Time on site",
-          "2 visits"
-        ],
-        [
-          "Opened up",
-          "One section"
-        ],
-        [
-          "Range",
-          "$900 to $1,400"
+      "problem": "A reported condensate pump overflow caused a mold issue in the basement utility area.",
+      "investigation": "Moisture Master Pros documented microbial growth on accessible crawlspace framing and masonry surfaces. The project focused on affected materials in the utility room and crawl space and on damage to interior foundation walls.",
+      "takeaway": {
+        "head": "Remediate affected materials before waterproofing.",
+        "body": "In this project, affected materials were removed and surfaces were cleaned and treated before the crawlspace masonry was coated."
+      },
+      "solution": {
+        "head": "From remediation to foundation protection",
+        "lead": "The project addressed affected basement materials before applying a protective foundation coating.",
+        "steps": [
+          [
+            "Remove affected materials",
+            "Made designated flood cuts and removed compromised drywall and insulation where required."
+          ],
+          [
+            "Clean and treat",
+            "Treated exposed framing and cleaned and treated designated concrete, trim, crawlspace framing and masonry surfaces."
+          ],
+          [
+            "Protect the foundation",
+            "Applied two coats of waterproof foundation coating to designated interior crawlspace masonry after remediation."
+          ]
         ]
+      },
+      "result": "Moisture Master Pros remediated affected basement areas and applied a protective coating to the interior crawlspace foundation walls.",
+      "photos": [
+        {
+          "img": "assets/img/cases/basement-waterproofing--utility-area-before-remediation.jpg",
+          "label": "Utility Area Before Remediation",
+          "cap": "",
+          "w": 900,
+          "h": 1200
+        },
+        {
+          "img": "assets/img/cases/basement-waterproofing--crawlspace-before-treatment.jpg",
+          "label": "Crawlspace Before Treatment",
+          "cap": "",
+          "w": 900,
+          "h": 1200
+        },
+        {
+          "img": "assets/img/cases/basement-waterproofing--utility-area-after-remediation.jpg",
+          "label": "Utility Area After Remediation",
+          "cap": "After targeted removal and cleaning.",
+          "w": 900,
+          "h": 1200
+        },
+        {
+          "img": "assets/img/cases/basement-waterproofing--crawlspace-after-treatment.jpg",
+          "label": "Crawlspace After Treatment",
+          "cap": "Framing after cleaning and treatment.",
+          "w": 899,
+          "h": 1200
+        },
+        {
+          "img": "assets/img/cases/basement-waterproofing--before-waterproofing.jpg",
+          "label": "Before Waterproofing",
+          "cap": "Interior crawlspace foundation masonry.",
+          "w": 1200,
+          "h": 896
+        },
+        {
+          "img": "assets/img/cases/basement-waterproofing--after-waterproofing.jpg",
+          "label": "After Waterproofing",
+          "cap": "Masonry after protective coating.",
+          "w": 1200,
+          "h": 896
+        }
       ],
-      "raw": "assets/img/report-thermal-ceiling.jpg",
-      "map": "",
-      "alt": "Thermal scan showing a cooler anomaly in a bedroom ceiling"
+      "n": "01"
     },
     {
-      "id": "c2",
-      "n": "02",
+      "slug": "concrete-repair",
+      "title": "Concrete Repair",
+      "dek": "Targeted concrete replacement at a narrow breezeway entrance, with attention to drainage.",
+      "svc": "concrete-repair",
+      "service": "Concrete Repair",
       "sector": "Residential",
-      "title": "A basement that flooded every heavy rain",
-      "place": "Twin, Delaware County",
-      "service": "French Drains & Sump",
-      "svc": "french-drains",
-      "said": "Two inches of water across the basement floor after any real storm. A pump had been fitted by someone else and it was not keeping up.",
-      "found": "The ground sloped back toward the house on the rear elevation and both downspouts discharged within a meter of the wall. The existing pump was undersized and discharging into the same saturated ground it was pumping out of.",
-      "did": "Regraded the rear, took both downspouts to a buried line and out to the street side, cut an interior perimeter drain to a new pit, and fitted a correctly sized pump with a battery backup.",
-      "out": "Dry through the following winter, including the storm that put water into two neighboring houses.",
-      "stats": [
-        [
-          "Time on site",
-          "6 days"
-        ],
-        [
-          "Excavation",
-          "Rear elevation"
-        ],
-        [
-          "Range",
-          "$11,000 to $16,000"
+      "problem": "Water runoff was bypassing deficient joints and transitions in the concrete at a narrow breezeway gate entrance.",
+      "investigation": "Moisture Master Pros documented debris, gate and post hardware, and surrounding concrete joints. The repair was limited to the marked defective section. Nearby utilities and the gate post needed to be checked before cutting, and the replacement surface needed to preserve drainage toward the street.",
+      "takeaway": {
+        "head": "Consider drainage when repairing concrete.",
+        "body": "Even a small concrete repair should account for adjoining joints and the path of surface water."
+      },
+      "solution": {
+        "head": "Targeted repair with drainage in mind",
+        "lead": "The work followed a controlled sequence suited to the narrow gate opening and adjacent concrete.",
+        "steps": [
+          [
+            "Remove and verify",
+            "Cleared the entrance, identified the repair boundary, checked nearby utilities, and confirmed the post could be temporarily removed."
+          ],
+          [
+            "Prepare and replace",
+            "Removed the defective section, prepared the exposed base and placed new concrete in the opening."
+          ],
+          [
+            "Reset and protect",
+            "Reset the post, checked gate operation, preserved drainage toward the street and protected the new concrete while it cured."
+          ]
         ]
+      },
+      "result": "The new entrance panel was tied into the adjacent concrete. Adjoining joints were prepared and sealed after concrete and sealant cure requirements allowed.",
+      "photos": [
+        {
+          "img": "assets/img/cases/concrete-repair--breezeway-before-repair.jpg",
+          "label": "Breezeway Before Repair",
+          "cap": "Entrance before the defective concrete section was replaced.",
+          "w": 901,
+          "h": 1200
+        },
+        {
+          "img": "assets/img/cases/concrete-repair--concrete-removal.jpg",
+          "label": "Concrete Removal",
+          "cap": "Defective entrance section removed.",
+          "w": 900,
+          "h": 1200
+        },
+        {
+          "img": "assets/img/cases/concrete-repair--concrete-replacement.jpg",
+          "label": "Concrete Replacement",
+          "cap": "New concrete with the gate post reset.",
+          "w": 900,
+          "h": 1200
+        },
+        {
+          "img": "assets/img/cases/concrete-repair--finished-surface.jpg",
+          "label": "Finished Surface",
+          "cap": "Completed breezeway entrance.",
+          "w": 897,
+          "h": 1200
+        }
       ],
-      "raw": "assets/img/property-basement.jpg",
-      "map": "",
-      "alt": "Basement after interior drainage was installed"
+      "n": "02"
     },
     {
-      "id": "c3",
-      "n": "03",
-      "sector": "Commercial",
-      "title": "Recurring mold in three units of one stack",
-      "place": "Apartment building, Greater Philadelphia Area",
-      "service": "Mold Remediation",
-      "svc": "mold-remediation",
-      "said": "Three tenants in a vertical stack reporting smell and visible growth. It had been cleaned twice already and came back both times.",
-      "found": "A shared bathroom vent riser was terminating in the roof void instead of outside. Warm wet air was condensing in the void and running back down the stack, wetting the top of each unit's ceiling.",
-      "did": "Contained and remediated all three units under negative air, then fixed the cause: terminated the riser correctly through the roof, insulated the run, and tested air quality after the rebuild.",
-      "out": "Clearance passed on all three. No recurrence reported since.",
-      "stats": [
-        [
-          "Units affected",
-          "3"
-        ],
-        [
-          "Containment",
-          "Negative air"
-        ],
-        [
-          "Range",
-          "$18,000 to $26,000"
+      "slug": "efflorescence",
+      "title": "Efflorescence",
+      "dek": "A basement assessment traced mineral deposits to below-grade moisture and HVAC air leakage.",
+      "svc": "efflorescence",
+      "service": "Efflorescence",
+      "sector": "Residential",
+      "problem": "White mineral deposits formed irregular bands on the basement masonry behind the HVAC equipment. Efflorescence occurs when moisture moves through masonry and leaves mineral salts behind as it evaporates.",
+      "investigation": "Moisture Master Pros identified saturation at the rear foundation and failed tape and open HVAC duct connections. Escaping conditioned air created temperature variations near the wall. Nearby hot and cold water lines may also influence local temperature and humidity.",
+      "takeaway": {
+        "head": "White deposits can signal moisture movement.",
+        "body": "Efflorescence can indicate moisture moving through masonry. An inspection can help identify contributing conditions."
+      },
+      "solution": {
+        "head": "Identifying contributing moisture conditions",
+        "lead": "The assessment documented the conditions associated with the mineral deposits.",
+        "steps": [
+          [
+            "Deposit location",
+            "Identified deposits behind mechanical equipment and below hot and cold water lines."
+          ],
+          [
+            "Thermal reading",
+            "Recorded 20.4°C (68.7°F) at the thermal camera crosshair beside the equipment and masonry."
+          ],
+          [
+            "Duct connection",
+            "Documented an opening and failed tape that allowed conditioned air to escape."
+          ],
+          [
+            "Below-grade foundation",
+            "Documented saturation at the rear foundation, adding moisture to the basement masonry."
+          ]
         ]
+      },
+      "result": "The assessment linked visible efflorescence to below-grade moisture and temperature variation beside HVAC ductwork. The case documents inspection findings, not completed repairs.",
+      "photos": [
+        {
+          "img": "assets/img/cases/efflorescence--efflorescence-on-basement-wall.jpg",
+          "label": "Efflorescence On Basement Wall",
+          "cap": "",
+          "w": 1200,
+          "h": 900
+        },
+        {
+          "img": "assets/img/cases/efflorescence--basement-inspection.jpg",
+          "label": "Basement Inspection",
+          "cap": "",
+          "w": 1200,
+          "h": 900
+        },
+        {
+          "img": "assets/img/cases/efflorescence--thermal-scan.jpg",
+          "label": "Thermal Scan",
+          "cap": "",
+          "w": 900,
+          "h": 1200
+        },
+        {
+          "img": "assets/img/cases/efflorescence--duct-connection.jpg",
+          "label": "Duct Connection",
+          "cap": "",
+          "w": 1200,
+          "h": 897
+        },
+        {
+          "img": "assets/img/cases/efflorescence--rear-foundation.jpg",
+          "label": "Rear Foundation",
+          "cap": "",
+          "w": 903,
+          "h": 1200
+        }
       ],
-      "raw": "assets/img/report-remediation.jpg",
-      "map": "",
-      "alt": "Annotated finding showing growth and efflorescence traced to a shared riser"
+      "n": "03"
     },
     {
-      "id": "c4",
-      "n": "04",
+      "slug": "emergency-cleanup-and-water-damage-restoration",
+      "title": "Emergency Cleanup and Water Damage Restoration",
+      "dek": "Repairing water-damaged interiors and addressing exterior water-entry points.",
+      "svc": "emergency-cleanup",
+      "service": "Emergency Cleanup",
       "sector": "Residential",
-      "title": "A front elevation that looked fine from the pavement",
-      "place": "Row home, North Philadelphia",
-      "service": "Exterior Repairs",
+      "problem": "Rainwater was entering at the rear of the home, damaging the base of the basement laundry room wall. Discoloration on the interior finish indicated the impact of the water intrusion.",
+      "investigation": "Moisture Master Pros documented an open transition at the base of the exterior wall capping and a cracked patio surface near the sliding door. Opening the basement laundry wall exposed deteriorated masonry coating (parging), open mortar joints, and masonry voids that required repair before the wall could be closed.",
+      "takeaway": {
+        "head": "Water damage cleanup goes beyond visible damage.",
+        "body": "Addressing exterior entry points and repairing damaged masonry before restoring interior finishes helps address the underlying problem."
+      },
+      "solution": {
+        "head": "From cleanup to restoration",
+        "lead": "The project combined emergency cleanup, masonry repair, targeted exterior repairs, and interior restoration.",
+        "steps": [
+          [
+            "Contain and remove",
+            "Protected work areas and removed affected finishes and insulation where required. Used HEPA filtration during the work."
+          ],
+          [
+            "Clean and repair",
+            "Cleaned exposed wall areas, repaired deteriorated parging, masonry cracks, open joints and voids, and applied a compatible foundation coating."
+          ],
+          [
+            "Restore and close",
+            "Replaced insulation and moisture-resistant drywall where specified, then finished, primed and painted repaired surfaces. Completed targeted repairs at the rear entry and patio transition."
+          ]
+        ]
+      },
+      "result": "Moisture Master Pros cleaned and restored water-damaged areas, repaired exposed masonry and addressed documented exterior vulnerabilities.",
+      "photos": [
+        {
+          "img": "assets/img/cases/emergency-cleanup--rear-exterior.jpg",
+          "label": "Rear Exterior",
+          "cap": "",
+          "w": 1200,
+          "h": 901
+        },
+        {
+          "img": "assets/img/cases/emergency-cleanup--exterior-vulnerabilities.jpg",
+          "label": "Exterior Vulnerabilities",
+          "cap": "",
+          "w": 1200,
+          "h": 900
+        },
+        {
+          "img": "assets/img/cases/emergency-cleanup--interior-water-damage.jpg",
+          "label": "Interior Water Damage",
+          "cap": "",
+          "w": 1030,
+          "h": 640
+        },
+        {
+          "img": "assets/img/cases/emergency-cleanup--exposed-masonry.jpg",
+          "label": "Exposed Masonry",
+          "cap": "",
+          "w": 901,
+          "h": 1200
+        }
+      ],
+      "n": "04"
+    },
+    {
+      "slug": "exterior-repairs",
+      "title": "Exterior Repairs",
+      "dek": "Repairing a walkout terrace roof, drainage system, and adjoining exterior surfaces.",
       "svc": "exterior-repairs",
-      "said": "Buying the house. The inspector flagged damp on an upstairs internal wall and recommended a moisture opinion before closing.",
-      "found": "Pointing across the front envelope had failed and the caulking around every window and door perimeter had perished. Wind driven rain was going through the joints and into the cavity, then showing up on the inside face two rooms away from the window it entered.",
-      "did": "Repointed the failed courses across the elevation, cut out and replaced the perimeter sealant on every opening, and re-checked the internal wall with meters after the first heavy rain.",
-      "out": "Findings used in the sale negotiation before the work was booked.",
-      "stats": [
-        [
-          "Elevation",
-          "One, full height"
-        ],
-        [
-          "Openings resealed",
-          "All"
-        ],
-        [
-          "Range",
-          "$6,000 to $11,000"
+      "service": "Exterior Repairs",
+      "sector": "Residential",
+      "problem": "Ceiling discoloration in a third-floor bedroom below the walkout terrace prompted an investigation by Moisture Master Pros.",
+      "investigation": "The inspection revealed previous roof patches, open seams, soft or depressed areas, and deteriorated roofing around both drains. Open joints in the parapet walls and vulnerable transitions around doors, windows, trim, roofing, and walls were also documented.",
+      "takeaway": {
+        "head": "Ceiling damage may point to problems above.",
+        "body": "When water damage appears below a terrace, the roof, drains, parapet walls, doorway, and roof-to-wall transitions should all be inspected."
+      },
+      "solution": {
+        "head": "A coordinated exterior repair",
+        "lead": "The project combined terrace roof replacement with repairs to drainage, flashing, and adjoining exterior details.",
+        "steps": [
+          [
+            "Rebuild the terrace roof",
+            "Removed failed roofing layers, replaced compromised plywood within the approved area, and installed a modified-bitumen roofing system."
+          ],
+          [
+            "Reconnect drainage and flashing",
+            "Reset both drains and integrated them with the perimeter and doorway flashing."
+          ],
+          [
+            "Repair adjoining exterior details",
+            "Repointed specified parapet and windowsill joints, resealed identified transitions, and repaired two roof penetrations. Addressed exterior trim, the pilothouse door frame, rear siding, and rear window trim."
+          ]
         ]
+      },
+      "result": "Moisture Master Pros completed a coordinated repair of the affected terrace roofing, drains, flashing, masonry joints, roof penetrations, trim, and rear exterior details.",
+      "photos": [
+        {
+          "img": "assets/img/cases/exterior-repairs--terrace-before-repair.jpg",
+          "label": "Terrace Before Repair",
+          "cap": "",
+          "w": 1200,
+          "h": 392
+        },
+        {
+          "img": "assets/img/cases/exterior-repairs--interior-water-damage.jpg",
+          "label": "Interior Water Damage",
+          "cap": "",
+          "w": 1200,
+          "h": 1031
+        },
+        {
+          "img": "assets/img/cases/exterior-repairs--drain-deterioration.jpg",
+          "label": "Drain Deterioration",
+          "cap": "",
+          "w": 1200,
+          "h": 1031
+        },
+        {
+          "img": "assets/img/cases/exterior-repairs--masonry-joints.jpg",
+          "label": "Masonry Joints",
+          "cap": "",
+          "w": 894,
+          "h": 768
+        },
+        {
+          "img": "assets/img/cases/exterior-repairs--completed-repair.jpg",
+          "label": "Completed Repair",
+          "cap": "",
+          "w": 1200,
+          "h": 419
+        }
       ],
-      "raw": "assets/img/report-brick.jpg",
-      "map": "",
-      "alt": "Annotated elevation showing failed brick pointing and perished window caulking"
+      "n": "05"
     },
     {
-      "id": "c5",
-      "n": "05",
-      "sector": "Commercial",
-      "title": "A common room floor lifting with no visible water",
-      "place": "Managed property, Philadelphia",
-      "service": "Water Damage Restoration",
+      "slug": "fiberglass-deck-repairs",
+      "title": "Fiberglass Deck Repairs",
+      "dek": "Repairing damaged fiberglass deck surfaces and vulnerable door transitions.",
+      "svc": "fiberglass-deck-repair",
+      "service": "Fiberglass Deck Repair",
+      "sector": "Residential",
+      "problem": "The third-floor walkout deck showed cracking and coating loss. The door threshold and lower-frame joints had deteriorated and moisture-related finish damage was documented below the doorway.",
+      "investigation": "Moisture Master Pros documented two vulnerable exterior details: a failed threshold-to-deck joint and deterioration of the fiberglass walking surface. Thermal imaging was used as a screening tool, not as proof of moisture content.",
+      "takeaway": {
+        "head": "A deck leak may involve more than the deck surface.",
+        "body": "When moisture damage appears near a deck door, inspect the fiberglass surface, protective coating, threshold, and lower-frame joints."
+      },
+      "solution": {
+        "head": "Repair and protect the fiberglass surfaces",
+        "lead": "The project addressed the third-floor walkout deck, main roof-deck level, and pilothouse roof.",
+        "steps": [
+          [
+            "Prepare the door transition",
+            "Removed failed sealant and prepared the threshold, lower frame, and deck junction for resealing while keeping drainage paths clear."
+          ],
+          [
+            "Reinforce damaged fiberglass",
+            "Repaired and reinforced localized cracks and deteriorated areas, including base transitions and upturns."
+          ],
+          [
+            "Apply the protective finish",
+            "Prepared the specified fiberglass surfaces and applied a compatible protective finish across the deck surfaces and pilothouse roof."
+          ]
+        ]
+      },
+      "result": "The completed walkout deck shows a continuous finished surface following localized fiberglass repairs and application of a protective finish.",
+      "photos": [
+        {
+          "img": "assets/img/cases/fiberglass-deck-repairs--deck-surface-before-repair.jpg",
+          "label": "Deck Surface Before Repair",
+          "cap": "",
+          "w": 1023,
+          "h": 768
+        },
+        {
+          "img": "assets/img/cases/fiberglass-deck-repairs--door-threshold.jpg",
+          "label": "Door Threshold",
+          "cap": "",
+          "w": 1023,
+          "h": 768
+        },
+        {
+          "img": "assets/img/cases/fiberglass-deck-repairs--interior-finish-damage.jpg",
+          "label": "Interior Finish Damage",
+          "cap": "",
+          "w": 1023,
+          "h": 768
+        },
+        {
+          "img": "assets/img/cases/fiberglass-deck-repairs--completed-deck-repair.jpg",
+          "label": "Completed Deck Repair",
+          "cap": "",
+          "w": 942,
+          "h": 530
+        }
+      ],
+      "n": "06"
+    },
+    {
+      "slug": "flooring-installation",
+      "title": "Flooring Installation",
+      "dek": "Restoring bamboo flooring after water from a failed HVAC condensate pump spread beneath the floor.",
+      "svc": "flooring",
+      "service": "Flooring",
+      "sector": "Residential",
+      "problem": "A failed condensate pump serving HVAC equipment in a bedroom closet caused water damage beneath the continuous bamboo flooring. Visible damage included warped boards, saturation rings, resin secretion, and localized microbial growth near the closet and beneath a living-room rug.",
+      "investigation": "Moisture Master Pros determined that removing only visibly damaged boards would not allow the underlying surface to be fully inspected and prepared because the flooring extended through adjoining rooms.",
+      "takeaway": {
+        "head": "Water damage can extend beyond visible floorboards.",
+        "body": "Water can travel beneath continuous flooring into adjoining rooms. Inspecting and preparing the underlying surface is important before installing replacement flooring."
+      },
+      "solution": {
+        "head": "Restoring the connected bamboo flooring",
+        "lead": "The project followed a moisture-remediation sequence before replacement flooring was installed.",
+        "steps": [
+          [
+            "Remove affected flooring",
+            "Removed compromised bamboo flooring to expose the underlying surface and connected areas."
+          ],
+          [
+            "Prepare the underlying surface",
+            "Cleaned and treated affected materials, allowed them to dry, and confirmed the surface was suitable for new flooring."
+          ],
+          [
+            "Install and finish",
+            "Installed replacement bamboo in the affected bedroom, closet, common hallway, hallway closet, and living room. Used salvaged original slats for localized repairs in Bedroom 2 and transition strips between rooms."
+          ]
+        ]
+      },
+      "result": "The source of water intrusion was corrected, affected materials were addressed, and the connected bamboo flooring was restored with new material and targeted repairs to retained flooring.",
+      "photos": [
+        {
+          "img": "assets/img/cases/flooring-installation--water-damaged-flooring.jpg",
+          "label": "Water-Damaged Flooring",
+          "cap": "",
+          "w": 711,
+          "h": 532
+        },
+        {
+          "img": "assets/img/cases/flooring-installation--thermal-imaging.jpg",
+          "label": "Thermal Imaging",
+          "cap": "",
+          "w": 330,
+          "h": 438
+        },
+        {
+          "img": "assets/img/cases/flooring-installation--bedroom-flooring.jpg",
+          "label": "Bedroom Flooring",
+          "cap": "",
+          "w": 538,
+          "h": 403
+        },
+        {
+          "img": "assets/img/cases/flooring-installation--completed-flooring.jpg",
+          "label": "Completed Flooring",
+          "cap": "",
+          "w": 807,
+          "h": 347
+        },
+        {
+          "img": "assets/img/cases/flooring-installation--completed-floor.jpg",
+          "label": "Completed Floor",
+          "cap": "",
+          "w": 732,
+          "h": 312
+        }
+      ],
+      "n": "07"
+    },
+    {
+      "slug": "foundation-repairs",
+      "title": "Foundation Repairs",
+      "dek": "Stone foundation repairs and interior drainage to address basement water intrusion.",
+      "svc": "foundation-repair",
+      "service": "Foundation Repair",
+      "sector": "Residential",
+      "problem": "The homeowner reported water in a basement corner and carpet that remained wet after a puddle had dried.",
+      "investigation": "Moisture Master Pros identified two basement window openings in severe disrepair, deteriorated mortar joints in portions of the stone foundation, and open joints beside the patio and door frame. The front garden bed was excavated to expose the foundation stone and access the below-grade work area.",
+      "takeaway": {
+        "head": "Basement water problems may require more than one repair.",
+        "body": "Deteriorated mortar joints, vulnerable window openings, and interior drainage needs should be evaluated together when investigating basement water intrusion."
+      },
+      "solution": {
+        "head": "Repairing the foundation and managing water",
+        "lead": "The project combined exterior masonry repairs with interior drainage along the accessible front foundation wall.",
+        "steps": [
+          [
+            "Repair the stone joints",
+            "Removed deteriorated mortar, cleaned and repointed the exposed stone joints, and replaced failed sealant at specified transitions with flexible sealant."
+          ],
+          [
+            "Close vulnerable openings",
+            "At the homeowner’s request, removed two basement window units and filled both openings with masonry."
+          ],
+          [
+            "Add interior drainage",
+            "Installed an interior French drain along the accessible front foundation wall, with perforated pipe routed to a sump basin and pump."
+          ]
+        ]
+      },
+      "result": "The completed project combined localized stone foundation repairs, masonry infill at two former window openings, and interior drainage along the accessible front wall.",
+      "photos": [
+        {
+          "img": "assets/img/cases/foundation-repairs--thermal-imaging.jpg",
+          "label": "Thermal Imaging",
+          "cap": "",
+          "w": 1200,
+          "h": 576
+        },
+        {
+          "img": "assets/img/cases/foundation-repairs--deteriorated-mortar.jpg",
+          "label": "Deteriorated Mortar",
+          "cap": "",
+          "w": 850,
+          "h": 620
+        },
+        {
+          "img": "assets/img/cases/foundation-repairs--basement-window.jpg",
+          "label": "Basement Window",
+          "cap": "",
+          "w": 848,
+          "h": 620
+        },
+        {
+          "img": "assets/img/cases/foundation-repairs--foundation-excavation.jpg",
+          "label": "Foundation Excavation",
+          "cap": "Front foundation exposed during excavation.",
+          "w": 1200,
+          "h": 720
+        },
+        {
+          "img": "assets/img/cases/foundation-repairs--repaired-mortar-joints.jpg",
+          "label": "Repaired Mortar Joints",
+          "cap": "Renewed mortar joints in the excavated section.",
+          "w": 700,
+          "h": 520
+        },
+        {
+          "img": "assets/img/cases/foundation-repairs--window-opening-infill.jpg",
+          "label": "Window Opening Infill",
+          "cap": "Former basement window filled with masonry.",
+          "w": 700,
+          "h": 520
+        },
+        {
+          "img": "assets/img/cases/foundation-repairs--interior-drainage.jpg",
+          "label": "Interior Drainage",
+          "cap": "Drainage channel and piping along the basement wall.",
+          "w": 700,
+          "h": 520
+        }
+      ],
+      "n": "08"
+    },
+    {
+      "slug": "historic-masonry-preservation",
+      "title": "Historic Masonry Preservation",
+      "dek": "Selective masonry and sealing work preserved the stonework of a residential garden wall.",
+      "svc": "historic-preservation",
+      "service": "Historic Preservation",
+      "sector": "Residential",
+      "problem": "The stone garden retaining wall showed open and deteriorated mortar joints, weathering at the cap, and organic surface growth.",
+      "investigation": "Moisture Master Pros documented mortar loss between stones and open joints along the cap. The assessment identified areas requiring localized repairs while retaining sound stones, the existing wall shape, and its original character.",
+      "takeaway": {
+        "head": "Masonry repointing can preserve existing stonework.",
+        "body": "Repairing deteriorated mortar joints and cap transitions can help retain sound stones and preserve the appearance of an existing wall."
+      },
+      "solution": {
+        "head": "Preserving the original stonework",
+        "lead": "The project focused on renewing deteriorated mortar joints while retaining the existing stones.",
+        "steps": [
+          [
+            "Retain sound stone",
+            "Kept sound stones in place and preserved the wall’s established shape."
+          ],
+          [
+            "Prepare failed joints",
+            "Removed deteriorated mortar and surface growth from the areas selected for repair."
+          ],
+          [
+            "Repoint the wall",
+            "Renewed the joints with mortar compatible with the existing masonry, following the stone profile."
+          ]
+        ]
+      },
+      "result": "The project renewed deteriorated mortar joints while preserving the original stonework and the established appearance of the garden retaining wall.",
+      "photos": [
+        {
+          "img": "assets/img/cases/historic-masonry-preservation--deteriorated-joints.jpg",
+          "label": "Deteriorated Joints",
+          "cap": "",
+          "w": 538,
+          "h": 389
+        },
+        {
+          "img": "assets/img/cases/historic-masonry-preservation--surface-growth.jpg",
+          "label": "Surface Growth",
+          "cap": "",
+          "w": 538,
+          "h": 389
+        },
+        {
+          "img": "assets/img/cases/historic-masonry-preservation--entry-stonework.jpg",
+          "label": "Entry Stonework",
+          "cap": "",
+          "w": 536,
+          "h": 221
+        },
+        {
+          "img": "assets/img/cases/historic-masonry-preservation--completed-wall.jpg",
+          "label": "Completed Wall",
+          "cap": "",
+          "w": 1123,
+          "h": 672
+        },
+        {
+          "img": "assets/img/cases/historic-masonry-preservation--repointed-stonework.jpg",
+          "label": "Repointed Stonework",
+          "cap": "",
+          "w": 1200,
+          "h": 643
+        },
+        {
+          "img": "assets/img/cases/historic-masonry-preservation--renewed-mortar-joints.jpg",
+          "label": "Renewed Mortar Joints",
+          "cap": "",
+          "w": 537,
+          "h": 460
+        }
+      ],
+      "n": "09"
+    },
+    {
+      "slug": "interior-repairs",
+      "title": "Interior Repairs",
+      "dek": "Rain-related water entry above a basement sliding door led to concealed wall and floor damage.",
+      "svc": "interior-repairs",
+      "service": "Interior Repairs",
+      "sector": "Residential",
+      "problem": "Water entry above the basement sliding door damaged adjacent interior finishes.",
+      "investigation": "After opening the wall and floor, Moisture Master Pros documented wet insulation and deterioration of the lower wall framing, sill plate, and subfloor. The damage extended beyond the visible drywall and required repairs to the concealed materials.",
+      "takeaway": {
+        "head": "Water damage can extend beyond visible finishes.",
+        "body": "Opening affected walls and floors can reveal wet insulation and deteriorated framing or subflooring that may otherwise go unnoticed."
+      },
+      "solution": {
+        "head": "Rebuilding the damaged interior",
+        "lead": "The affected framing and floor assembly were rebuilt before the room was refinished.",
+        "steps": [
+          [
+            "Rebuild the framing",
+            "Replaced deteriorated subfloor decking and framing, installed a pressure-treated sill plate, and rebuilt the affected lower wall framing."
+          ],
+          [
+            "Install insulation and drywall",
+            "Installed R-13 fiberglass batt insulation and 1/2-inch moisture-resistant drywall in the opened area."
+          ],
+          [
+            "Finish the room",
+            "Taped and finished the drywall to a Level 4 finish, then primed and painted the repaired surfaces."
+          ]
+        ]
+      },
+      "result": "The repaired wall-floor junction and adjoining finishes were restored after the concealed deterioration was addressed.",
+      "photos": [
+        {
+          "img": "assets/img/cases/interior-repairs--concealed-damage.jpg",
+          "label": "Concealed Damage",
+          "cap": "",
+          "w": 680,
+          "h": 615
+        },
+        {
+          "img": "assets/img/cases/interior-repairs--damaged-framing.jpg",
+          "label": "Damaged Framing",
+          "cap": "",
+          "w": 630,
+          "h": 290
+        },
+        {
+          "img": "assets/img/cases/interior-repairs--exposed-insulation.jpg",
+          "label": "Exposed Insulation",
+          "cap": "",
+          "w": 628,
+          "h": 290
+        },
+        {
+          "img": "assets/img/cases/interior-repairs--restored-interior.jpg",
+          "label": "Restored Interior",
+          "cap": "",
+          "w": 807,
+          "h": 372
+        },
+        {
+          "img": "assets/img/cases/interior-repairs--repaired-wall-and-floor.jpg",
+          "label": "Repaired Wall And Floor",
+          "cap": "",
+          "w": 807,
+          "h": 372
+        }
+      ],
+      "n": "10"
+    },
+    {
+      "slug": "leak-detection",
+      "title": "Leak Detection",
+      "dek": "Tracing bedroom ceiling stains to openings at two rear roof scuppers.",
+      "svc": "leak-detection",
+      "service": "Leak Detection",
+      "sector": "Residential",
+      "problem": "Small stains appeared on the ceiling of a second-floor rear bedroom.",
+      "investigation": "Thermal imaging and an exterior review identified two compromised rear roof scuppers (drainage openings) with gaps that allowed water into the wall and ceiling. The roof membrane was reported to be in good condition, and the solar anchors were not identified as the source. Removal of the rear siding revealed severe sheathing deterioration and additional damaged framing.",
+      "takeaway": {
+        "head": "Small ceiling stains can signal concealed water damage.",
+        "body": "Roof drainage details can allow water to enter walls and ceilings. In this case, the extent of the damage became visible only after the siding was removed."
+      },
+      "solution": {
+        "head": "Repairing the source and concealed damage",
+        "lead": "The work addressed the scupper entry points and rebuilt the affected exterior wall layers.",
+        "steps": [
+          [
+            "Repair the exterior source",
+            "Addressed the compromised rear scupper installations and associated drainage details."
+          ],
+          [
+            "Rebuild the wall assembly",
+            "Repaired affected wood and restored the wall with a water-resistive barrier, insulation board, furring, and vinyl siding."
+          ],
+          [
+            "Restore the rear elevation",
+            "Completed the exterior siding work over the repaired wall assembly."
+          ]
+        ]
+      },
+      "result": "The investigation traced the leak to two rear scupper installations. Repairs addressed the compromised drainage area and concealed wall damage, followed by restoration of the rear siding.",
+      "photos": [
+        {
+          "img": "assets/img/cases/leak-detection--ceiling-stains.jpg",
+          "label": "Ceiling Stains",
+          "cap": "",
+          "w": 1200,
+          "h": 900
+        },
+        {
+          "img": "assets/img/cases/leak-detection--thermal-imaging.jpg",
+          "label": "Thermal Imaging",
+          "cap": "",
+          "w": 900,
+          "h": 1200
+        },
+        {
+          "img": "assets/img/cases/leak-detection--concealed-sheathing-damage.jpg",
+          "label": "Concealed Sheathing Damage",
+          "cap": "",
+          "w": 901,
+          "h": 1200
+        },
+        {
+          "img": "assets/img/cases/leak-detection--restored-rear-elevation.jpg",
+          "label": "Restored Rear Elevation",
+          "cap": "",
+          "w": 901,
+          "h": 1200
+        }
+      ],
+      "n": "11"
+    },
+    {
+      "slug": "masonry-and-pointing",
+      "title": "Masonry and Pointing",
+      "dek": "Localized repairs renewed mortar joints and cap transitions at a weathered stone entry wall.",
+      "svc": "masonry-pointing",
+      "service": "Masonry and Pointing",
+      "sector": "Residential",
+      "problem": "Inspection photos documented open joints between cap stones, recessed mortar below the cap, and localized surface growth along the front garden wall near the entry steps.",
+      "investigation": "The repair focused on identified masonry areas and adjoining joint transitions. Separate sealant work addressed open joints at the side-wall base and adjoining paving. The garden wall was treated as a distinct masonry repair.",
+      "takeaway": {
+        "head": "Localized repointing can preserve existing stonework.",
+        "body": "Removing loose mortar and renewing deteriorated joints with compatible mortar can help retain the original stone profile."
+      },
+      "solution": {
+        "head": "Renewing the mortar joints",
+        "lead": "The selected scope used localized repointing and cap-joint repairs suited to the existing stonework.",
+        "steps": [
+          [
+            "Prepare the masonry",
+            "Removed loose mortar and localized surface growth from the identified areas."
+          ],
+          [
+            "Repair the joints",
+            "Prepared and repointed deteriorated joints with compatible mortar, and reset displaced cap sections where required."
+          ],
+          [
+            "Finish the transitions",
+            "Renewed pointing at the wall face, cap, and step returns while preserving the existing stone profile."
+          ]
+        ]
+      },
+      "result": "Completion photos show renewed pointing across the wall face, cap, and step transitions.",
+      "photos": [
+        {
+          "img": "assets/img/cases/masonry-and-pointing--before-repair.jpg",
+          "label": "Before Repair",
+          "cap": "",
+          "w": 807,
+          "h": 605
+        },
+        {
+          "img": "assets/img/cases/masonry-and-pointing--after-repair.jpg",
+          "label": "After Repair",
+          "cap": "",
+          "w": 1200,
+          "h": 595
+        },
+        {
+          "img": "assets/img/cases/masonry-and-pointing--renewed-mortar-joints.jpg",
+          "label": "Renewed Mortar Joints",
+          "cap": "",
+          "w": 1022,
+          "h": 765
+        }
+      ],
+      "n": "12"
+    },
+    {
+      "slug": "stucco-remediation",
+      "title": "Stucco Remediation",
+      "dek": "Repairing a deteriorated rooftop parapet with moisture-related surface damage.",
+      "svc": "stucco-remediation",
+      "service": "Stucco Remediation",
+      "sector": "Residential",
+      "problem": "The rooftop parapet (the low wall along the roof edge) showed widespread peeling and separating stucco, cracks, open gaps near the cap stones, and visible microbial growth.",
+      "investigation": "Visual inspection, thermal imaging, and drone inspection documented the parapet and cap-stone transitions. The damaged finish and transitions required repair before the exterior surface could be restored.",
+      "takeaway": {
+        "head": "Look beyond peeling stucco.",
+        "body": "Cracks, open gaps, and separated cap stones can indicate that repairs are needed beyond the visible surface finish."
+      },
+      "solution": {
+        "head": "Restoring the rooftop parapet",
+        "lead": "Work focused on the deteriorated stucco and cap-stone transitions.",
+        "steps": [
+          [
+            "Remove failed material",
+            "Removed loose and deteriorated stucco and visible surface growth from affected areas."
+          ],
+          [
+            "Prepare the transitions",
+            "Cleaned and treated the exposed surface, addressed cracks and open gaps, reset separated cap stones, and repointed their joints."
+          ],
+          [
+            "Restore the finish",
+            "Refinished the stucco and applied an elastomeric protective coating over the repaired surface."
+          ]
+        ]
+      },
+      "result": "The repaired parapet has a continuous exterior finish beneath the existing cap stones.",
+      "photos": [
+        {
+          "img": "assets/img/cases/stucco-remediation--before-repair.jpg",
+          "label": "Before Repair",
+          "cap": "",
+          "w": 1200,
+          "h": 899
+        },
+        {
+          "img": "assets/img/cases/stucco-remediation--after-repair.jpg",
+          "label": "After Repair",
+          "cap": "",
+          "w": 1200,
+          "h": 900
+        }
+      ],
+      "n": "13"
+    },
+    {
+      "slug": "stucco-repair-and-restoration",
+      "title": "Stucco Repair and Restoration",
+      "dek": "Rebuilding a moisture-damaged rear wall after concealed deterioration was found behind the stucco.",
+      "svc": "stucco-repair",
+      "service": "Stucco Repair",
+      "sector": "Residential",
+      "problem": "Opening the first-floor rear wall exposed widespread microbial growth and saturated, compromised exterior sheathing. Additional openings revealed localized growth on the second and third floors, where the sheathing remained intact.",
+      "investigation": "The first-floor stucco assembly required removal to address the affected sheathing and substrate. Upper-floor wall cavities and the master bathroom ceiling also required interior remediation.",
+      "takeaway": {
+        "head": "Look beyond the visible stucco damage.",
+        "body": "Opening the wall can reveal concealed deterioration and help determine which areas require repair."
+      },
+      "solution": {
+        "head": "Rebuilding the wall and restoring interiors",
+        "lead": "After remediation and drying, the damaged exterior wall was rebuilt, and the interior areas were restored.",
+        "steps": [
+          [
+            "Rebuild the rear wall",
+            "Installed new 3/4-inch exterior-grade plywood sheathing, metal lath, base coat, and finish coat stucco. Reinstalled temporarily removed rear access components."
+          ],
+          [
+            "Address upper-floor cavities",
+            "Remediated opened wall cavities where growth was documented. Sound upper-floor sheathing did not require exterior stucco removal."
+          ],
+          [
+            "Restore the bathroom ceiling",
+            "Replaced the opened ceiling with moisture-resistant drywall, finished the joints, and painted."
+          ]
+        ]
+      },
+      "result": "A follow-up check during torrential rain found the repaired exterior area performing as expected.",
+      "photos": [
+        {
+          "img": "assets/img/cases/stucco-repair-and-restoration--exterior-wall.jpg",
+          "label": "Exterior Wall",
+          "cap": "",
+          "w": 1024,
+          "h": 768
+        },
+        {
+          "img": "assets/img/cases/stucco-repair-and-restoration--interior-remediation.jpg",
+          "label": "Interior Remediation",
+          "cap": "",
+          "w": 1024,
+          "h": 768
+        },
+        {
+          "img": "assets/img/cases/stucco-repair-and-restoration--repair-in-progress.jpg",
+          "label": "Repair In Progress",
+          "cap": "",
+          "w": 1024,
+          "h": 768
+        },
+        {
+          "img": "assets/img/cases/stucco-repair-and-restoration--after-repair.jpg",
+          "label": "After Repair",
+          "cap": "",
+          "w": 1200,
+          "h": 900
+        }
+      ],
+      "n": "14"
+    },
+    {
+      "slug": "sump-pump-installation",
+      "title": "Sump Pump Installation",
+      "dek": "Interior drainage at a stone-foundation home routed water to a new sump basin and pump.",
+      "svc": "sump-pumps",
+      "service": "Sump Pumps",
+      "sector": "Residential",
+      "problem": "The homeowner reported water at a basement corner. Although the puddle dried, carpet in the adjoining room remained wet.",
+      "investigation": "Inspection identified two basement window openings in severe disrepair and vulnerable to storm-related water entry. The openings were filled with masonry in a separate part of the project. A later phase focused on interior drainage along the accessible front foundation wall.",
+      "takeaway": {
+        "head": "Manage water along the foundation wall.",
+        "body": "An interior French drain can route collected water through perforated pipe to a sump basin and pump."
+      },
+      "solution": {
+        "head": "Installing an interior drainage system",
+        "lead": "The drainage phase focused on water management along the accessible front foundation wall.",
+        "steps": [
+          [
+            "Prepare the wall area",
+            "Addressed the specified foundation and transition conditions along the accessible front wall."
+          ],
+          [
+            "Install the drainage channel",
+            "Installed an interior French-drain system along the accessible foundation wall."
+          ],
+          [
+            "Route water to the sump",
+            "Ran perforated pipe to a sump basin and pump, with connected discharge piping."
+          ]
+        ]
+      },
+      "result": "The completed system combines a foundation-wall drainage channel, sump basin, pump, and connected discharge piping.",
+      "photos": [
+        {
+          "img": "assets/img/cases/sump-pump-installation--thermal-imaging.jpg",
+          "label": "Thermal Imaging",
+          "cap": "",
+          "w": 900,
+          "h": 1200
+        },
+        {
+          "img": "assets/img/cases/sump-pump-installation--exterior-foundation.jpg",
+          "label": "Exterior Foundation",
+          "cap": "",
+          "w": 1200,
+          "h": 900
+        },
+        {
+          "img": "assets/img/cases/sump-pump-installation--interior-drainage.jpg",
+          "label": "Interior Drainage",
+          "cap": "",
+          "w": 900,
+          "h": 1200
+        },
+        {
+          "img": "assets/img/cases/sump-pump-installation--sump-pump-installation.jpg",
+          "label": "Sump Pump Installation",
+          "cap": "",
+          "w": 900,
+          "h": 1200
+        }
+      ],
+      "n": "15"
+    },
+    {
+      "slug": "water-damage-investigation-and-interior-restoration",
+      "title": "Water Damage Investigation and Interior Restoration",
+      "dek": "Tracing concealed roof, deck, and exterior water paths affecting multiple levels of the home.",
       "svc": "water-damage",
-      "said": "Facilities reported the common room floor buckling. No standing water anywhere and nobody could say how long it had been happening.",
-      "found": "A slow fitting leak had been wetting the subfloor for months. The finish floor had been trapping it, so the moisture had spread well past anything visible from the surface and the framing below had started to go.",
-      "did": "Lifted the affected area, extracted and dried the substrate to a documented standard, replaced the framing that could not be saved, and produced an annotated photo report the managing agent used for their insurance claim.",
-      "out": "Claim accepted on the documentation. Room back in use in under two weeks.",
-      "stats": [
-        [
-          "Floor area",
-          "Common room"
-        ],
-        [
-          "Documented for",
-          "Insurer"
-        ],
-        [
-          "Range",
-          "$9,000 to $15,000"
+      "service": "Water Damage",
+      "sector": "Residential",
+      "problem": "Visible ceiling staining and elevated moisture prompted a full-home inspection. Water intrusion affected multiple interior levels.",
+      "investigation": "Thermal imaging, selective openings, and controlled water testing linked intrusion to the covered roof and deck assembly, door transitions, failed exterior sealant, and a separate unsealed dryer-vent connection. Exploration revealed severely deteriorated roof substrate and visible microbial growth in an upper-level ceiling cavity.",
+      "takeaway": {
+        "head": "Multiple stains may point to multiple water-entry paths.",
+        "body": "Targeted openings and controlled testing can help distinguish separate sources of water intrusion."
+      },
+      "solution": {
+        "head": "Tracing water paths and restoring interiors",
+        "lead": "The investigation worked from thermal patterns to targeted openings, then rebuilt what had been opened.",
+        "steps": [
+          [
+            "Map moisture patterns",
+            "Used thermal imaging to guide inspection and target exploratory openings."
+          ],
+          [
+            "Test exterior transitions",
+            "Conducted controlled water testing at the rear deck and door, and reviewed exterior sealant and the dryer-vent connection."
+          ],
+          [
+            "Restore affected interiors",
+            "Repaired opened assemblies and completed the documented ceiling, hallway, and stairwell finishes."
+          ]
         ]
+      },
+      "result": "Follow-up photographs document completed interior finishes after the affected assemblies were opened and repaired.",
+      "photos": [
+        {
+          "img": "assets/img/cases/water-damage-investigation--concealed-damage.jpg",
+          "label": "Concealed Damage",
+          "cap": "",
+          "w": 1076,
+          "h": 643
+        },
+        {
+          "img": "assets/img/cases/water-damage-investigation--concealed-damage-2.jpg",
+          "label": "Concealed Damage",
+          "cap": "",
+          "w": 564,
+          "h": 496
+        },
+        {
+          "img": "assets/img/cases/water-damage-investigation--thermal-imaging.jpg",
+          "label": "Thermal Imaging",
+          "cap": "",
+          "w": 526,
+          "h": 333
+        },
+        {
+          "img": "assets/img/cases/water-damage-investigation--deck-to-door-transition.jpg",
+          "label": "Deck-To-Door Transition",
+          "cap": "",
+          "w": 524,
+          "h": 333
+        },
+        {
+          "img": "assets/img/cases/water-damage-investigation--restored-ceiling.jpg",
+          "label": "Restored Ceiling",
+          "cap": "",
+          "w": 675,
+          "h": 1200
+        },
+        {
+          "img": "assets/img/cases/water-damage-investigation--restored-hallway.jpg",
+          "label": "Restored Hallway",
+          "cap": "",
+          "w": 675,
+          "h": 1200
+        },
+        {
+          "img": "assets/img/cases/water-damage-investigation--restored-stairwell.jpg",
+          "label": "Restored Stairwell",
+          "cap": "",
+          "w": 675,
+          "h": 1200
+        }
       ],
-      "raw": "assets/img/detect-2-raw.jpg",
-      "map": "assets/img/detect-2-map.jpg",
-      "alt": "Common room floor documented during removal and drying"
+      "n": "16"
     },
     {
-      "id": "c6",
-      "n": "06",
-      "sector": "Commercial",
-      "title": "A portfolio survey before the winter",
-      "place": "Nine properties, Greater Philadelphia Area",
-      "service": "Assessment at scale",
-      "svc": "mold-remediation",
-      "said": "The owner wanted to know which of nine buildings were going to cost money in the next twelve months, before setting the budget.",
-      "found": "Two buildings needed work now, one had an active leak nobody had reported, five needed only drainage attention, and one was clean.",
-      "did": "Surveyed all nine in a fortnight with thermal and meters, then delivered one report per building plus a single ranked summary for the board.",
-      "out": "Work sequenced across two budget years instead of reacting to whichever building failed first.",
-      "stats": [
-        [
-          "Buildings",
-          "9"
-        ],
-        [
-          "Survey window",
-          "2 weeks"
-        ],
-        [
-          "Outcome",
-          "Ranked plan"
+      "slug": "window-leak-detection-and-water-damage-restoration",
+      "title": "Window Leak Detection and Water Damage Restoration",
+      "dek": "Identifying the source of water intrusion and restoring the affected interior.",
+      "svc": "leak-detection",
+      "service": "Leak Detection",
+      "sector": "Residential",
+      "problem": "Water damage appeared beneath a second-floor double window. Moisture Master Pros investigated to determine the source of the intrusion.",
+      "investigation": "The investigation linked the intrusion to deteriorated sealant that had separated around the window capping. Additional deteriorated sealant was documented around windows, doors and joints where different exterior materials meet.",
+      "takeaway": {
+        "head": "Water stains beneath a window may signal a hidden leak.",
+        "body": "Identifying and addressing the source of water intrusion is essential before restoring visible damage."
+      },
+      "solution": {
+        "head": "From investigation to restoration",
+        "lead": "The project combined exterior sealant replacement throughout the home with targeted repairs to the affected window and bedroom wall.",
+        "steps": [
+          [
+            "Seal the exterior",
+            "Removed failed caulking, prepared joint surfaces and applied exterior-grade silicone sealant at designated windows, doors and exterior material joints."
+          ],
+          [
+            "Remediate the wall cavity",
+            "Removed compromised materials, cleaned and treated exposed framing and underlying surfaces, and allowed the affected area to dry."
+          ],
+          [
+            "Restore the bedroom",
+            "Installed new fiberglass batt insulation and 1/2-inch moisture-resistant drywall, then taped, finished, primed and painted the wall."
+          ]
         ]
+      },
+      "result": "Moisture Master Pros addressed the identified source of water intrusion and restored the damaged bedroom wall.",
+      "photos": [
+        {
+          "img": "assets/img/cases/window-leak--exterior-inspection.jpg",
+          "label": "Exterior Inspection",
+          "cap": "",
+          "w": 900,
+          "h": 1200
+        },
+        {
+          "img": "assets/img/cases/window-leak--during-remediation.jpg",
+          "label": "During Remediation",
+          "cap": "AFTER RESTORATION",
+          "w": 1200,
+          "h": 902
+        },
+        {
+          "img": "assets/img/cases/window-leak--after-restoration.jpg",
+          "label": "After Restoration",
+          "cap": "AFTER RESTORATION",
+          "w": 900,
+          "h": 1200
+        }
       ],
-      "raw": "assets/img/report-thermal-building.jpg",
-      "map": "",
-      "alt": "Thermal survey of a commercial elevation"
+      "n": "17"
+    },
+    {
+      "slug": "winterization",
+      "title": "Winterization",
+      "dek": "Closing exterior gaps and restoring ceiling insulation.",
+      "svc": "winterization",
+      "service": "Winterization",
+      "sector": "Residential",
+      "problem": "The home experienced recurring water entry and upper-level ceiling staining.",
+      "investigation": "An exterior review identified failed sealant at material transitions, along with unfinished siding and trim. The findings called for exterior sealing on all four sides of the home, completion of breezeway siding and trim, and ceiling restoration in two rooms.",
+      "takeaway": {
+        "head": "Winterization can address exterior gaps and interior damage.",
+        "body": "This project combined exterior sealing and siding repairs with insulation and ceiling restoration."
+      },
+      "solution": {
+        "head": "Sealing the exterior and restoring ceilings",
+        "lead": "The work ran from the outside in: close the openings, then put the ceilings back.",
+        "steps": [
+          [
+            "Seal the exterior",
+            "Removed failed sealant, prepared joint faces, and applied continuous exterior silicone at the documented openings and transitions."
+          ],
+          [
+            "Complete the siding and trim",
+            "Installed clapboard siding and matching trim at the unfinished breezeway wall, with overlapped courses and sealed terminations."
+          ],
+          [
+            "Restore the ceilings",
+            "Remediated affected areas, added R-13 fiberglass batt insulation, and replaced and finished moisture-resistant drywall."
+          ]
+        ]
+      },
+      "result": "Exterior sealing and siding repairs closed the documented water-entry routes, while the opened ceiling assemblies were insulated and restored.",
+      "photos": [
+        {
+          "img": "assets/img/cases/winterization--failed-exterior-sealant.jpg",
+          "label": "Failed Exterior Sealant",
+          "cap": "",
+          "w": 1126,
+          "h": 625
+        },
+        {
+          "img": "assets/img/cases/winterization--ceiling-staining.jpg",
+          "label": "Ceiling Staining",
+          "cap": "",
+          "w": 1126,
+          "h": 625
+        },
+        {
+          "img": "assets/img/cases/winterization--resealed-roof-edge.jpg",
+          "label": "Resealed Roof Edge",
+          "cap": "",
+          "w": 1200,
+          "h": 666
+        },
+        {
+          "img": "assets/img/cases/winterization--completed-siding.jpg",
+          "label": "Completed Siding",
+          "cap": "",
+          "w": 902,
+          "h": 1200
+        },
+        {
+          "img": "assets/img/cases/winterization--restored-ceiling.jpg",
+          "label": "Restored Ceiling",
+          "cap": "",
+          "w": 1200,
+          "h": 669
+        }
+      ],
+      "n": "18"
     }
   ]
 }
