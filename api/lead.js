@@ -13,9 +13,21 @@
  *   MONDAY_GROUP_ID   optional, the group to drop items into
  *   LEAD_WEBHOOK_URL  optional, also posts the raw lead here
  *
+ * Spam, after Quennie reported six telemarketing submissions out of seven
+ * in the week to 10 December:
+ *   LEAD_BLOCK_WORDS    optional, comma separated. Anything here is treated
+ *                       as spam on sight. Add to it in Vercel, no deploy.
+ *   MONDAY_SPAM_GROUP_ID optional, the group flagged leads land in. Without
+ *                       it they go to the normal group, prefixed.
+ *   LEAD_SPAM_MODE      optional, "drop" to discard flagged leads instead of
+ *                       filing them. Default is to file them, because a
+ *                       wrongly flagged customer must never vanish.
+ *
  * With nothing configured it answers 503 and says so, which is what
  * lets the page tell the visitor to call instead of pretending.
  */
+
+const spam = require('./_spam.js');
 
 const ORDER = [
   'name', 'phone', 'email', 'zip', 'address', 'area', 'path', 'service',
@@ -25,6 +37,8 @@ const ORDER = [
 function clean(body) {
   const out = {};
   for (const k of Object.keys(body || {})) {
+    // _elapsed is read by the spam scorer before this point and is not a
+    // field of the lead, so it goes with the rest of the underscore keys.
     if (k === 'honey' || k.charAt(0) === '_') continue;
     const v = String(body[k] == null ? '' : body[k]).slice(0, 2000).trim();
     if (v) out[k] = v;
@@ -183,6 +197,21 @@ module.exports = async function handler(req, res) {
   data.page = (req.headers && req.headers.referer) || '';
   data.received = new Date().toISOString();
 
+  /* Scored on the submitted values plus the timing, which clean() strips.
+     Nothing here answers differently to the sender: a tout that is told it
+     was blocked rewrites the message and sends it again. */
+  const verdict = spam.score(Object.assign({}, data, {
+    _elapsed: body && body._elapsed,
+    consent: body && body.consent
+  }));
+  if (verdict.spam) {
+    console.warn('[lead] flagged as spam (' + verdict.score + '):',
+      verdict.reasons.join(' | '), '| lead:', JSON.stringify(data));
+    if (String(process.env.LEAD_SPAM_MODE || '').toLowerCase() === 'drop') {
+      return res.status(200).json({ ok: true });
+    }
+  }
+
   const token = process.env.MONDAY_TOKEN;
   const board = process.env.MONDAY_BOARD_ID;
   const group = process.env.MONDAY_GROUP_ID;
@@ -199,9 +228,16 @@ module.exports = async function handler(req, res) {
     if (token && board) {
       // Her board is named by person, with the ZIP in its own column, so
       // the title is just the name rather than name plus bracket.
-      const title = data.name || data.email || data.phone;
+      const title = (verdict.spam ? '[SPAM?] ' : '') +
+        (data.name || data.email || data.phone);
 
-      const into = group || null;
+      /* A flagged lead is filed, not dropped. If a spam group is configured
+         it goes there and Quennie's real list stays clean; if it is not, it
+         still reaches the board carrying its prefix, because the one thing
+         that must not happen is a real customer disappearing on a rule we
+         wrote on a Monday afternoon. */
+      const into = (verdict.spam && process.env.MONDAY_SPAM_GROUP_ID)
+        || group || null;
       const WITH_COLS =
         'mutation ($board: ID!, $group: String, $name: String!, $cols: JSON) {' +
         '  create_item (board_id: $board, group_id: $group, item_name: $name,' +
@@ -261,11 +297,16 @@ module.exports = async function handler(req, res) {
         return '*' + label(k) + ':* ' + data[k];
       }).join('\n');
 
+      const head = verdict.spam
+        ? ('FLAGGED AS SPAM, score ' + verdict.score + '. Nothing was deleted, ' +
+           'check it before you bin it.\n\nWhy: ' + verdict.reasons.join('; ') + '\n')
+        : 'New inquiry from the website.';
+
       await monday(token,
         'mutation ($item: ID!, $body: String!) {' +
         '  create_update (item_id: $item, body: $body) { id }' +
         '}',
-        { item: String(id), body: 'New inquiry from the website.\n\n' + lines });
+        { item: String(id), body: head + '\n\n' + lines });
     }
 
     if (hook) {

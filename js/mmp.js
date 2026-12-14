@@ -20,6 +20,8 @@
      project has configured. It resolves to a reason rather than throwing,
      because the caller's job is to tell the visitor the truth either way:
      never "message sent" when nothing was sent. */
+  var PAGE_OPENED = Date.now();
+
   function sendLead(data) {
     /* The endpoint is a meta tag rather than a constant so it can be
        changed without a rebuild, and so the site stays a pile of static
@@ -36,6 +38,11 @@
     var payload = {};
     Object.keys(data).forEach(function (k) { payload[k] = data[k]; });
     if (cc) payload._cc = cc;
+    /* How long this visitor had the page open before sending. A person
+       reads, types and thinks; a script posts straight at the endpoint and
+       sends nothing at all. The server only scores this, it never refuses
+       on it alone, so a fast typist on a one line box is safe. */
+    payload._elapsed = Date.now() - PAGE_OPENED;
     payload._subject = 'Website lead: ' + (data.name || data.email || data.phone || 'no name') +
       (data.zip ? ' (' + data.zip + ')' : '');
     payload._template = 'table';
