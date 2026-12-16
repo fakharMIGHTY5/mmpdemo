@@ -13,6 +13,11 @@
  *   MONDAY_GROUP_ID   optional, the group to drop items into
  *   LEAD_WEBHOOK_URL  optional, also posts the raw lead here
  *
+ * Column ids are read off the board by title at run time, so the address
+ * and urgency columns fill themselves. Set MONDAY_COL_ADDRESS or
+ * MONDAY_COL_URGENCY only to override that, for a column whose title the
+ * matcher below does not recognise.
+ *
  * Spam, after Quennie reported six telemarketing submissions out of seven
  * in the week to 10 December:
  *   LEAD_BLOCK_WORDS    optional, comma separated. Anything here is treated
@@ -116,10 +121,57 @@ const COL = {
    That means the same code works whether "How soon do you want someone?"
    turns out to be a text column or the status column it looks like on the
    board, which is the one thing we could not check from outside. */
-const EXTRA = [
-  ['urgency', process.env.MONDAY_COL_URGENCY || ''],
-  ['address', process.env.MONDAY_COL_ADDRESS || '']
-];
+const EXTRA = ['urgency', 'address'];
+
+const ENV_COL = {
+  urgency: process.env.MONDAY_COL_URGENCY || '',
+  address: process.env.MONDAY_COL_ADDRESS || ''
+};
+
+/* Quennie's QA on 15 December found the address sitting in Details rather
+   than in its own column. That was never a mapping bug: these two columns
+   have no id we can guess from outside the board, so they waited on an
+   environment variable nobody had set.
+
+   Rather than keep waiting for an id, ask the board what its columns are
+   called and match them by title. An explicit MONDAY_COL_* still wins, a
+   title we do not recognise leaves the field in Details exactly as it is
+   today, and the lookup runs once per cold start.
+
+   Only titles are matched, never positions: a column someone drags
+   somewhere else on the board keeps working. */
+const TITLE_MATCH = {
+  address: /^(street |property |service |job |site )?address\b|^address of/i,
+  urgency: /how soon|urgen|priorit/i
+};
+
+let discovered = null;
+
+async function discover(token, board) {
+  if (discovered) return discovered;
+  let found;
+  try {
+    const d = await monday(token,
+      'query ($board: [ID!]) { boards (ids: $board) { columns { id title } } }',
+      { board: [String(board)] });
+    const cols = (d && d.boards && d.boards[0] && d.boards[0].columns) || [];
+    found = {};
+    for (const key of Object.keys(TITLE_MATCH)) {
+      const hit = cols.find(function (c) {
+        return TITLE_MATCH[key].test(String(c.title || '').trim());
+      });
+      if (hit) found[key] = hit.id;
+    }
+    console.log('[lead] matched board columns by title:', JSON.stringify(found));
+  } catch (e) {
+    // Leave it unset so the next invocation tries again rather than
+    // caching a failure for the life of the instance.
+    console.warn('[lead] could not read the board columns:', e.message);
+    return {};
+  }
+  discovered = found;
+  return discovered;
+}
 
 /* "Form Submission" is one of her existing options. Nothing here invents a
    label: a new one would quietly widen a dropdown she reports on. */
@@ -149,7 +201,7 @@ function isWaitlist(d) {
    what gets cut, never the thing someone triages on. */
 const LIMITS = [1800, 500, 240];
 
-function summary(d, cap) {
+function summary(d, cap, hasAddressCol) {
   if (isWaitlist(d)) {
     return ('OUTSIDE SERVICE AREA. Asked to be told when we cover ' +
             (d.zip || 'their area') + '.').slice(0, cap);
@@ -158,12 +210,15 @@ function summary(d, cap) {
   if (d.area) bits.push(d.area);
   if (d.urgency) bits.push(d.urgency);
   if (d.service) bits.push(d.service);
-  if (d.address) bits.push(d.address);
+  // Once the address has a column of its own it is not repeated here, which
+  // is what Quennie asked for. Without one it stays, because a lead with no
+  // address anywhere on the item is worse than a duplicated line.
+  if (d.address && !hasAddressCol) bits.push(d.address);
   if (d.message) bits.push(d.message);
   return (bits.join('. ') || 'Website inquiry').slice(0, cap);
 }
 
-function columnValues(d, cap) {
+function columnValues(d, cap, hasAddressCol) {
   const v = {};
   if (d.email) v[COL.email] = { email: d.email, text: d.email };
   if (d.phone) v[COL.phone] = { phone: usPhone(d.phone), countryShortName: 'US' };
@@ -173,7 +228,7 @@ function columnValues(d, cap) {
   v[COL.date] = { date: new Date().toISOString().slice(0, 10) };
   v[COL.source] = { label: SOURCE };
   v[COL.client] = { label: CLIENT };
-  v[COL.details] = summary(d, cap);
+  v[COL.details] = summary(d, cap, hasAddressCol);
   return v;
 }
 
@@ -238,6 +293,13 @@ module.exports = async function handler(req, res) {
          wrote on a Monday afternoon. */
       const into = (verdict.spam && process.env.MONDAY_SPAM_GROUP_ID)
         || group || null;
+
+      /* Ask the board for its column ids before the item is made, so the
+         Details line knows whether the address is about to get a column
+         of its own. A failure here returns {} and changes nothing. */
+      const byTitle = await discover(token, board);
+      const colFor = function (key) { return ENV_COL[key] || byTitle[key] || ''; };
+      const addressCol = colFor('address');
       const WITH_COLS =
         'mutation ($board: ID!, $group: String, $name: String!, $cols: JSON) {' +
         '  create_item (board_id: $board, group_id: $group, item_name: $name,' +
@@ -254,7 +316,7 @@ module.exports = async function handler(req, res) {
         try {
           made = await monday(token, WITH_COLS, {
             board: String(board), group: into, name: title,
-            cols: JSON.stringify(columnValues(data, cap))
+            cols: JSON.stringify(columnValues(data, cap, !!addressCol))
           });
           break;
         } catch (e) {
@@ -278,8 +340,8 @@ module.exports = async function handler(req, res) {
       /* One call per configured column, each in its own try: a column id
          that is wrong, renamed or left unset loses that one field and
          nothing else. The item and the update below are already safe. */
-      for (const pair of EXTRA) {
-        const key = pair[0], col = pair[1];
+      for (const key of EXTRA) {
+        const col = colFor(key);
         if (!col || !data[key]) continue;
         try {
           await monday(token,

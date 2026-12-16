@@ -217,7 +217,13 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 .navy .b,.blue .b{ background:#fff; color:var(--navy); box-shadow:none; }
 .navy .b:hover,.blue .b:hover{ background:#fff; color:var(--blue-deep); }
 .navy .b-ghost,.blue .b-ghost{ background:transparent; color:#fff; box-shadow:inset 0 0 0 1.5px var(--line-inv); }
-.navy .b-ghost:hover,.blue .b-ghost:hover{ box-shadow:inset 0 0 0 1.5px #fff; color:#fff; }
+/* Quennie asked for a visible hover on the email button. On navy the old
+   rule only brightened the border, and the label is white either way, so
+   there was nothing to see. A white wash reads at a glance without
+   turning it into the solid button standing next to it. */
+.navy .b-ghost:hover,.blue .b-ghost:hover{
+  background:rgba(255,255,255,.14); box-shadow:inset 0 0 0 1.5px #fff; color:#fff;
+}
 .row{ display:flex; gap:14px; flex-wrap:wrap; }
 .row.mid{ justify-content:center; }
 .lnk{ display:inline-flex; align-items:center; gap:8px; color:var(--blue); font-weight:600; font-size:.95rem; }
@@ -3019,4 +3025,23 @@ a.cu-line:hover b{ color:var(--blue); }
   .pt-grid{ grid-template-columns:1fr; }
   .pt:last-child{ grid-column:auto; }
   .pt:last-child .pt-list{ grid-template-columns:1fr; }
+}
+
+/* ---------- Email fallback ----------
+   Shown only when a mailto: link opened nothing, which is what Lynn hit on
+   15 December. See the EMAIL LINKS block in mmp.js. */
+.mailtip{
+  position:fixed; z-index:1200; left:50%; bottom:22px; transform:translate(-50%,16px);
+  max-width:min(520px,calc(100vw - 32px)); padding:15px 22px; border-radius:14px;
+  background:#fff; color:var(--ink); font-size:.95rem; line-height:1.55;
+  /* White rather than navy: it lands at the bottom of the window, and the
+     footer it lands on is navy. */
+  box-shadow:0 20px 50px -14px rgba(6,42,94,.5), inset 0 0 0 1px var(--line);
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease), transform .3s var(--ease);
+}
+.mailtip.on{ opacity:1; transform:translate(-50%,0); }
+.mailtip b{ font-weight:600; white-space:nowrap; color:var(--blue); }
+@media(max-width:600px){
+  .mailtip{ left:16px; right:16px; bottom:16px; max-width:none; transform:translateY(16px); }
+  .mailtip.on{ transform:translateY(0); }
 }

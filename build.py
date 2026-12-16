@@ -23,7 +23,7 @@ OUT = ROOT
 LEAD_ENDPOINT = "/api/lead"
 LEAD_CC = "info@moisturemasterpros.com"
 
-ASSET_V = "169"   # bump to bust the CSS/JS cache after a change
+ASSET_V = "170"   # bump to bust the CSS/JS cache after a change
 
 SITE = {
     "name": "Moisture Master Pros",
@@ -38,7 +38,7 @@ SITE = {
 }
 
 # Pages kept out of search results and the sitemap. Nothing is held back now
-# that Lynn's eighteen case studies are published; the set stays because the
+# that Lynn's twenty case studies are published; the set stays because the
 # next placeholder will want it.
 NOINDEX = set()
 

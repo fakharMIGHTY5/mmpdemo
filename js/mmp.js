@@ -745,6 +745,71 @@
   }
 
   /* =========================================================
+     EMAIL LINKS — the dead click
+     Lynn clicked info@moisturemasterpros.com on 15 December and
+     nothing happened. The markup was never wrong: a mailto: link
+     does nothing at all on a machine with no mail app registered,
+     and the visitor is left holding a click that went nowhere.
+
+     So watch the click. If a mail app opens, the page loses focus
+     or is hidden within a moment and we stay quiet. If neither
+     happens, nothing opened: copy the address and say so. The
+     clipboard is only touched in the case where the link failed.
+     ========================================================= */
+  (function () {
+    var mails = $$('a[href^="mailto:"]');
+    if (!mails.length) return;
+    var tip = null, timer = null, armed = false;
+
+    var hide = function () { if (tip) tip.classList.remove('on'); };
+    var show = function (addr, copied) {
+      if (!tip) {
+        tip = document.createElement('div');
+        tip.className = 'mailtip';
+        tip.setAttribute('role', 'status');
+        document.body.appendChild(tip);
+      }
+      tip.innerHTML = copied
+        ? 'No email app is set up on this device, so <b>' + addr +
+          '</b> has been copied to your clipboard.'
+        : 'No email app is set up on this device. Our address is <b>' + addr + '</b>.';
+      // reflow, so a second click re-runs the transition
+      void tip.offsetWidth;
+      tip.classList.add('on');
+      clearTimeout(tip._t);
+      tip._t = setTimeout(hide, 9000);
+    };
+
+    var stand = function () {
+      armed = false;
+      clearTimeout(timer);
+    };
+    window.addEventListener('blur', stand);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stand();
+    });
+
+    mails.forEach(function (a) {
+      a.addEventListener('click', function () {
+        var addr = a.getAttribute('href').replace(/^mailto:/i, '').split('?')[0];
+        armed = true;
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          if (!armed) return;
+          armed = false;
+          var ok = function () { show(addr, true); };
+          var no = function () { show(addr, false); };
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(addr).then(ok, no);
+            } else { no(); }
+          } catch (e) { no(); }
+        }, 1200);
+      });
+    });
+  }());
+
+  /* =========================================================
      BEFORE / AFTER
      ========================================================= */
   $$('[data-ba]').forEach(function (ba) {

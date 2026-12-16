@@ -1,6 +1,6 @@
 {
-  "_note": "Written by Lynn Hoban from Moisture Master Pros job records and signed off 12.2.26 to 12.5.26. The wording of problem, investigation, takeaway, solution and result is hers and should not be reworded without asking her. Photographs and captions are lifted from the same PDFs. Two further cases are with Josh for correction and will bring this to 20.",
-  "intro": "Eighteen jobs, written up the way we work them. What the homeowner saw, what the inspection found, what the repair involved and how each one finished.",
+  "_note": "Written by Lynn Hoban from Moisture Master Pros job records and signed off 12.2.26 to 12.5.26, with Drainage Resolution and Fiberglass Deck Replacement added 12.16.26 from the two corrected PDFs she sent on 12.15.26. The wording of problem, investigation, takeaway, solution and result is hers and should not be reworded without asking her. Photographs and captions are lifted from the same PDFs. Two exceptions, both flagged to her: the one-line solution lead on those two cases is ours, because the newer PDF layout has no such line, and the after-photo captions on the deck comparison pages are ours, because the PDF labels them only BEFORE and AFTER. The drainage photographs are the ones embedded in her PDF and are only about 420px wide; higher-resolution originals would improve that page.",
+  "intro": "Twenty jobs, written up the way we work them. What the homeowner saw, what the inspection found, what the repair involved and how each one finished.",
   "cases": [
     {
       "slug": "basement-waterproofing",
@@ -145,6 +145,91 @@
       "n": "02"
     },
     {
+      "slug": "drainage-resolution",
+      "title": "Drainage Resolution",
+      "dek": "Targeted excavation and waterproofing addressed exterior water entry at the foundation.",
+      "svc": "foundation-repair",
+      "service": "Foundation Repair",
+      "sector": "Residential",
+      "problem": "Water collected against the foundation and entered the lower level through exterior openings.",
+      "investigation": "Inspection documented sediment staining at a pipe inlet, an unfinished plumbing access box, voids at foundation transitions, and compromised window flashing and sealant. Interior plumbing checks did not identify an active leak. The exterior work followed the observed foundation and window pathways rather than an interior plumbing source.",
+      "takeaway": {
+        "head": "Is the water coming from plumbing or exterior seepage?",
+        "body": "Interior plumbing checks and exterior inspection can help distinguish the source of water entry."
+      },
+      "solution": {
+        "head": "Sealing and waterproofing the foundation",
+        "lead": "The repair followed the water pathways the inspection documented, at the foundation and at the window.",
+        "steps": [
+          [
+            "Expose and prepare",
+            "Excavated at identified locations and cleaned the masonry so repair materials could bond to sound surfaces."
+          ],
+          [
+            "Seal and waterproof",
+            "Sealed penetrations and voids with exterior-grade silicone, then applied a rubberized foundation waterproofing membrane over affected areas."
+          ],
+          [
+            "Close the window transition",
+            "Removed deteriorated sealant and resealed the window seams and perimeter to limit water migration at the opening."
+          ]
+        ]
+      },
+      "result": "Excavation, sealing, and waterproofing addressed the documented exterior water pathways at the foundation. The excavated grade was restored.",
+      "photos": [
+        {
+          "img": "assets/img/cases/drainage-resolution--before-repair.jpg",
+          "label": "Before Repair",
+          "cap": "Foundation wall before exterior repair.",
+          "w": 417,
+          "h": 312
+        },
+        {
+          "img": "assets/img/cases/drainage-resolution--after-repair.jpg",
+          "label": "After Repair",
+          "cap": "Foundation wall after drainage-related repair.",
+          "w": 415,
+          "h": 312
+        },
+        {
+          "img": "assets/img/cases/drainage-resolution--excavation.jpg",
+          "label": "Excavation",
+          "cap": "Excavated foundation area before closure.",
+          "w": 234,
+          "h": 312
+        },
+        {
+          "img": "assets/img/cases/drainage-resolution--open-pipe-entry.jpg",
+          "label": "Open Pipe Entry",
+          "cap": "Pipe entry before sealing.",
+          "w": 441,
+          "h": 330
+        },
+        {
+          "img": "assets/img/cases/drainage-resolution--sealed-pipe-entry.jpg",
+          "label": "Sealed Pipe Entry",
+          "cap": "Pipe entry sealed and finished.",
+          "w": 441,
+          "h": 330
+        },
+        {
+          "img": "assets/img/cases/drainage-resolution--exposed-foundation.jpg",
+          "label": "Exposed Foundation",
+          "cap": "Foundation exposed during excavation.",
+          "w": 247,
+          "h": 330
+        },
+        {
+          "img": "assets/img/cases/drainage-resolution--restored-grade.jpg",
+          "label": "Restored Grade",
+          "cap": "Grade restored after foundation work.",
+          "w": 235,
+          "h": 312
+        }
+      ],
+      "n": "03"
+    },
+    {
       "slug": "efflorescence",
       "title": "Efflorescence",
       "dek": "A basement assessment traced mineral deposits to below-grade moisture and HVAC air leakage.",
@@ -217,7 +302,7 @@
           "h": 1200
         }
       ],
-      "n": "03"
+      "n": "04"
     },
     {
       "slug": "emergency-cleanup-and-water-damage-restoration",
@@ -281,7 +366,7 @@
           "h": 1200
         }
       ],
-      "n": "04"
+      "n": "05"
     },
     {
       "slug": "exterior-repairs",
@@ -352,7 +437,7 @@
           "h": 419
         }
       ],
-      "n": "05"
+      "n": "06"
     },
     {
       "slug": "fiberglass-deck-repairs",
@@ -416,7 +501,127 @@
           "h": 530
         }
       ],
-      "n": "06"
+      "n": "07"
+    },
+    {
+      "slug": "fiberglass-deck-replacement",
+      "title": "Fiberglass Deck Replacement",
+      "dek": "Replacing a failed rooftop deck area after recurring leakage and concealed interior damage.",
+      "svc": "fiberglass-deck-replacement",
+      "service": "Fiberglass Deck Replacement",
+      "sector": "Residential",
+      "problem": "Water intrusion returned after earlier roof work. Moisture-related damage was visible in the storage closet below the rooftop stairwell, with staining at the stairwell and damage near the rooftop landing.",
+      "investigation": "Inspection documented cracks and open voids at the raised fiberglass edge and scupper transition, as well as separation at two roof-vent bases. These conditions showed that isolated patches were not sufficient.",
+      "takeaway": {
+        "head": "When is deck replacement necessary?",
+        "body": "Recurring leakage and failures at the raised edge, scupper transition, and vent bases led to replacement of the affected area."
+      },
+      "solution": {
+        "head": "Replacing the affected fiberglass deck",
+        "lead": "The affected area was replaced as one continuous surface, with the connected details rebuilt rather than patched.",
+        "steps": [
+          [
+            "Replace the affected deck area",
+            "Installed a continuous new fiberglass surface across the affected area."
+          ],
+          [
+            "Rebuild connected details",
+            "Integrated the scupper-to-roof and scupper-to-wall transitions, raised fiberglass edges, and roof-vent bases."
+          ],
+          [
+            "Restore transition details",
+            "Renewed identified exterior sealant connections and finished the rooftop stair and lower drain area."
+          ]
+        ]
+      },
+      "result": "The affected rooftop area now has a continuous fiberglass surface, with the finished stair and base-of-step drain area documented.",
+      "photos": [
+        {
+          "img": "assets/img/cases/fiberglass-deck-replacement--scupper-transition-before.jpg",
+          "label": "Scupper Transition Before",
+          "cap": "Cracks at the raised fiberglass edge beside the scupper.",
+          "w": 1200,
+          "h": 811
+        },
+        {
+          "img": "assets/img/cases/fiberglass-deck-replacement--scupper-transition-after.jpg",
+          "label": "Scupper Transition After",
+          "cap": "The same transition after replacement.",
+          "w": 1200,
+          "h": 811
+        },
+        {
+          "img": "assets/img/cases/fiberglass-deck-replacement--roof-to-wall-corner-before.jpg",
+          "label": "Roof-to-Wall Corner Before",
+          "cap": "Separated fiberglass at the roof-to-wall corner.",
+          "w": 1200,
+          "h": 811
+        },
+        {
+          "img": "assets/img/cases/fiberglass-deck-replacement--roof-to-wall-corner-after.jpg",
+          "label": "Roof-to-Wall Corner After",
+          "cap": "The same corner after replacement.",
+          "w": 1200,
+          "h": 810
+        },
+        {
+          "img": "assets/img/cases/fiberglass-deck-replacement--roof-vent-base-before.jpg",
+          "label": "Roof-Vent Base Before",
+          "cap": "Separated fiberglass reinforcement around the roof-vent base.",
+          "w": 1200,
+          "h": 811
+        },
+        {
+          "img": "assets/img/cases/fiberglass-deck-replacement--roof-vent-base-after.jpg",
+          "label": "Roof-Vent Base After",
+          "cap": "The same vent base after replacement.",
+          "w": 1200,
+          "h": 811
+        },
+        {
+          "img": "assets/img/cases/fiberglass-deck-replacement--storage-closet-before.jpg",
+          "label": "Storage Closet Before",
+          "cap": "Water-related deterioration in the closet below the rooftop stairwell.",
+          "w": 1200,
+          "h": 800
+        },
+        {
+          "img": "assets/img/cases/fiberglass-deck-replacement--storage-closet-after.jpg",
+          "label": "Storage Closet After",
+          "cap": "The same closet after restoration.",
+          "w": 1200,
+          "h": 800
+        },
+        {
+          "img": "assets/img/cases/fiberglass-deck-replacement--new-deck-surface.jpg",
+          "label": "New Deck Surface",
+          "cap": "Continuous new fiberglass surface.",
+          "w": 1200,
+          "h": 811
+        },
+        {
+          "img": "assets/img/cases/fiberglass-deck-replacement--finished-surface-and-drainage.jpg",
+          "label": "Finished Surface and Drainage",
+          "cap": "Finished surface and drainage plane.",
+          "w": 1200,
+          "h": 811
+        },
+        {
+          "img": "assets/img/cases/fiberglass-deck-replacement--rooftop-stair-flight.jpg",
+          "label": "Rooftop Stair Flight",
+          "cap": "Finished rooftop stair flight.",
+          "w": 1200,
+          "h": 811
+        },
+        {
+          "img": "assets/img/cases/fiberglass-deck-replacement--stair-base-and-floor-drain.jpg",
+          "label": "Stair Base and Floor Drain",
+          "cap": "Finished stair base and floor drain.",
+          "w": 1200,
+          "h": 848
+        }
+      ],
+      "n": "08"
     },
     {
       "slug": "flooring-installation",
@@ -487,7 +692,7 @@
           "h": 312
         }
       ],
-      "n": "07"
+      "n": "09"
     },
     {
       "slug": "foundation-repairs",
@@ -572,7 +777,7 @@
           "h": 520
         }
       ],
-      "n": "08"
+      "n": "10"
     },
     {
       "slug": "historic-masonry-preservation",
@@ -650,7 +855,7 @@
           "h": 460
         }
       ],
-      "n": "09"
+      "n": "11"
     },
     {
       "slug": "interior-repairs",
@@ -721,7 +926,7 @@
           "h": 372
         }
       ],
-      "n": "10"
+      "n": "12"
     },
     {
       "slug": "leak-detection",
@@ -785,7 +990,7 @@
           "h": 1200
         }
       ],
-      "n": "11"
+      "n": "13"
     },
     {
       "slug": "masonry-and-pointing",
@@ -842,7 +1047,7 @@
           "h": 765
         }
       ],
-      "n": "12"
+      "n": "14"
     },
     {
       "slug": "stucco-remediation",
@@ -892,7 +1097,7 @@
           "h": 900
         }
       ],
-      "n": "13"
+      "n": "15"
     },
     {
       "slug": "stucco-repair-and-restoration",
@@ -956,7 +1161,7 @@
           "h": 900
         }
       ],
-      "n": "14"
+      "n": "16"
     },
     {
       "slug": "sump-pump-installation",
@@ -1020,7 +1225,7 @@
           "h": 1200
         }
       ],
-      "n": "15"
+      "n": "17"
     },
     {
       "slug": "water-damage-investigation-and-interior-restoration",
@@ -1105,7 +1310,7 @@
           "h": 1200
         }
       ],
-      "n": "16"
+      "n": "18"
     },
     {
       "slug": "window-leak-detection-and-water-damage-restoration",
@@ -1162,7 +1367,7 @@
           "h": 1200
         }
       ],
-      "n": "17"
+      "n": "19"
     },
     {
       "slug": "winterization",
@@ -1233,7 +1438,7 @@
           "h": 669
         }
       ],
-      "n": "18"
+      "n": "20"
     }
   ]
 }
