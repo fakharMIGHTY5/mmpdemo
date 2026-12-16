@@ -1287,6 +1287,13 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 .ni-say em{ font-style:normal; color:var(--blue); white-space:nowrap; }
 .ni-shot{ margin:clamp(34px,4.8vh,56px) 0 0; border-radius:20px; overflow:hidden; }
 .ni-shot img{ display:block; width:100%; height:auto; }
+/* The pricing page runs the same figure under a centred column, where the
+   point of the picture is the reading rather than the room, so it says what
+   the two numbers mean underneath. */
+.ni-shot figcaption{
+  margin-top:14px; font-family:var(--fm); font-size:.74rem; line-height:1.7;
+  letter-spacing:.04em; color:var(--ink-2); text-align:center;
+}
 
 .ni-h3{
   font-family:var(--fd); font-weight:700; font-size:clamp(1.2rem,1.8vw,1.55rem);
