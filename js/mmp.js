@@ -780,7 +780,13 @@
       tip._t = setTimeout(hide, 9000);
     };
 
+    /* Only a page that had focus when it was clicked can tell us anything by
+       losing it. Anything else, an automated tab or a window that was never
+       in front, would read as a mail app opening and silence a click that
+       really did go nowhere. */
+    var hadFocus = false;
     var stand = function () {
+      if (!hadFocus) return;
       armed = false;
       clearTimeout(timer);
     };
@@ -792,6 +798,7 @@
     mails.forEach(function (a) {
       a.addEventListener('click', function () {
         var addr = a.getAttribute('href').replace(/^mailto:/i, '').split('?')[0];
+        hadFocus = document.hasFocus();
         armed = true;
         clearTimeout(timer);
         timer = setTimeout(function () {
