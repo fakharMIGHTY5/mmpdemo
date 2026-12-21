@@ -1925,10 +1925,17 @@
       if (!/^\d{5}$/.test(z)) return null;
       return lookupZip(z);
     }
+    /* The address is required, because one typed into the description box
+       instead ends up in Details rather than its own column on the board.
+       Outside the coverage map it is not: someone asking to be told when we
+       reach them should not be made to hand over an address first. */
+    var addrField = $('[name=address]', form);
+
     function paintArea() {
       if (!areaNote) return;
       var res = areaOf();
       var off = res && (res.state === 'out' || res.state === 'soon');
+      if (addrField) addrField.required = !off;
       areaNote.classList.toggle('show', !!off);
       if (!off) { areaNote.innerHTML = ''; return; }
       areaNote.innerHTML = '<b>' + ICON_SOON +

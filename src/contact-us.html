@@ -36,8 +36,12 @@
            worth having, and it goes to the board marked as such. -->
       <div class="lead-out light no" data-area-note></div>
 
-      <label for="cf-address"><span class="lbl">Property address <span class="opt">(optional)</span></span>
-        <input id="cf-address" type="text" name="address" placeholder="1916 S Iseminger St, Philadelphia" autocomplete="street-address">
+      <!-- Required since 21 December 2026. It was optional, and a real lead
+           came in with the street address typed into the description box
+           instead, which lands it in Details rather than its own column on
+           the board. Asking for it properly is the fix for that. -->
+      <label for="cf-address">Property address
+        <input id="cf-address" type="text" name="address" required placeholder="1916 S Iseminger St, Philadelphia" autocomplete="street-address">
       </label>
 
       <fieldset class="urg">
