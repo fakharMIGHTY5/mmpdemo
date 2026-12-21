@@ -751,40 +751,81 @@
      does nothing at all on a machine with no mail app registered,
      and the visitor is left holding a click that went nowhere.
 
-     So watch the click. If a mail app opens, the page loses focus
-     or is hidden within a moment and we stay quiet. If neither
-     happens, nothing opened: copy the address and say so. The
-     clipboard is only touched in the case where the link failed.
-     ========================================================= */
-  (function () {
-    var mails = $$('a[href^="mailto:"]');
-    if (!mails.length) return;
-    var tip = null, timer = null, armed = false;
+     Telling them so was not enough, and Lynn was right to say so on
+     17 December. Someone who meant to write to us still has not
+     written to us, so the button still has not worked. Quennie's
+     answer is the one we took: when no mail app opens, carry them
+     to the contact form, which lands in the same inbox. The lead
+     rides in marked path=email, so the board shows which button
+     they pressed.
 
-    var hide = function () { if (tip) tip.classList.remove('on'); };
-    var show = function (addr, copied) {
-      if (!tip) {
-        tip = document.createElement('div');
-        tip.className = 'mailtip';
-        tip.setAttribute('role', 'status');
-        document.body.appendChild(tip);
-      }
-      tip.innerHTML = copied
-        ? 'No email app is set up on this device, so <b>' + addr +
-          '</b> has been copied to your clipboard.'
-        : 'No email app is set up on this device. Our address is <b>' + addr + '</b>.';
-      // reflow, so a second click re-runs the transition
-      void tip.offsetWidth;
-      tip.classList.add('on');
-      clearTimeout(tip._t);
-      tip._t = setTimeout(hide, 9000);
-    };
+     So watch the click. If a mail app opens, the page loses focus
+     or is hidden within a moment and we stay out of the way. If
+     neither happens, nothing opened, and we step in.
+     ========================================================= */
+
+  /* The notice that explains why they are looking at a form rather than
+     their mail app. Used on whichever page holds the form, whether they
+     were carried to it or were standing on it already. */
+  function mailRescue(form, addr, move) {
+    var n = $('.mailnote', form.parentNode);
+    if (!n) {
+      n = document.createElement('div');
+      n.className = 'mailnote';
+      n.setAttribute('role', 'status');
+      n.innerHTML = 'There is no email app set up on this device, so that button ' +
+        'had nothing to open. Send it from here instead. It reaches the same ' +
+        'inbox, <b>' + addr + '</b>, and someone will come back to you.';
+      form.parentNode.insertBefore(n, form);
+    }
+    /* Pages that carry their own form keep the visitor where they are, so
+       mark the lead here the way the redirect marks it on the contact page.
+       Either way the board shows the email button sent them. */
+    var pf = $('[name=path]', form);
+    if (pf && !pf.value) pf.value = 'email';
+
+    void n.offsetWidth;
+    n.classList.add('on');
+
+    /* Only when they are already on this page and the form is somewhere
+       above them. Arriving fresh, the top of the page reads in order:
+       the heading, this notice, the form. Nothing to jump to. */
+    if (!move) return;
+    try { n.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    catch (e) { n.scrollIntoView(); }
+    var first = $('input[name=name]', form);
+    if (first) {
+      setTimeout(function () {
+        try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); }
+      }, 700);
+    }
+  }
+
+  (function () {
+    var form = $('form[data-lead]:not([data-quiz])');
+    var mails = $$('a[href^="mailto:"]');
+
+    /* Carried here from an email button on another page. */
+    if (form && new URLSearchParams(location.search).get('path') === 'email') {
+      var m = $('a[href^="mailto:"]');
+      mailRescue(form, m
+        ? m.getAttribute('href').replace(/^mailto:/i, '').split('?')[0]
+        : 'info@moisturemasterpros.com');
+    }
+
+    if (!mails.length) return;
+
+    /* Every page carries a contact link in the footer, so this is the
+       honest relative path from wherever we are standing. */
+    var link = $('a[href*="contact-us.html"]');
+    if (!form && !link) return;
+
+    var timer = null, armed = false, hadFocus = false;
 
     /* Only a page that had focus when it was clicked can tell us anything by
        losing it. Anything else, an automated tab or a window that was never
        in front, would read as a mail app opening and silence a click that
        really did go nowhere. */
-    var hadFocus = false;
     var stand = function () {
       if (!hadFocus) return;
       armed = false;
@@ -804,13 +845,8 @@
         timer = setTimeout(function () {
           if (!armed) return;
           armed = false;
-          var ok = function () { show(addr, true); };
-          var no = function () { show(addr, false); };
-          try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(addr).then(ok, no);
-            } else { no(); }
-          } catch (e) { no(); }
+          if (form) { mailRescue(form, addr, true); return; }
+          location.href = link.href.split('#')[0].split('?')[0] + '?path=email';
         }, 1200);
       });
     });
