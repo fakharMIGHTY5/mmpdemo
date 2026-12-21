@@ -14,9 +14,15 @@
  *   LEAD_WEBHOOK_URL  optional, also posts the raw lead here
  *
  * Column ids are read off the board by title at run time, so the address
- * and urgency columns fill themselves. Set MONDAY_COL_ADDRESS or
- * MONDAY_COL_URGENCY only to override that, for a column whose title the
- * matcher below does not recognise.
+ * and urgency columns fill themselves. Set MONDAY_COL_ADDRESS,
+ * MONDAY_COL_URGENCY or MONDAY_COL_CAMPAIGN only to override that, for a
+ * column whose title the matcher below does not recognise.
+ *
+ * Where the lead came from, after Josh's directive of 16 December 2026:
+ * the campaign, the advert, the landing page and the click reference ride
+ * in on the lead and are written into the item's update. They are not put
+ * in the Details line, which is what somebody triages on and should stay
+ * about the building and the problem.
  *
  * Spam, after Quennie reported six telemarketing submissions out of seven
  * in the week to 10 December:
@@ -36,8 +42,30 @@ const spam = require('./_spam.js');
 
 const ORDER = [
   'name', 'phone', 'email', 'zip', 'address', 'area', 'path', 'service',
-  'property', 'own', 'urgency', 'when', 'describe', 'message', 'source', 'page'
+  'property', 'own', 'urgency', 'when', 'describe', 'message', 'source', 'page',
+  /* Where the inquiry came from, in the order Josh asked for it on
+     16 December 2026. Last, so the person picking the lead up reads who
+     and what before they read which advert paid for it. */
+  'leadsource', 'platform', 'campaign', 'adgroup', 'ad', 'campaignid',
+  'clickref', 'referrer', 'landing', 'firstseen'
 ];
+
+/* label() title-cases a key, which is right for most of them and wrong
+   for every compound one. These are the exceptions. */
+const LABELS = {
+  leadsource: 'Lead source',
+  platform:   'Advertising platform',
+  campaign:   'Campaign name',
+  adgroup:    'Ad group',
+  ad:         'Advertisement',
+  campaignid: 'Campaign ID',
+  clickref:   'Click reference',
+  landing:    'Original landing page',
+  firstseen:  'First visit',
+  referrer:   'Came from',
+  zip:        'ZIP',
+  page:       'Page they sent it from'
+};
 
 function clean(body) {
   const out = {};
@@ -52,7 +80,7 @@ function clean(body) {
 }
 
 function label(k) {
-  return k.charAt(0).toUpperCase() + k.slice(1).replace(/[-_]/g, ' ');
+  return LABELS[k] || (k.charAt(0).toUpperCase() + k.slice(1).replace(/[-_]/g, ' '));
 }
 
 function ordered(d) {
@@ -121,11 +149,12 @@ const COL = {
    That means the same code works whether "How soon do you want someone?"
    turns out to be a text column or the status column it looks like on the
    board, which is the one thing we could not check from outside. */
-const EXTRA = ['urgency', 'address'];
+const EXTRA = ['urgency', 'address', 'campaign'];
 
 const ENV_COL = {
-  urgency: process.env.MONDAY_COL_URGENCY || '',
-  address: process.env.MONDAY_COL_ADDRESS || ''
+  urgency:  process.env.MONDAY_COL_URGENCY  || '',
+  address:  process.env.MONDAY_COL_ADDRESS  || '',
+  campaign: process.env.MONDAY_COL_CAMPAIGN || ''
 };
 
 /* Quennie's QA on 15 December found the address sitting in Details rather
@@ -142,7 +171,12 @@ const ENV_COL = {
    somewhere else on the board keeps working. */
 const TITLE_MATCH = {
   address: /^(street |property |service |job |site )?address\b|^address of/i,
-  urgency: /how soon|urgen|priorit/i
+  urgency: /how soon|urgen|priorit/i,
+  /* Anchored on purpose. A loose /source|campaign/ would also match the
+     board's "Source of Inquiry" status column, and writing a utm value
+     into that would invent labels in Quennie's own taxonomy. This fills
+     only a column she deliberately titles Campaign. */
+  campaign: /^(ad |advert |advertising )?campaign( name)?$/i
 };
 
 let discovered = null;

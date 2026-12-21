@@ -22,6 +22,150 @@
      never "message sent" when nothing was sent. */
   var PAGE_OPENED = Date.now();
 
+  /* =========================================================
+     ATTRIBUTION AND MEASUREMENT
+     Josh's directive of 16 December 2026, relayed by Quennie: he is
+     spending money on ChatGPT ads and cannot tell which inquiries came
+     from them.
+
+     Two halves. The first remembers what brought somebody here, because
+     the click carries the campaign in the address bar and the address
+     bar is gone by the time they reach a form two pages later. The
+     second reports the conversion to the pixel, once, and only on a send
+     the server actually accepted.
+
+     Nothing here fires on a page view of a form, a button press or a
+     refused submission, which is the distinction Josh drew and the one
+     that quietly inflates every conversion report that gets it wrong.
+     ========================================================= */
+  var ATTR_KEY = 'mmp:attr';
+
+  /* oppref is OpenAI's click reference. gclid, msclkid and fbclid are
+     the same idea at Google, Microsoft and Meta, kept here so the next
+     platform needs no code. */
+  var ATTR_Q = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content',
+                'utm_term', 'utm_id', 'oppref', 'gclid', 'msclkid', 'fbclid'];
+
+  /* Ninety days, the window every ad platform settles on. A click from
+     last spring should not be credited with a job booked this winter. */
+  var ATTR_TTL = 90 * 24 * 60 * 60 * 1000;
+
+  function attrRead() {
+    try {
+      var a = JSON.parse(localStorage.getItem(ATTR_KEY) || 'null');
+      if (!a) return null;
+      if (a.first && Date.now() - Date.parse(a.first) > ATTR_TTL) {
+        localStorage.removeItem(ATTR_KEY);
+        return null;
+      }
+      return a;
+    } catch (e) { return null; }
+  }
+
+  function attrSave(a) {
+    try { localStorage.setItem(ATTR_KEY, JSON.stringify(a)); } catch (e) {}
+  }
+
+  function hostOf(u) {
+    try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
+  }
+
+  /* Runs on every page. A click carrying campaign parameters starts a new
+     record, because that click is a new answer to "what brought them" and
+     its landing page is the one Josh asked to see. Pages they walk to
+     afterwards carry nothing and must not overwrite it. A visit that
+     arrives with no campaign at all is still recorded, so that every lead
+     can say where it came in, including the ones that came in from
+     nowhere we paid for. That is half of the comparison Josh wants. */
+  function attrCapture() {
+    var q = new URLSearchParams(location.search);
+    var found = {}, any = false;
+    ATTR_Q.forEach(function (k) {
+      var v = q.get(k);
+      if (v) { found[k] = String(v).slice(0, 200); any = true; }
+    });
+
+    var have = attrRead();
+    /* Nothing new, and we already know how they got here. */
+    if (!any && have) return have;
+
+    found.landing = location.origin + location.pathname + location.search;
+    found.referrer = document.referrer || '';
+    found.first = new Date().toISOString();
+    attrSave(found);
+    return found;
+  }
+
+  /* The lead payload's share of the above, named the way Josh listed them
+     rather than the way a query string spells them. */
+  function attrFields() {
+    var a = attrRead();
+    if (!a) return {};
+    var from = hostOf(a.referrer);
+    var paid = /cpc|ppc|paid/i.test(a.utm_medium || '');
+    var out = {};
+
+    out.leadsource = a.utm_source || from || 'Direct';
+    out.platform =
+      (a.utm_source === 'chatgpt' || a.oppref) ? 'ChatGPT Ads' :
+      a.gclid    ? 'Google Ads' :
+      a.msclkid  ? 'Microsoft Ads' :
+      a.fbclid   ? 'Meta Ads' :
+      paid       ? (a.utm_source || 'Paid') :
+      from       ? 'Referral' : 'Direct';
+
+    if (a.utm_campaign) out.campaign = a.utm_campaign;
+    if (a.utm_content)  out.ad = a.utm_content;
+    if (a.utm_term)     out.adgroup = a.utm_term;
+    if (a.utm_id)       out.campaignid = a.utm_id;
+    if (a.oppref)       out.clickref = a.oppref;
+    if (a.landing)      out.landing = a.landing;
+    if (a.first)        out.firstseen = a.first;
+    if (a.referrer && !a.utm_source) out.referrer = a.referrer;
+    return out;
+  }
+
+  /* One call for both platforms, each in the shape it expects. The pixel
+     wants lead_created with a customer_action payload; GA4's own name for
+     the same thing is generate_lead. Neither is loaded on a page where it
+     was not configured, and a missing one is silence rather than an error. */
+  function measure(name, props, opts) {
+    try { if (window.oaiq) window.oaiq('measure', name, props || {}, opts || {}); }
+    catch (e) {}
+  }
+
+  function ga(name, params) {
+    try { if (window.gtag) window.gtag('event', name, params || {}); } catch (e) {}
+  }
+
+  function eventId() {
+    return 'mmp-' + Date.now().toString(36) + '-' +
+           Math.random().toString(36).slice(2, 10);
+  }
+
+  /* A lead is reported once per page, after the server has accepted it.
+     Two taps on a slow Send button are one inquiry, not two. */
+  var leadReported = false;
+
+  function reportLead(data) {
+    if (leadReported) return;
+    leadReported = true;
+    var id = eventId();
+    measure('lead_created', { type: 'customer_action' }, { event_id: id });
+    ga('generate_lead', {
+      event_id: id,
+      lead_source: data.leadsource || '',
+      campaign: data.campaign || '',
+      ad: data.ad || '',
+      service: data.service || '',
+      zip: data.zip || ''
+    });
+  }
+
+  attrCapture();
+  /* The pixel reports page views on an explicit call rather than on load. */
+  measure('page_viewed', { type: 'contents' });
+
   function sendLead(data) {
     /* The endpoint is a meta tag rather than a constant so it can be
        changed without a rebuild, and so the site stays a pile of static
@@ -35,6 +179,13 @@
     }
     var ccTag = document.querySelector('meta[name="lead-cc"]');
     var cc = ccTag && ccTag.getAttribute('content');
+    /* Every form on the site goes through here, so the campaign that
+       brought them rides along without each form knowing about it. */
+    var credit = attrFields();
+    Object.keys(credit).forEach(function (k) {
+      if (!data[k]) data[k] = credit[k];
+    });
+
     var payload = {};
     Object.keys(data).forEach(function (k) { payload[k] = data[k]; });
     if (cc) payload._cc = cc;
@@ -59,6 +210,7 @@
         if (b && String(b.success) === 'false') {
           return { ok: false, error: b.message || 'The form service rejected it.' };
         }
+        if (r.ok) reportLead(data);
         return { ok: r.ok, error: r.ok ? '' : 'The form service answered ' + r.status + '.' };
       });
     }).catch(function () {

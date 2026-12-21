@@ -23,7 +23,20 @@ OUT = ROOT
 LEAD_ENDPOINT = "/api/lead"
 LEAD_CC = "info@moisturemasterpros.com"
 
-ASSET_V = "175"   # bump to bust the CSS/JS cache after a change
+ASSET_V = "176"   # bump to bust the CSS/JS cache after a change
+
+# Josh's directive of 16 December 2026, relayed by Quennie. The pixel id
+# from the conversions tab of MMP's ChatGPT Ads Manager. It is public by
+# nature, the same as a Google Analytics measurement id: it ships in the
+# page source of every ad-funded site on the web. Empty this string and
+# the pixel comes off every page on the next build.
+PIXEL_OPENAI = "MNgZVdYMTkhTYwqucrnnRA"
+
+# Josh also asked for Google Analytics to be confirmed. There has never
+# been any on this site and no measurement id has ever been given to us.
+# Put the G-XXXXXXXXXX here and GA starts receiving the same conversions
+# the pixel gets, with no other change anywhere.
+GA4_ID = ""
 
 SITE = {
     "name": "Moisture Master Pros",
@@ -106,6 +119,40 @@ def icon(name):
 
 
 # ----------------------------------------------------------------- chrome
+
+def head_tracking():
+    """Measurement tags, as high in the head as the charset allows.
+
+    Checked before writing a line of this: the site carried no Google
+    Analytics, no Tag Manager, no Meta pixel and no other tag of any
+    kind, so there is nothing here that could be counted twice.
+
+    The pixel reports nothing on its own. page_viewed and lead_created
+    are called from js/mmp.js, the second only after /api/lead has
+    accepted the inquiry."""
+    out = []
+    if PIXEL_OPENAI:
+        out.append(
+            '<!-- ChatGPT Ads measurement pixel -->\n'
+            '<script>\n'
+            '(function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};\n'
+            'q.q=[];w.oaiq=q;var js=d.createElement(s);js.async=true;js.src=u;\n'
+            'var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(js,f);\n'
+            '}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js"));\n'
+            'oaiq("init",{pixelId:"%s"});\n'
+            '</script>' % PIXEL_OPENAI)
+    if GA4_ID:
+        out.append(
+            '<!-- Google Analytics 4 -->\n'
+            '<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>\n'
+            '<script>\n'
+            'window.dataLayer=window.dataLayer||[];\n'
+            'function gtag(){dataLayer.push(arguments);}\n'
+            'gtag("js",new Date());\n'
+            'gtag("config","%s");\n'
+            '</script>' % (GA4_ID, GA4_ID))
+    return ("\n" + "\n".join(out)) if out else ""
+
 def head(title, desc, depth, canonical, extra="", jsonld=None, share=None):
     # index.html is served at the site root, so canonicalise it there
     robots = ('\n<meta name="robots" content="noindex, follow">' if canonical in NOINDEX
@@ -123,7 +170,7 @@ def head(title, desc, depth, canonical, extra="", jsonld=None, share=None):
     return f"""<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8">{head_tracking()}
 <meta name="lead-endpoint" content="{LEAD_ENDPOINT}">
 <meta name="tel" content="{SITE['tel']}">
 <meta name="tel-href" content="{SITE['tel_href']}">
