@@ -32,6 +32,15 @@ ASSET_V = "176"   # bump to bust the CSS/JS cache after a change
 # the pixel comes off every page on the next build.
 PIXEL_OPENAI = "MNgZVdYMTkhTYwqucrnnRA"
 
+# Vercel Web Analytics, which the Pro plan MMP is moving to includes.
+# It is privacy-preserving and needs no cookie banner, and it reports
+# page views, referrers and UTM campaigns, so it answers part of what
+# Josh wants without being GA4: it does not record conversion events.
+# The script is served by Vercel itself at that path and only exists
+# once Web Analytics is switched on for the project, so this stays
+# False until it is, rather than putting a 404 on every page.
+VERCEL_ANALYTICS = False
+
 # Josh also asked for Google Analytics to be confirmed. There has never
 # been any on this site and no measurement id has ever been given to us.
 # Put the G-XXXXXXXXXX here and GA starts receiving the same conversions
@@ -141,6 +150,9 @@ def head_tracking():
             '}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js"));\n'
             'oaiq("init",{pixelId:"%s"});\n'
             '</script>' % PIXEL_OPENAI)
+    if VERCEL_ANALYTICS:
+        out.append('<!-- Vercel Web Analytics -->\n'
+                   '<script defer src="/_vercel/insights/script.js"></script>')
     if GA4_ID:
         out.append(
             '<!-- Google Analytics 4 -->\n'
