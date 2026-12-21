@@ -1932,10 +1932,12 @@
     var addrField = $('[name=address]', form);
 
     function paintArea() {
-      if (!areaNote) return;
       var res = areaOf();
       var off = res && (res.state === 'out' || res.state === 'soon');
       if (addrField) addrField.required = !off;
+      /* The service page forms carry an address but no area note, so the
+         requirement above has to be settled before this returns. */
+      if (!areaNote) return;
       areaNote.classList.toggle('show', !!off);
       if (!off) { areaNote.innerHTML = ''; return; }
       areaNote.innerHTML = '<b>' + ICON_SOON +
@@ -1945,7 +1947,7 @@
           : 'Crews do not cover that address yet. Send this anyway, we will tell you what we can do from here and let you know when we reach you.') +
         '</p>';
     }
-    if (zipField && areaNote) {
+    if (zipField && (areaNote || addrField)) {
       zipField.addEventListener('input', paintArea);
       zipField.addEventListener('blur', paintArea);
       paintArea();

@@ -23,7 +23,7 @@ OUT = ROOT
 LEAD_ENDPOINT = "/api/lead"
 LEAD_CC = "info@moisturemasterpros.com"
 
-ASSET_V = "174"   # bump to bust the CSS/JS cache after a change
+ASSET_V = "175"   # bump to bust the CSS/JS cache after a change
 
 SITE = {
     "name": "Moisture Master Pros",
@@ -1217,6 +1217,14 @@ def svc_form(s, depth=1):
           <label for="sf-zip">Property ZIP</label>
           <input id="sf-zip" name="zip" type="text" inputmode="numeric" maxlength="5" placeholder="19103" autocomplete="postal-code" required>
         </div>
+      </div>
+      <div>
+        <!-- Required since 21 December 2026, same as the contact form. An
+             address typed into the box below instead lands in Details
+             rather than its own column on the board. The script lifts the
+             requirement when the ZIP is outside the coverage map. -->
+        <label for="sf-address">Property address</label>
+        <input id="sf-address" name="address" type="text" placeholder="123 Main St, Philadelphia" autocomplete="street-address" required>
       </div>
       <div>
         <label for="sf-msg">What are you seeing? <span class="opt">optional</span></label>
