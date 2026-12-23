@@ -12,9 +12,9 @@
  *   MONDAY_BOARD_ID   the number in the board's URL
  *   MONDAY_GROUP_ID   optional, the group to drop items into
  *   LEAD_WEBHOOK_URL  optional, also posts the raw lead here
- *   LEAD_SOURCE_IS_PLATFORM  optional, "1" makes the Lead Source column
- *                     carry the advertising platform instead of "Form
- *                     Submission". See the note by COL.source.
+ *   LEAD_SOURCE_IS_PLATFORM  optional, "0" stops the Lead Source column
+ *                     naming the advertising platform and makes it always
+ *                     say "Form Submission". See the note by sourceLabel.
  *
  * Column ids are read off the board by title at run time, so the address,
  * urgency and attribution columns fill themselves. Set MONDAY_COL_ADDRESS,
@@ -311,6 +311,31 @@ function stamp(iso) {
   return d.toISOString().slice(0, 19).replace('T', ' ');
 }
 
+/* "Need to change lead source to chatgpt ads where applicable", Quennie,
+   23 December 2026. Where applicable is the whole instruction: a lead that
+   arrived off an advert says which advert network, and a lead that did not
+   still says "Form Submission", because that is the only field on the board
+   that tells a web form from a phone call or a walk-in. Set
+   LEAD_SOURCE_IS_PLATFORM=0 in Vercel to go back to the old behaviour. */
+const AD_PLATFORM = /ads$|^paid$/i;
+
+function sourceLabel(d, known) {
+  if (String(process.env.LEAD_SOURCE_IS_PLATFORM || '') === '0') return SOURCE;
+  const p = String(d.platform || '');
+  if (!p || !AD_PLATFORM.test(p)) return SOURCE;
+
+  /* Her board already carries a "chatGPT" label in this column. Reuse her
+     spelling rather than adding a "ChatGPT Ads" beside it and splitting the
+     reports, trying the name with and without the trailing "Ads". */
+  if (known) {
+    for (const t of [p, p.replace(/\s*ads$/i, '')]) {
+      const hit = known[t.toLowerCase().replace(/\s+/g, ' ')];
+      if (hit) return hit;
+    }
+  }
+  return p;
+}
+
 function extraValue(key, d) {
   if (key === 'inquiry') return stamp(d.received);
   return d[key] == null ? '' : String(d[key]);
@@ -374,7 +399,7 @@ function extraColumnValues(d, colFor, byTitle) {
   return { now: now, later: later };
 }
 
-function columnValues(d, cap, hasAddressCol) {
+function columnValues(d, cap, hasAddressCol, srcLabel) {
   const v = {};
   if (d.email) v[COL.email] = { email: d.email, text: d.email };
   if (d.phone) v[COL.phone] = { phone: usPhone(d.phone), countryShortName: 'US' };
@@ -389,16 +414,7 @@ function columnValues(d, cap, hasAddressCol) {
     date: new Date().toISOString().slice(0, 10),
     time: new Date().toISOString().slice(11, 19)
   };
-  /* Quennie asked on 23 December 2026 whether Lead Source could read
-     "chatGPT ads" rather than "Form Submission". Her call, not ours, so it
-     is a switch rather than a rewrite: set LEAD_SOURCE_IS_PLATFORM=1 in
-     Vercel and this column carries the advertising platform instead, with
-     no deploy. Left off by default, because Advertising Platform already
-     carries that and this column is the only thing on the board that
-     distinguishes a web form from a phone call or a walk-in. */
-  const sourceIsPlatform =
-    String(process.env.LEAD_SOURCE_IS_PLATFORM || '') === '1';
-  v[COL.source] = { label: (sourceIsPlatform && d.platform) || SOURCE };
+  v[COL.source] = { label: srcLabel || SOURCE };
   v[COL.client] = { label: CLIENT };
   v[COL.details] = summary(d, cap, hasAddressCol);
   return v;
@@ -503,6 +519,11 @@ module.exports = async function handler(req, res) {
          the board does not. Only when every one of those is refused does it
          fall back to a bare item, because a renamed column should cost us
          the tidy fields and never the lead itself. */
+      /* The Lead Source column is the one create_item fills, and colFor
+         finds it under the title Quennie gave it, so its labels are known. */
+      const srcLabel = sourceLabel(
+        data, byTitle.labels && byTitle.labels[colFor('leadsource')]);
+
       const split = extraColumnValues(data, colFor, byTitle);
       const extras = split.now;
 
@@ -516,7 +537,7 @@ module.exports = async function handler(req, res) {
       for (const a of attempts) {
         try {
           const cols = Object.assign(
-            columnValues(data, a.cap, !!addressCol),
+            columnValues(data, a.cap, !!addressCol, srcLabel),
             a.extras ? extras : {});
           made = await monday(token, WITH_COLS, {
             board: String(board), group: into, name: title,
