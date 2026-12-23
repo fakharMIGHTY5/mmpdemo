@@ -12,6 +12,9 @@
  *   MONDAY_BOARD_ID   the number in the board's URL
  *   MONDAY_GROUP_ID   optional, the group to drop items into
  *   LEAD_WEBHOOK_URL  optional, also posts the raw lead here
+ *   LEAD_SOURCE_IS_PLATFORM  optional, "1" makes the Lead Source column
+ *                     carry the advertising platform instead of "Form
+ *                     Submission". See the note by COL.source.
  *
  * Column ids are read off the board by title at run time, so the address,
  * urgency and attribution columns fill themselves. Set MONDAY_COL_ADDRESS,
@@ -224,7 +227,7 @@ function labelsOf(col) {
 
 async function discover(token, board) {
   if (discovered) return discovered;
-  let found, labels;
+  let found, labels, kinds;
   try {
     const d = await monday(token,
       'query ($board: [ID!]) { boards (ids: $board) ' +
@@ -233,12 +236,14 @@ async function discover(token, board) {
     const cols = (d && d.boards && d.boards[0] && d.boards[0].columns) || [];
     found = {};
     labels = {};
+    kinds = {};
     for (const key of Object.keys(TITLE_MATCH)) {
       const hit = cols.find(function (c) {
         return TITLE_MATCH[key].test(String(c.title || '').trim());
       });
       if (!hit) continue;
       found[key] = hit.id;
+      kinds[hit.id] = String(hit.type || '');
       const known = labelsOf(hit);
       if (Object.keys(known).length) labels[hit.id] = known;
     }
@@ -247,9 +252,9 @@ async function discover(token, board) {
     // Leave it unset so the next invocation tries again rather than
     // caching a failure for the life of the instance.
     console.warn('[lead] could not read the board columns:', e.message);
-    return { col: {}, labels: {} };
+    return { col: {}, labels: {}, type: {} };
   }
-  discovered = { col: found, labels: labels };
+  discovered = { col: found, labels: labels, type: kinds };
   return discovered;
 }
 
@@ -311,6 +316,55 @@ function extraValue(key, d) {
   return d[key] == null ? '' : String(d[key]);
 }
 
+/* create_item takes typed JSON per column, where change_simple_column_value
+   took a plain string and let Monday work the type out. That convenience is
+   why these columns were filled after the item was made, and why Quennie's
+   notification arrived with them blank on 23 December 2026: an automation
+   that fires on item creation reads the item as it was created, so anything
+   written a moment later is not in the email no matter how right it looks
+   on the board afterwards. So we have to say the types ourselves now. */
+function typed(kind, v) {
+  switch (kind) {
+    case 'color':
+    case 'status':    return { label: v };
+    case 'dropdown':  return { labels: [v] };
+    case 'long_text': return { text: v };
+    case 'link':      return { url: v, text: v };
+    case 'email':     return { email: v, text: v };
+    case 'date': {
+      const part = v.split(' ');
+      return part[1] ? { date: part[0], time: part[1] } : { date: part[0] };
+    }
+    default:          return v;
+  }
+}
+
+/* The attribution columns, ready to go into create_item alongside the rest.
+   Returns {} when the board has none of them, which is the old behaviour. */
+function extraColumnValues(d, colFor, byTitle) {
+  const out = {};
+  const taken = {};
+  /* Never reach a column create_item already fills. The board's "Lead
+     Source" IS the status column holding "Form Submission", and overwriting
+     that with a utm value would rewrite a field Quennie reports on. */
+  for (const cid of Object.values(COL)) taken[cid] = true;
+
+  for (const key of EXTRA) {
+    const col = colFor(key);
+    let val = extraValue(key, d);
+    if (!col || !val || taken[col]) continue;
+    taken[col] = true;
+
+    const known = byTitle.labels && byTitle.labels[col];
+    if (known) {
+      const match = known[val.toLowerCase().replace(/\s+/g, ' ')];
+      if (match) val = match;
+    }
+    out[col] = typed((byTitle.type && byTitle.type[col]) || '', val);
+  }
+  return out;
+}
+
 function columnValues(d, cap, hasAddressCol) {
   const v = {};
   if (d.email) v[COL.email] = { email: d.email, text: d.email };
@@ -326,7 +380,16 @@ function columnValues(d, cap, hasAddressCol) {
     date: new Date().toISOString().slice(0, 10),
     time: new Date().toISOString().slice(11, 19)
   };
-  v[COL.source] = { label: SOURCE };
+  /* Quennie asked on 23 December 2026 whether Lead Source could read
+     "chatGPT ads" rather than "Form Submission". Her call, not ours, so it
+     is a switch rather than a rewrite: set LEAD_SOURCE_IS_PLATFORM=1 in
+     Vercel and this column carries the advertising platform instead, with
+     no deploy. Left off by default, because Advertising Platform already
+     carries that and this column is the only thing on the board that
+     distinguishes a web form from a phone call or a walk-in. */
+  const sourceIsPlatform =
+    String(process.env.LEAD_SOURCE_IS_PLATFORM || '') === '1';
+  v[COL.source] = { label: (sourceIsPlatform && d.platform) || SOURCE };
   v[COL.client] = { label: CLIENT };
   v[COL.details] = summary(d, cap, hasAddressCol);
   return v;
@@ -408,22 +471,41 @@ module.exports = async function handler(req, res) {
         '               column_values: $cols, create_labels_if_missing: true) { id }' +
         '}';
 
-      /* Longest Details line first, then shorter ones. A column that will
+      /* Everything in one call, so the item is complete the moment it
+         exists and an automation watching for new items sees a whole lead.
+
+         Longest Details line first, then shorter ones. A column that will
          not take 1800 characters takes 500, and the lead keeps its email,
-         phone, ZIP and date either way. Only when every one of them is
-         refused does it fall back to a bare item, because a renamed column
-         should cost us the tidy fields and never the lead itself. */
-      let made = null, lastErr = null;
-      for (const cap of LIMITS) {
+         phone, ZIP and date either way. If the attribution columns are what
+         the board objects to, we drop those and keep the lead, filling them
+         immediately afterwards the old way: the notification loses them but
+         the board does not. Only when every one of those is refused does it
+         fall back to a bare item, because a renamed column should cost us
+         the tidy fields and never the lead itself. */
+      const extras = extraColumnValues(data, colFor, byTitle);
+
+      let made = null, lastErr = null, extrasLanded = false;
+      const attempts = [];
+      if (Object.keys(extras).length) {
+        for (const cap of LIMITS) attempts.push({ cap: cap, extras: true });
+      }
+      for (const cap of LIMITS) attempts.push({ cap: cap, extras: false });
+
+      for (const a of attempts) {
         try {
+          const cols = Object.assign(
+            columnValues(data, a.cap, !!addressCol),
+            a.extras ? extras : {});
           made = await monday(token, WITH_COLS, {
             board: String(board), group: into, name: title,
-            cols: JSON.stringify(columnValues(data, cap, !!addressCol))
+            cols: JSON.stringify(cols)
           });
+          extrasLanded = a.extras;
           break;
         } catch (e) {
           lastErr = e;
-          console.warn('[lead] create refused at ' + cap + ' chars:', e.message);
+          console.warn('[lead] create refused at ' + a.cap + ' chars' +
+            (a.extras ? ' with attribution' : '') + ':', e.message);
         }
       }
       if (!made) {
@@ -439,28 +521,18 @@ module.exports = async function handler(req, res) {
       const id = made && made.create_item && made.create_item.id;
       if (!id) throw new Error('Monday did not return an item id.');
 
-      /* One call per configured column, each in its own try: a column id
-         that is wrong, renamed or left unset loses that one field and
-         nothing else. The item and the update below are already safe. */
-      /* Anything create_item already filled is left alone here. Without
-         this, a board whose "Time of Inquiry" IS the date column above
-         would get written twice, the second time as a bare string. */
-      const taken = {};
-      for (const cid of Object.values(COL)) taken[cid] = true;
-
-      for (const key of EXTRA) {
-        const col = colFor(key);
-        let val = extraValue(key, data);
-        if (!col || !val || taken[col]) continue;
-
-        /* Use her spelling of a label when we mean the same thing, so
-           "ChatGPT Ads" files under the "chatGPT ads" she already has. */
-        const known = byTitle.labels && byTitle.labels[col];
-        if (known) {
-          const match = known[val.toLowerCase().replace(/\s+/g, ' ')];
-          if (match) val = match;
-        }
-
+      /* Only reached when the board refused the attribution columns above.
+         change_simple_column_value takes a plain string and lets Monday work
+         the type out, so it still fills them whatever they turn out to be.
+         Each in its own try: a column id that is wrong or renamed loses that
+         one field and nothing else. The item and the update are already safe. */
+      const rescue = extrasLanded ? {} : extras;
+      for (const col of Object.keys(rescue)) {
+        const v = rescue[col];
+        const val = typeof v === 'string' ? v
+          : (v.label || v.text || v.url || (v.labels && v.labels[0]) ||
+             (v.date ? (v.date + (v.time ? ' ' + v.time : '')) : ''));
+        if (!val) continue;
         try {
           await monday(token,
             'mutation ($board: ID!, $item: ID!, $col: String!, $val: String!) {' +
@@ -469,7 +541,7 @@ module.exports = async function handler(req, res) {
             '}',
             { board: String(board), item: String(id), col: col, val: val });
         } catch (e) {
-          console.warn('[lead] could not write ' + key + ' to ' + col + ':', e.message);
+          console.warn('[lead] could not write ' + col + ':', e.message);
         }
       }
 
