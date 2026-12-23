@@ -430,6 +430,17 @@ module.exports = async function handler(req, res) {
     }
   }
 
+  /* Two diagnostics on the response. The board cannot tell us which path a
+     lead took, because a column filled a second after the item was made
+     looks identical to one filled with it, and that difference is the whole
+     reason Quennie's notification arrived empty. Headers, so nothing the
+     page reads changes: x-lead-build says which commit answered, and
+     x-lead-columns says whether the attribution went in with create_item
+     ("create") or had to be written afterwards ("after"). */
+  const build = String(process.env.VERCEL_GIT_COMMIT_SHA || 'local').slice(0, 7);
+  res.setHeader('x-lead-build', build);
+  let columnPath = 'none';
+
   const token = process.env.MONDAY_TOKEN;
   const board = process.env.MONDAY_BOARD_ID;
   const group = process.env.MONDAY_GROUP_ID;
@@ -501,6 +512,7 @@ module.exports = async function handler(req, res) {
             cols: JSON.stringify(cols)
           });
           extrasLanded = a.extras;
+          columnPath = a.extras ? 'create' : 'after';
           break;
         } catch (e) {
           lastErr = e;
@@ -570,6 +582,7 @@ module.exports = async function handler(req, res) {
       if (!r.ok && !(token && board)) throw new Error('Webhook answered ' + r.status);
     }
 
+    res.setHeader('x-lead-columns', columnPath);
     return res.status(200).json({ ok: true });
   } catch (err) {
     // Log the whole lead, so a delivery failure is recoverable from the
