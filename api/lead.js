@@ -13,10 +13,12 @@
  *   MONDAY_GROUP_ID   optional, the group to drop items into
  *   LEAD_WEBHOOK_URL  optional, also posts the raw lead here
  *
- * Column ids are read off the board by title at run time, so the address
- * and urgency columns fill themselves. Set MONDAY_COL_ADDRESS,
- * MONDAY_COL_URGENCY or MONDAY_COL_CAMPAIGN only to override that, for a
- * column whose title the matcher below does not recognise.
+ * Column ids are read off the board by title at run time, so the address,
+ * urgency and attribution columns fill themselves. Set MONDAY_COL_ADDRESS,
+ * MONDAY_COL_URGENCY, MONDAY_COL_CAMPAIGN, MONDAY_COL_LEADSOURCE,
+ * MONDAY_COL_PLATFORM, MONDAY_COL_AD, MONDAY_COL_LANDING or
+ * MONDAY_COL_INQUIRY only to override that, for a column whose title the
+ * matcher below does not recognise.
  *
  * Where the lead came from, after Josh's directive of 16 December 2026:
  * the campaign, the advert, the landing page and the click reference ride
@@ -149,12 +151,20 @@ const COL = {
    That means the same code works whether "How soon do you want someone?"
    turns out to be a text column or the status column it looks like on the
    board, which is the one thing we could not check from outside. */
-const EXTRA = ['urgency', 'address', 'campaign'];
+const EXTRA = ['urgency', 'address', 'campaign', 'leadsource', 'platform',
+               'ad', 'landing', 'inquiry'];
 
 const ENV_COL = {
-  urgency:  process.env.MONDAY_COL_URGENCY  || '',
-  address:  process.env.MONDAY_COL_ADDRESS  || '',
-  campaign: process.env.MONDAY_COL_CAMPAIGN || ''
+  urgency:    process.env.MONDAY_COL_URGENCY    || '',
+  address:    process.env.MONDAY_COL_ADDRESS    || '',
+  campaign:   process.env.MONDAY_COL_CAMPAIGN   || '',
+  /* The five Quennie added to the Inquiries board on 22 December 2026, so
+     that her notification automation has somewhere to read them from. */
+  leadsource: process.env.MONDAY_COL_LEADSOURCE || '',
+  platform:   process.env.MONDAY_COL_PLATFORM   || '',
+  ad:         process.env.MONDAY_COL_AD         || '',
+  landing:    process.env.MONDAY_COL_LANDING    || '',
+  inquiry:    process.env.MONDAY_COL_INQUIRY    || ''
 };
 
 /* Quennie's QA on 15 December found the address sitting in Details rather
@@ -176,34 +186,70 @@ const TITLE_MATCH = {
      board's "Source of Inquiry" status column, and writing a utm value
      into that would invent labels in Quennie's own taxonomy. This fills
      only a column she deliberately titles Campaign. */
-  campaign: /^(ad |advert |advertising )?campaign( name)?$/i
+  campaign: /^(ad |advert |advertising )?campaign( name)?$/i,
+
+  /* Quennie's five, anchored for the same reason the campaign one is.
+     "Lead source" must not swallow the existing "Source of Inquiry"
+     status column, and "Ad" must not reach "Address". A title we do not
+     recognise simply leaves that field in the update, as before. */
+  leadsource: /^lead source$/i,
+  platform:   /^(advertising |ad )?platform$/i,
+  ad:         /^(individual )?(advertisement|advert|ad)( name)?$/i,
+  landing:    /^(original |first )?landing page( url)?$/i,
+  inquiry:    /^(date (and|&|and the) )?time of inquiry$|^inquiry (date|time)$/i
 };
 
 let discovered = null;
 
+/* A status or dropdown column only accepts labels it already has, unless we
+   ask Monday to invent one. Inventing one is how a board ends up with
+   "ChatGPT Ads" sitting next to Quennie's own "chatGPT ads" and a report
+   that counts them separately. So read the labels off the board and reuse
+   hers whenever ours differs only in case or spacing. */
+function labelsOf(col) {
+  const out = {};
+  let cfg;
+  try { cfg = JSON.parse(col.settings_str || '{}'); } catch (e) { return out; }
+  const labels = cfg && cfg.labels;
+  if (!labels) return out;
+  const list = Array.isArray(labels)
+    ? labels.map(function (l) { return l && (l.name != null ? l.name : l); })
+    : Object.keys(labels).map(function (k) { return labels[k]; });
+  for (const name of list) {
+    const t = String(name == null ? '' : name).trim();
+    if (t) out[t.toLowerCase().replace(/\s+/g, ' ')] = t;
+  }
+  return out;
+}
+
 async function discover(token, board) {
   if (discovered) return discovered;
-  let found;
+  let found, labels;
   try {
     const d = await monday(token,
-      'query ($board: [ID!]) { boards (ids: $board) { columns { id title } } }',
+      'query ($board: [ID!]) { boards (ids: $board) ' +
+      '{ columns { id title type settings_str } } }',
       { board: [String(board)] });
     const cols = (d && d.boards && d.boards[0] && d.boards[0].columns) || [];
     found = {};
+    labels = {};
     for (const key of Object.keys(TITLE_MATCH)) {
       const hit = cols.find(function (c) {
         return TITLE_MATCH[key].test(String(c.title || '').trim());
       });
-      if (hit) found[key] = hit.id;
+      if (!hit) continue;
+      found[key] = hit.id;
+      const known = labelsOf(hit);
+      if (Object.keys(known).length) labels[hit.id] = known;
     }
     console.log('[lead] matched board columns by title:', JSON.stringify(found));
   } catch (e) {
     // Leave it unset so the next invocation tries again rather than
     // caching a failure for the life of the instance.
     console.warn('[lead] could not read the board columns:', e.message);
-    return {};
+    return { col: {}, labels: {} };
   }
-  discovered = found;
+  discovered = { col: found, labels: labels };
   return discovered;
 }
 
@@ -252,6 +298,19 @@ function summary(d, cap, hasAddressCol) {
   return (bits.join('. ') || 'Website inquiry').slice(0, cap);
 }
 
+/* Monday wants "2026-12-23 17:31:00" in UTC, not an ISO string with its
+   T and its Z, and a text column reads better without them either. */
+function stamp(iso) {
+  const d = iso ? new Date(iso) : new Date();
+  if (isNaN(d.getTime())) return '';
+  return d.toISOString().slice(0, 19).replace('T', ' ');
+}
+
+function extraValue(key, d) {
+  if (key === 'inquiry') return stamp(d.received);
+  return d[key] == null ? '' : String(d[key]);
+}
+
 function columnValues(d, cap, hasAddressCol) {
   const v = {};
   if (d.email) v[COL.email] = { email: d.email, text: d.email };
@@ -259,7 +318,14 @@ function columnValues(d, cap, hasAddressCol) {
   if (d.zip) v[COL.zip] = String(d.zip);
   if (d.city) v[COL.city] = String(d.city);
   if (d.state) v[COL.state] = String(d.state);
-  v[COL.date] = { date: new Date().toISOString().slice(0, 10) };
+  /* Date AND time. Quennie's notification reads this column, and with no
+     time set it renders "22 December 2026 at" and then stops, which is
+     what her 22 December screenshot shows. Monday keeps the value in UTC
+     and shows it in the reader's own timezone. */
+  v[COL.date] = {
+    date: new Date().toISOString().slice(0, 10),
+    time: new Date().toISOString().slice(11, 19)
+  };
   v[COL.source] = { label: SOURCE };
   v[COL.client] = { label: CLIENT };
   v[COL.details] = summary(d, cap, hasAddressCol);
@@ -332,7 +398,9 @@ module.exports = async function handler(req, res) {
          Details line knows whether the address is about to get a column
          of its own. A failure here returns {} and changes nothing. */
       const byTitle = await discover(token, board);
-      const colFor = function (key) { return ENV_COL[key] || byTitle[key] || ''; };
+      const colFor = function (key) {
+        return ENV_COL[key] || (byTitle.col && byTitle.col[key]) || '';
+      };
       const addressCol = colFor('address');
       const WITH_COLS =
         'mutation ($board: ID!, $group: String, $name: String!, $cols: JSON) {' +
@@ -374,16 +442,32 @@ module.exports = async function handler(req, res) {
       /* One call per configured column, each in its own try: a column id
          that is wrong, renamed or left unset loses that one field and
          nothing else. The item and the update below are already safe. */
+      /* Anything create_item already filled is left alone here. Without
+         this, a board whose "Time of Inquiry" IS the date column above
+         would get written twice, the second time as a bare string. */
+      const taken = {};
+      for (const cid of Object.values(COL)) taken[cid] = true;
+
       for (const key of EXTRA) {
         const col = colFor(key);
-        if (!col || !data[key]) continue;
+        let val = extraValue(key, data);
+        if (!col || !val || taken[col]) continue;
+
+        /* Use her spelling of a label when we mean the same thing, so
+           "ChatGPT Ads" files under the "chatGPT ads" she already has. */
+        const known = byTitle.labels && byTitle.labels[col];
+        if (known) {
+          const match = known[val.toLowerCase().replace(/\s+/g, ' ')];
+          if (match) val = match;
+        }
+
         try {
           await monday(token,
             'mutation ($board: ID!, $item: ID!, $col: String!, $val: String!) {' +
             '  change_simple_column_value (board_id: $board, item_id: $item,' +
             '      column_id: $col, value: $val, create_labels_if_missing: true) { id }' +
             '}',
-            { board: String(board), item: String(id), col: col, val: String(data[key]) });
+            { board: String(board), item: String(id), col: col, val: val });
         } catch (e) {
           console.warn('[lead] could not write ' + key + ' to ' + col + ':', e.message);
         }
