@@ -325,6 +325,7 @@ function extraValue(key, d) {
    on the board afterwards. So we have to say the types ourselves now. */
 function typed(kind, v) {
   switch (kind) {
+    case 'text':      return v;
     case 'color':
     case 'status':    return { label: v };
     case 'dropdown':  return { labels: [v] };
@@ -335,14 +336,21 @@ function typed(kind, v) {
       const part = v.split(' ');
       return part[1] ? { date: part[0], time: part[1] } : { date: part[0] };
     }
-    default:          return v;
+    /* Anything else, an hour column or a type Monday adds next year, we do
+       not know the shape of. Returning undefined keeps it out of create_item
+       and hands it to the slower path instead, because one column we cannot
+       spell must not cost the whole call. That is what it did cost on
+       23 December 2026: "Time of Inquiry" is an hour column, which wants
+       {hour, minute} and not a timestamp, and it took the address and all
+       four advert fields down with it. */
+    default:          return undefined;
   }
 }
 
 /* The attribution columns, ready to go into create_item alongside the rest.
    Returns {} when the board has none of them, which is the old behaviour. */
 function extraColumnValues(d, colFor, byTitle) {
-  const out = {};
+  const now = {}, later = {};
   const taken = {};
   /* Never reach a column create_item already fills. The board's "Lead
      Source" IS the status column holding "Form Submission", and overwriting
@@ -360,9 +368,10 @@ function extraColumnValues(d, colFor, byTitle) {
       const match = known[val.toLowerCase().replace(/\s+/g, ' ')];
       if (match) val = match;
     }
-    out[col] = typed((byTitle.type && byTitle.type[col]) || '', val);
+    const shaped = typed((byTitle.type && byTitle.type[col]) || '', val);
+    if (shaped === undefined) later[col] = val; else now[col] = shaped;
   }
-  return out;
+  return { now: now, later: later };
 }
 
 function columnValues(d, cap, hasAddressCol) {
@@ -440,6 +449,7 @@ module.exports = async function handler(req, res) {
   const build = String(process.env.VERCEL_GIT_COMMIT_SHA || 'local').slice(0, 7);
   res.setHeader('x-lead-build', build);
   let columnPath = 'none';
+  let whyRefused = '';
 
   const token = process.env.MONDAY_TOKEN;
   const board = process.env.MONDAY_BOARD_ID;
@@ -493,7 +503,8 @@ module.exports = async function handler(req, res) {
          the board does not. Only when every one of those is refused does it
          fall back to a bare item, because a renamed column should cost us
          the tidy fields and never the lead itself. */
-      const extras = extraColumnValues(data, colFor, byTitle);
+      const split = extraColumnValues(data, colFor, byTitle);
+      const extras = split.now;
 
       let made = null, lastErr = null, extrasLanded = false;
       const attempts = [];
@@ -516,6 +527,7 @@ module.exports = async function handler(req, res) {
           break;
         } catch (e) {
           lastErr = e;
+          if (!whyRefused) whyRefused = String(e.message || '').replace(/[^\x20-\x7E]/g, ' ');
           console.warn('[lead] create refused at ' + a.cap + ' chars' +
             (a.extras ? ' with attribution' : '') + ':', e.message);
         }
@@ -538,7 +550,8 @@ module.exports = async function handler(req, res) {
          the type out, so it still fills them whatever they turn out to be.
          Each in its own try: a column id that is wrong or renamed loses that
          one field and nothing else. The item and the update are already safe. */
-      const rescue = extrasLanded ? {} : extras;
+      /* Always the deferred ones; the rest only if create_item refused them. */
+      const rescue = Object.assign({}, split.later, extrasLanded ? {} : extras);
       for (const col of Object.keys(rescue)) {
         const v = rescue[col];
         const val = typeof v === 'string' ? v
@@ -583,6 +596,7 @@ module.exports = async function handler(req, res) {
     }
 
     res.setHeader('x-lead-columns', columnPath);
+    if (whyRefused) res.setHeader('x-lead-why', whyRefused.slice(0, 180));
     return res.status(200).json({ ok: true });
   } catch (err) {
     // Log the whole lead, so a delivery failure is recoverable from the
