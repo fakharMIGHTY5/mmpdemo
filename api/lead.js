@@ -336,6 +336,30 @@ function sourceLabel(d, known) {
   return p;
 }
 
+/* An hour column holds {hour, minute} and no timezone, so unlike the date
+   column, which Monday stores in UTC and renders to whoever is looking, we
+   have to pick the clock ourselves. MMP is in Philadelphia and the board
+   reads in Eastern, so this does too, DST and all. */
+function easternHM(iso) {
+  const d = iso ? new Date(iso) : new Date();
+  if (isNaN(d.getTime())) return null;
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/New_York', hour12: false,
+      hour: '2-digit', minute: '2-digit'
+    }).formatToParts(d);
+    const get = function (k) {
+      const f = parts.find(function (x) { return x.type === k; });
+      return f ? Number(f.value) : NaN;
+    };
+    let h = get('hour');
+    const m = get('minute');
+    if (h === 24) h = 0;
+    if (isNaN(h) || isNaN(m)) return null;
+    return { hour: h, minute: m };
+  } catch (e) { return null; }
+}
+
 function extraValue(key, d) {
   if (key === 'inquiry') return stamp(d.received);
   return d[key] == null ? '' : String(d[key]);
@@ -361,8 +385,8 @@ function typed(kind, v) {
       const part = v.split(' ');
       return part[1] ? { date: part[0], time: part[1] } : { date: part[0] };
     }
-    /* Anything else, an hour column or a type Monday adds next year, we do
-       not know the shape of. Returning undefined keeps it out of create_item
+    /* Anything else, a type Monday adds next year, we do not know the
+       shape of. Returning undefined keeps it out of create_item
        and hands it to the slower path instead, because one column we cannot
        spell must not cost the whole call. That is what it did cost on
        23 December 2026: "Time of Inquiry" is an hour column, which wants
@@ -393,7 +417,17 @@ function extraColumnValues(d, colFor, byTitle) {
       const match = known[val.toLowerCase().replace(/\s+/g, ' ')];
       if (match) val = match;
     }
-    const shaped = typed((byTitle.type && byTitle.type[col]) || '', val);
+    const kind = (byTitle.type && byTitle.type[col]) || '';
+
+    /* Time of Inquiry. Dropping this on 23 December 2026 left it empty,
+       so it is spelled properly rather than skipped. */
+    if (kind === 'hour') {
+      const hm = easternHM(d.received);
+      if (hm) now[col] = hm; else later[col] = val;
+      continue;
+    }
+
+    const shaped = typed(kind, val);
     if (shaped === undefined) later[col] = val; else now[col] = shaped;
   }
   return { now: now, later: later };
