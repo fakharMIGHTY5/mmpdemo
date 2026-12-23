@@ -166,6 +166,44 @@
   /* The pixel reports page views on an explicit call rather than on load. */
   measure('page_viewed', { type: 'contents' });
 
+  /* Telephone clicks, the half of item 5 of Josh's directive of
+     16 December 2026 that the website can answer by itself.
+
+     A click on the number is not a call. It is somebody opening their
+     dialler, and on a desktop with no dialler it is nothing at all. Whether
+     the call connected, was missed, or lasted nine seconds is known only to
+     the phone network, which is what a call tracking service is for.
+
+     So this is its own event and deliberately NOT a conversion, and it is
+     deliberately not sent to the advert pixel: Josh asked that clicking a
+     button must never count as a lead, and the cleanest way to honour that
+     is for the advert platform never to hear about it. It goes to GA4,
+     where it can sit beside the real conversions without being one, and it
+     carries the campaign so a call-intent can still be credited. */
+  var lastTel = 0;
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest('a[href^="tel:"]') : null;
+    if (!a) return;
+
+    /* A double tap on one button is one intention. */
+    var now = Date.now();
+    if (now - lastTel < 2000) return;
+    lastTel = now;
+
+    var credit = attrFields();
+    ga('phone_click', {
+      number: a.getAttribute('href').replace(/^tel:/i, ''),
+      /* nav-tel, fab, c1 and so on, so we can see which one they reach for. */
+      placement: a.className || 'link',
+      page: location.pathname,
+      lead_source: credit.leadsource || '',
+      platform: credit.platform || '',
+      campaign: credit.campaign || '',
+      ad: credit.ad || ''
+    });
+  }, true);
+
   function sendLead(data) {
     /* The endpoint is a meta tag rather than a constant so it can be
        changed without a rebuild, and so the site stays a pile of static
