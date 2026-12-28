@@ -1547,7 +1547,7 @@ def llms_txt():
         "- Service area: %s" % SITE["areas"],
         "- Founder: Joshua Kent",
         "- Paid assessments: partial (up to two areas) from $500, full property from $750, "
-        "credited against the repair if you go ahead",
+        "billed as a standalone service, separately from any repair work",
         "- Credentials: " + "; ".join(CREDENTIALS) + "; Indoor Air Quality Association corporate member",
         "", "## How we work", "",
         "- We will not remediate mold without finding and fixing the source of the water.",
@@ -1811,9 +1811,9 @@ whether this becomes a mold job a month later. See our
                   "is still feeding it with water. A quote given before either is known is "
                   "a guess, and it gets revised once work starts."},
             {"q": "Does the inspection cost come off the remediation?",
-             "a": "Ask when you book, because it varies by the kind of inspection. Our "
-                  "inspection pricing is published in full on the pricing page rather than "
-                  "quoted case by case."},
+             "a": "No. The inspection is a standalone professional service and is billed "
+                  "independently of any repair or remediation work. Inspection pricing is "
+                  "published in full on the pricing page rather than quoted case by case."},
             {"q": "Is a bigger area always more expensive?",
              "a": "Not proportionally. A large patch of surface growth on a non-porous wall "
                   "can cost less to resolve than a small one that has gone into the "

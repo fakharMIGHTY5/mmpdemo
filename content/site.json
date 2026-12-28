@@ -51,11 +51,11 @@
   "faq": [
     {
       "q": "Why do you charge for an inspection when others are free?",
-      "a": "Because it is different work. A free estimate is a salesperson looking at your wall so they can quote you. A paid assessment is a technician with thermal imaging and moisture meters producing a document with photographs, findings and a priced scope. You own it, and you can take it to an insurer, an engineer or a competitor. When you hire us for the repair, the fee comes off the invoice."
+      "a": "Because it is different work. A free estimate is a salesperson looking at your wall so they can quote you. A paid assessment is a technician with thermal imaging and moisture meters producing a document with photographs, findings and a priced scope. You own it, and you can take it to an insurer, an engineer or a competitor. The assessment is a standalone service and is billed separately from any repair work."
     },
     {
       "q": "How much does an assessment cost?",
-      "a": "Partial assessments covering up to two areas start at $500. A full property assessment starts at $750. Multi-unit properties are assessed per unit. The fee is credited against the repair if you go ahead with us."
+      "a": "Partial assessments covering up to two areas start at $500. A full property assessment starts at $750. Multi-unit properties are assessed per unit. The assessment is billed on its own, separately from any repair work."
     },
     {
       "q": "How long does the guarantee last?",
@@ -441,6 +441,6 @@
       ]
     },
     "note": "Starting prices apply to the base scope. The full inspection starts at $750 for homes 2,500 sq ft or less. Larger and luxury properties, and added areas such as attic or crawlspace inspections, may cost more. Visual mold inspection is not mold testing: sampling and testing are not included.",
-    "credit": "The fee is credited against the repair if you go ahead with us."
+    "credit": "The assessment is a standalone service, billed separately from any repair work."
   }
 }
