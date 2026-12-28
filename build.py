@@ -339,7 +339,6 @@ def nav(depth, active=""):
       <a href="{rel(depth,'plans.html')}"{cur('plans')}>Plans</a>
       <a href="{rel(depth,'case-studies.html')}"{cur('case-studies')}>Case Studies</a>
       <a href="{rel(depth,'about.html')}"{cur('about')}>About</a>
-      <a href="{rel(depth,'resources.html')}"{cur('resources')}>Resources</a>
       <a href="{rel(depth,'contact-us.html')}"{cur('contact')}>Contact</a>
       <a class="nav-tel" href="tel:{SITE['tel_href']}">{SITE['tel']}</a>
       <a class="b b-line" href="{rel(depth,'contact-us.html')}">Email An Expert</a>
