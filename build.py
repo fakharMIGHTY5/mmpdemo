@@ -23,7 +23,7 @@ OUT = ROOT
 LEAD_ENDPOINT = "/api/lead"
 LEAD_CC = "info@moisturemasterpros.com"
 
-ASSET_V = "177"   # bump to bust the CSS/JS cache after a change
+ASSET_V = "178"   # bump to bust the CSS/JS cache after a change
 
 # Josh's directive of 16 December 2026, relayed by Quennie. The pixel id
 # from the conversions tab of MMP's ChatGPT Ads Manager. It is public by
@@ -339,6 +339,7 @@ def nav(depth, active=""):
       <a href="{rel(depth,'plans.html')}"{cur('plans')}>Plans</a>
       <a href="{rel(depth,'case-studies.html')}"{cur('case-studies')}>Case Studies</a>
       <a href="{rel(depth,'about.html')}"{cur('about')}>About</a>
+      <a href="{rel(depth,'resources.html')}"{cur('resources')}>Resources</a>
       <a href="{rel(depth,'contact-us.html')}"{cur('contact')}>Contact</a>
       <a class="nav-tel" href="tel:{SITE['tel_href']}">{SITE['tel']}</a>
       <a class="b b-line" href="{rel(depth,'contact-us.html')}">Email An Expert</a>
@@ -392,6 +393,7 @@ def foot(depth):
         <a href="{rel(depth,'work.html')}">Photo reports</a>
         <a href="{rel(depth,'commercial.html')}">Commercial</a>
         <a href="{rel(depth,'about.html')}">About</a>
+        <a href="{rel(depth,'resources.html')}">Resources</a>
         <a href="{rel(depth,'contact-us.html')}">Get started</a>
         <a href="{rel(depth,'contact-us.html')}">Contact us</a>
         <a href="{rel(depth,'contact-us.html')}#faq">Questions</a>
@@ -782,6 +784,7 @@ def body_of(name):
     t = t.replace("{{QUIZ}}", quiz_block())
     t = t.replace("{{QUIZ_DATA}}", quiz_data())
     t = t.replace("{{QUIZ_INTRO}}", html.escape(SITE_CONTENT["quiz"]["intro"]))
+    t = t.replace("{{GUIDES_HOME}}", guides_home())
     t = t.replace("{{FAQ_SHORT}}", faq_block(limit=5))
     t = t.replace("{{FAQ_ALL}}", faq_block())
     t = t.replace("{{TEAM}}", team_block())
@@ -1307,6 +1310,46 @@ def title_for(s):
     return "%s | %s" % (s["short"], SITE["name"])
 
 
+# Which guides belong on which service page. Deliberately short: a link
+# earns its place by being the thing that person would read next, and the
+# brief is explicit that contextual links are what make a page perform,
+# not a link on every page. The cost guide is absent until it carries real
+# numbers.
+SVC_GUIDES = {
+    "water-damage":            ["water-damage-first-24-hours.html",
+                                "does-insurance-cover-mold.html"],
+    "emergency-cleanup":       ["water-damage-first-24-hours.html",
+                                "does-insurance-cover-mold.html"],
+    "mold-remediation":        ["does-insurance-cover-mold.html",
+                                "water-damage-first-24-hours.html"],
+    "leak-detection":          ["water-damage-first-24-hours.html"],
+    "basement-waterproofing":  ["water-damage-first-24-hours.html"],
+    "odor-investigation":      ["does-insurance-cover-mold.html"],
+}
+
+
+def svc_guides(s, d=1):
+    slugs = SVC_GUIDES.get(s["slug"])
+    if not slugs:
+        return ""
+    by = {g["slug"]: g for g in GUIDES}
+    cards = "".join(
+        '<a class="gmore-i" href="%s"><b>%s</b><span>%s</span></a>'
+        % (rel(d, sl), html.escape(by[sl]["h1"]), html.escape(by[sl]["desc"]))
+        for sl in slugs if sl in by and not by[sl].get("noindex"))
+    if not cards:
+        return ""
+    return f"""
+<section class="panel panel-auto">
+  <div class="inner" style="max-width:760px">
+    <p class="kicker">Read first</p>
+    <h2 class="d3" style="margin-bottom:clamp(20px,3vh,30px)">Before you call, or while you wait.</h2>
+    <div class="gmore">{cards}</div>
+  </div>
+</section>
+"""
+
+
 def build_service(s):
     d = 1
     signs = "".join("<li>%s</li>" % html.escape(x) for x in s["signs"])
@@ -1423,6 +1466,7 @@ def build_service(s):
 {svc_form(s, d)}
 
 {svc_cases}
+{svc_guides(s, d)}
 <section class="panel panel-auto paper">
   <div class="inner">
     <div class="mid" data-r style="margin-bottom:clamp(30px,5vh,50px)">
@@ -1583,6 +1627,612 @@ def check_spelling():
     return found
 
 
+# ------------------------------------------------------------------ guides
+# Informational pages, not services, so they sit at the root rather than in
+# services/ and are listed under Resources. Written here rather than in
+# src/ because every one of them carries its own schema, and because a file
+# dropped into the output folder by hand is deleted on the next build.
+#
+# House rules these follow, from the build brief of December 2026:
+#   the opening paragraph answers the question before anything else,
+#   every factual claim carries a source link or a number,
+#   the FAQ is plain visible markup, so it reads with JavaScript off and
+#   the schema wording can match the page exactly.
+
+GUIDE_UPDATED = "December 28, 2026"
+
+EPA_DRY = "https://www.epa.gov/mold/mold-course-chapter-4"
+EPA_GUIDE = "https://www.epa.gov/sites/default/files/2016-10/documents/moldguide12.pdf"
+EPA_MILDEW = "https://www.epa.gov/mold/what-difference-between-mold-and-mildew"
+CDC_MOLD = "https://www.cdc.gov/niosh/mold/about/index.html"
+CDC_FIX = "https://www.cdc.gov/niosh/mold/testing-remediation/index.html"
+FEMA_CLEAN = "https://www.fema.gov/fact-sheet/dont-wait-clean-or-make-repairs-1"
+FEMA_MOLD = ("https://www.fema.gov/press-release/20250121/"
+             "proper-cleanup-following-hurricanes-can-reduce-mold-and-minimize-health")
+PA_INS = ("https://www.pa.gov/agencies/insurance/consumer-help-center/"
+          "learn-about-insurance/homeowners/natural-disaster-insurance-guide")
+PA_FLOOD = ("https://www.pa.gov/agencies/insurance/consumer-help-center/"
+            "learn-about-insurance/flood-insurance")
+PA_HEALTH = ("https://www.pa.gov/content/dam/copapwp-pagov/en/health/documents/topics/"
+             "documents/environmental-health/Mold%20Factsheet%20-%20Basic.pdf")
+NAIC_HOME = "https://content.naic.org/consumer/homeowners-insurance.htm"
+TDI_MOLD = "https://www.tdi.texas.gov/tips/mold-coverage.html"
+
+
+GUIDES = [
+    {
+        "slug": "water-damage-first-24-hours.html",
+        "h1": "Water Damage: The First 24 Hours",
+        "title": "Water Damage: The First 24 Hours | What To Do First",
+        "desc": "Safety, then stopping the source, then drying. What to do in the first "
+                "24 hours after water damage, and why mold can start within 24 to 48 hours.",
+        "crumb": "Water Damage: The First 24 Hours",
+        "lede": "After water damage the order is safety, then stopping the source, then "
+                "drying. Keep away from electrics in standing water, shut off the supply "
+                "if a pipe has failed, and start removing water and drying the space as "
+                "soon as it is safe. Drying is on a clock: mold can begin growing on wet "
+                "material within 24 to 48 hours.",
+        "howto": {
+            "name": "What to do in the first 24 hours after water damage",
+            "steps": [
+                ("Make the area safe",
+                 "Stay out of standing water near electrics, cut the power if the panel "
+                 "is safe to reach, and wear boots, gloves, goggles and an N-95 mask."),
+                ("Stop the source",
+                 "Close the main shutoff for a failed line or appliance, or cover the "
+                 "opening if the water is coming from outside."),
+                ("Photograph it before you move it",
+                 "A wide shot of each room, then close shots of the damage and of the "
+                 "component that failed."),
+                ("Remove the water and start drying",
+                 "Wet vacuum first, then fans and dehumidifiers. Wet material needs to "
+                 "be dry within 24 to 48 hours."),
+                ("Check what you cannot see",
+                 "Cavities, subfloors and insulation hold water long after the surface "
+                 "feels dry. Read them with a meter or a camera."),
+            ],
+        },
+        "faqs": [
+            {"q": "How long do I have before mold starts after water damage?",
+             "a": "The working figure is 24 to 48 hours. The EPA's guidance is that if "
+                  "wet material is dried inside that window, in most cases mold will not "
+                  "grow. It calls that a guideline rather than a guarantee, and warns that "
+                  "growth may already have started even where drying was done in time."},
+            {"q": "Is it safe to run fans after a leak?",
+             "a": "Only if mold has not already started. Both FEMA and the EPA say not "
+                  "to run fans where mold is growing, because the airflow spreads spores "
+                  "into rooms that were not affected. If you can see or smell growth, "
+                  "leave the fans off."},
+            {"q": "Does a dry surface mean the wall is dry?",
+             "a": "No. Plaster and drywall dry first while the cavity behind them stays "
+                  "wet for days. That is why drying is confirmed with a moisture meter or a "
+                  "thermal camera rather than by touch."},
+            {"q": "What should I throw out after water damage?",
+             "a": "FEMA's guidance is to discard anything wet with flood water that "
+                  "cannot be cleaned and dried within 24 to 48 hours. Porous items such as "
+                  "mattresses and carpet padding usually qualify. Photograph them "
+                  "first."},
+        ],
+        "body": """
+<h2>Safety first</h2>
+<p>Water and electricity are the part of this that actually hurts people. FEMA's
+cleanup guidance is blunt about it: do not touch electrical equipment while it is
+wet or while you are standing in water, and turn the power off at the panel if
+you can reach it safely. Standing water can be charged from underground or downed
+lines.</p>
+<p>Treat the water itself as dirty unless you know otherwise.
+<a href="%(FEMA_MOLD)s" rel="nofollow">FEMA recommends</a> boots, rubber gloves,
+goggles and an N-95 respirator at a minimum. Anyone with asthma or a weakened
+immune system should stay out, which is also
+<a href="%(CDC_MOLD)s" rel="nofollow">the CDC's position</a> on who is most at
+risk around damp buildings.</p>
+
+<h2>Stop the source</h2>
+<p>Drying a room while water is still arriving achieves nothing. If a supply
+line, water heater or appliance has failed, close the main shutoff rather than
+hunting for an isolating valve you may not find in time. In most Philadelphia row
+homes the main sits in the basement near the street-facing wall, within a few
+feet of the meter.</p>
+<p>If the water is coming in from outside, the supply does not stop until the
+opening is covered, and a tarp buys you the drying window. If it is a sewer
+backup, stop using every fixture upstream of it.</p>
+
+<h2>Document before moving anything</h2>
+<p>Insurers assess both the cause and the extent, and both are easier to
+establish before cleanup starts. Take a wide shot of each affected room, then
+close shots of the damage, the component that failed, and the depth the water
+reached against a door frame. Keep damaged items until they have been seen. What
+a policy pays depends heavily on whether the damage reads as sudden or gradual,
+covered in <a href="%(INSURANCE)s">does homeowners insurance cover mold</a>.</p>
+
+<h2>Start drying</h2>
+<p>This is the part that is on a clock. The EPA's guidance is that
+<a href="%(EPA_DRY)s" rel="nofollow">if wet material is dried within 24 to 48
+hours, in most cases mold will not grow</a>. Lift standing water with a wet
+vacuum, then bring in air movement and dehumidification once the electrics have
+been confirmed safe.</p>
+<p>Three specifics from the same guidance are where people lose the drying race.
+Carpet backing and padding have to be dried as well as the carpet, or mold is the
+likely result. Drywall can sometimes be dried in place if there is no obvious
+swelling and the seams are intact. Keep indoor humidity below 60 percent while
+you are drying, and ideally between 30 and 50 percent.</p>
+<p>Anything wet with flood water that cannot be dried within 24 to 48 hours
+should go. Mattresses, carpet padding and cavity insulation are the usual
+casualties.</p>
+
+<h2>What not to do</h2>
+<ul>
+<li><strong>Do not run fans if mold is already growing.</strong> The EPA and FEMA
+both warn that the airflow spreads spores into rooms that were fine.</li>
+<li><strong>Do not mix bleach and ammonia.</strong> The combination produces toxic
+vapor, which FEMA flags specifically in post-flood cleanup advice.</li>
+<li><strong>Do not paint or caulk over mold.</strong> It hides growth.</li>
+<li><strong>Do not trust a dry surface.</strong> Plaster dries long before the
+cavity behind it does.</li>
+<li><strong>Do not clear anything out before photographing it.</strong></li>
+</ul>
+
+<h2>When to call someone</h2>
+<p>Handle a clean, contained spill yourself and call for the rest. The triggers
+are water that has sat for more than 48 hours, water from a sewer line or a
+flood, water that has reached a wall cavity, ceiling or subfloor, and any
+affected area larger than about ten square feet, which is where
+<a href="%(EPA_GUIDE)s" rel="nofollow">the EPA's homeowner guide</a> stops
+treating it as a do-it-yourself job. Call sooner if anyone in the building has
+asthma or a weakened immune system.</p>
+<p>What we do on arrival is find the water you cannot see, which usually decides
+whether this becomes a mold job a month later. See our
+<a href="%(WATERDAMAGE)s">water damage restoration work</a>, or
+<a href="%(CONTACT)s">tell us what you are looking at</a>.</p>
+""",
+    },
+
+    {
+        "slug": "mold-remediation-cost-philadelphia.html",
+        "h1": "Mold Remediation Cost in the Philadelphia Area",
+        "title": "Mold Remediation Cost, Philadelphia | What Drives the Price",
+        "desc": "What drives the cost of mold remediation in Philadelphia: the size of "
+                "the growth, what it grows on, containment, and the rebuild after.",
+        "crumb": "Mold Remediation Cost",
+        # Held back from the index and the sitemap until Josh supplies real
+        # ranges from job data. A cost page without costs is a page that
+        # ranks for a question it does not answer, and the complaints land
+        # on whoever picks up the phone.
+        "noindex": True,
+        "lede": "The cost of mold remediation is set by four things: how much growth there "
+                "is, what it is growing on, how much of the building has to be sealed off "
+                "to work safely, and how much has to be rebuilt afterwards. The same "
+                "square footage of mold can differ several times over in price depending "
+                "on those four, which is why a figure quoted before anyone has looked is "
+                "rarely the figure you end up paying.",
+        "faqs": [
+            {"q": "Why will nobody quote mold remediation over the phone?",
+             "a": "Because the two things that move the price most are invisible from the "
+                  "outside: how far the growth extends inside the wall or floor, and what "
+                  "is still feeding it with water. A quote given before either is known is "
+                  "a guess, and it gets revised once work starts."},
+            {"q": "Does the inspection cost come off the remediation?",
+             "a": "Ask when you book, because it varies by the kind of inspection. Our "
+                  "inspection pricing is published in full on the pricing page rather than "
+                  "quoted case by case."},
+            {"q": "Is a bigger area always more expensive?",
+             "a": "Not proportionally. A large patch of surface growth on a non-porous wall "
+                  "can cost less to resolve than a small one that has gone into the "
+                  "framing, because the second needs material removed and rebuilt."},
+            {"q": "Will my insurance pay for it?",
+             "a": "It depends on what caused the water. Policies tend to respond to sudden "
+                  "and accidental damage and tend to exclude damage that built up "
+                  "gradually, and many cap what they pay toward mold specifically. The "
+                  "cause matters more than the mold itself."},
+        ],
+        "body": """
+<h2>What drives the cost</h2>
+<p>Four things, in roughly this order of impact.</p>
+<p><strong>What the mold is growing on.</strong> Growth on a painted masonry wall
+is a cleaning job. The same growth on drywall, insulation or framing is a removal
+and rebuild job, because
+<a href="%(EPA_GUIDE)s" rel="nofollow">the EPA's guidance</a> is that mold
+infiltrates porous material and fills the spaces inside it, so removing it
+completely from a porous surface is difficult and often impossible. Porous
+material comes out rather than being cleaned.</p>
+<p><strong>How far it extends.</strong> What is visible on the surface is rarely
+the full extent. The cost is set by what is behind it, which is why the extent is
+established with a meter and a camera before a price is given rather than after.</p>
+<p><strong>Containment.</strong> Working on mold without sealing the area spreads
+it. The larger the area and the more occupied the building, the more containment,
+negative air and controlled access the job needs, and that is labor and equipment
+rather than materials.</p>
+<p><strong>The rebuild.</strong> Remediation ends with a clean, dry cavity. Making
+the room a room again, drywall, plaster, paint, trim, flooring, is a separate
+cost and frequently the larger half of the total.</p>
+
+<h2>Ranges by job size</h2>
+<p class="pr-note"><strong>Figures pending.</strong> We publish ranges only from
+our own completed job data, not from national averages, because a national
+average for mold remediation is assembled from markets that price nothing like
+Philadelphia and sets an expectation we would then have to walk back. This
+section will carry real ranges by job size once that data is compiled. In the
+meantime, inspection pricing is published in full on our
+<a href="%(PRICING)s">pricing page</a>, and a scope and price for remediation
+follows the inspection.</p>
+
+<h2>What a quote includes</h2>
+<p>A remediation quote worth comparing should separate, as line items, the
+containment and setup, the removal of affected material, the cleaning and
+treatment of what stays, the drying and the equipment time, the disposal, and the
+rebuild. It should also say what the completion standard is: what will be
+measured at the end, and what reading counts as finished.</p>
+<p>If a quote is a single number with no scope attached, there is nothing to hold
+anyone to, and nothing to compare against the next quote.</p>
+
+<h2>Why inspection comes first</h2>
+<p>Mold is the symptom. Water is the cause, and the
+<a href="%(PA_HEALTH)s" rel="nofollow">Pennsylvania Department of Health's mold
+fact sheet</a> makes the same point: the growth comes back unless the moisture
+problem behind it is fixed. Remediating without finding the source buys you a
+clean wall and the same job again next year, at full price.</p>
+<p>That is the reason the inspection is a separate, priced piece of work rather
+than a free sales call. Finding water inside a wall takes equipment and time.
+What it produces is a scope: where the water is coming from, how far the damage
+runs, and what it will take to fix both. See our
+<a href="%(LEAKDETECTION)s">leak detection work</a> for how that is done.</p>
+
+<h2>What makes a job cost more</h2>
+<ul>
+<li><strong>Delay.</strong> Mold can begin growing on wet material within 24 to 48
+hours, so the window between a leak and a remediation job is short. What to do
+inside it is covered in our guide to
+<a href="%(FIRST24)s">the first 24 hours after water damage</a>.</li>
+<li><strong>An occupied building</strong> that has to stay occupied, which means
+more containment and more out-of-hours work.</li>
+<li><strong>Difficult access</strong>, such as a crawl space, a finished basement
+or a third-floor cavity reached through a ceiling.</li>
+<li><strong>A source that is still running.</strong> Nothing dries while water is
+still arriving, and the repair to stop it is its own cost.</li>
+<li><strong>Documentation requirements</strong>, where a sale, a landlord dispute
+or an insurance claim needs the work evidenced to a standard that will hold up.</li>
+</ul>
+<p>If you want this priced properly, the honest first step is a look at the
+property. <a href="%(CONTACT)s">Tell us what you are seeing</a> and we will tell
+you what kind of inspection it needs.</p>
+""",
+    },
+
+    {
+        "slug": "does-insurance-cover-mold.html",
+        "h1": "Does Homeowners Insurance Cover Mold?",
+        "title": "Does Homeowners Insurance Cover Mold? | Philadelphia",
+        "desc": "Policies tend to cover sudden water damage and exclude gradual leaks. "
+                "Where mold sits in that, where the caps are, and what to document.",
+        "crumb": "Does Homeowners Insurance Cover Mold?",
+        "lede": "In general, homeowners policies tend to cover water damage that is sudden "
+                "and accidental, such as a pipe bursting, and tend not to cover damage that "
+                "built up gradually, such as a slow leak left unrepaired. Mold is often "
+                "covered only when it results from something the policy already covers, and "
+                "many policies cap how much they pay toward mold. Coverage varies between "
+                "policies, so the reliable answer is in your own policy documents.",
+        "faqs": [
+            {"q": "Is mold damage covered by homeowners insurance?",
+             "a": "Generally only when the mold results from a cause the policy already "
+                  "covers, such as a sudden burst pipe, and often up to a capped amount. "
+                  "Mold that follows a long-running leak, condensation or deferred "
+                  "maintenance is commonly excluded. Your own policy wording decides it."},
+            {"q": "What is the difference between sudden and gradual damage?",
+             "a": "Sudden damage happens at an identifiable moment, such as a supply line "
+                  "failing. Gradual damage develops over weeks or months, such as a slow "
+                  "leak behind a wall. Insurers generally treat the gradual kind as a "
+                  "maintenance issue rather than an insured event."},
+            {"q": "Does homeowners insurance cover mold after a flood?",
+             "a": "Standard homeowners and renters policies in Pennsylvania do not cover "
+                  "flood damage at all, so mold that follows a flood is generally not "
+                  "covered either. That requires separate flood insurance."},
+            {"q": "Is there usually a limit on mold coverage?",
+             "a": "Very often, yes. Where mold coverage exists it is commonly subject to a "
+                  "separate cap that is much lower than the policy's overall limit, and "
+                  "some insurers offer an endorsement to raise it. Check the figure on your "
+                  "declarations page rather than assuming."},
+            {"q": "What should I photograph for a mold or water claim?",
+             "a": "The component that failed, the water at its greatest extent, each "
+                  "affected room wide and close, and any visible growth, all before cleanup "
+                  "begins. Keep receipts for emergency drying, because policies generally "
+                  "expect you to limit further damage."},
+        ],
+        "body": """
+<p class="pr-note"><strong>This is general information, not insurance advice.</strong>
+Policies differ, and nothing here tells you what your policy covers. Your
+declarations page and policy wording are the authority, and your insurer or the
+Pennsylvania Insurance Department can confirm how yours reads.</p>
+
+<h2>Sudden and accidental versus gradual</h2>
+<p>Almost every argument about a water or mold claim comes down to this
+distinction, and it is worth understanding before you make the call.</p>
+<p>A sudden and accidental event has a moment attached to it. A supply line lets
+go, a water heater fails, a washing machine hose splits. Gradual damage has no
+moment, only a duration: a slow leak behind a wall, a failed seal that has been
+weeping for a season, condensation in a cavity that has never been ventilated
+properly.</p>
+<p>Insurers generally treat the second category as maintenance rather than an
+insured loss. State regulators describe the line the same way:
+<a href="%(TDI_MOLD)s" rel="nofollow">the Texas Department of Insurance</a> notes
+that most home policies do not cover water damage from gradual leaks or seepage,
+and that this extends to the resulting mold. The
+<a href="%(NAIC_HOME)s" rel="nofollow">NAIC's consumer guidance</a> draws the
+same distinction, with damage from a home's plumbing typically covered and
+ground water, runoff and snow melt typically not.</p>
+<p>The practical consequence is that how quickly you noticed and acted matters.
+A leak reported and dried in a day reads very differently from the same leak
+found when the ceiling stains.</p>
+
+<h2>Where mold sits in a policy</h2>
+<p>Mold is rarely a covered peril in its own right. It is usually treated as a
+consequence, which means the question an adjuster asks is not whether mold is
+covered but what caused the water that caused the mold. If that cause is covered,
+the mold may follow it into the claim. If the cause is excluded, the mold is
+excluded with it.</p>
+<p>Pennsylvania's own homeowners guidance reflects this: the Pennsylvania
+Insurance Department's homeowners material lists mold, fungus and wet rot among
+the perils excluded under the standard comprehensive form, alongside wear and
+tear. Its
+<a href="%(PA_INS)s" rel="nofollow">natural disaster insurance guide</a> is worth
+reading before you need it rather than after.</p>
+<p>Flood is its own category and a common surprise. The
+<a href="%(PA_FLOOD)s" rel="nofollow">Pennsylvania Insurance Department</a> is
+explicit that standard homeowners and renters policies do not cover damage
+resulting from a flood, and that seepage and sewer backup are not covered unless
+directly caused by flood. Mold that follows a flood sits behind the same wall.</p>
+
+<h2>Mold limits and caps</h2>
+<p>Where mold coverage does exist, it is frequently capped separately and well
+below the policy's overall dwelling limit. Industry and regulator sources
+describe caps commonly in the low thousands per occurrence, varying considerably
+by carrier and by state. Many insurers also sell an endorsement that raises the
+cap or broadens what it covers, including testing and removal, and the
+<a href="%(NAIC_HOME)s" rel="nofollow">NAIC</a> notes that such endorsements are
+generally available to buy.</p>
+<p>Two numbers decide whether a claim is worth making: your deductible and your
+mold cap. If the likely cost of the work sits between them, a claim may cost you
+more in future premium than it returns. That is an arithmetic question you can
+answer before you call, and your declarations page carries both figures.</p>
+
+<h2>Documentation that helps a claim</h2>
+<p>Adjusters are deciding cause, extent and timing. Give them all three.</p>
+<ul>
+<li><strong>The failed component</strong>, photographed in place before it is
+removed or replaced.</li>
+<li><strong>The water at its worst</strong>, with something in frame that shows
+depth, such as a door frame or a baseboard.</li>
+<li><strong>Every affected room</strong>, wide and then close, before cleanup
+begins.</li>
+<li><strong>Dated evidence.</strong> Phone photographs carry timestamps, which is
+precisely what establishes that you acted promptly.</li>
+<li><strong>Receipts for emergency drying</strong>, because policies generally
+expect you to take reasonable steps to prevent further damage, and that spending
+is often recoverable.</li>
+<li><strong>An independent assessment</strong> where the cause is contested. A
+written moisture survey saying where the water came from is a different kind of
+evidence from an opinion offered on the phone.</li>
+</ul>
+
+<h2>Questions to ask your insurer</h2>
+<ul>
+<li>Does my policy cover mold remediation, and under what circumstances?</li>
+<li>What is the mold limit per occurrence, and is it separate from the dwelling
+limit?</li>
+<li>Is an endorsement available to raise it, and what does it cost?</li>
+<li>Does the policy cover the cost of finding the leak, or only repairing the
+damage it caused?</li>
+<li>Is there a time limit for reporting water damage after I discover it?</li>
+<li>Will making this claim affect my renewal or my premium?</li>
+</ul>
+<p>Ask those before there is a claim open, not during one, and write down who
+answered.</p>
+
+<h2>What we can and cannot do</h2>
+<p>We are not an insurance company and we do not handle claims. What we produce
+is the evidence a claim turns on: where the water came in, how long it has
+plausibly been there, how far it has traveled, and what the building needs. If
+you are inside the first day of a water event, the sequence that protects both
+the property and the claim is in our guide to
+<a href="%(FIRST24)s">the first 24 hours after water damage</a>.</p>
+<p>If mold is already showing, read about
+<a href="%(MOLDREM)s">how we handle mold remediation</a>, or
+<a href="%(CONTACT)s">send us what you are looking at</a>.</p>
+""",
+    },
+]
+
+
+def guide_links(depth=0):
+    """Every link a guide body can use, so the paths stay in one place."""
+    return {
+        "EPA_DRY": EPA_DRY, "EPA_GUIDE": EPA_GUIDE, "EPA_MILDEW": EPA_MILDEW,
+        "CDC_MOLD": CDC_MOLD, "CDC_FIX": CDC_FIX,
+        "FEMA_CLEAN": FEMA_CLEAN, "FEMA_MOLD": FEMA_MOLD,
+        "PA_INS": PA_INS, "PA_FLOOD": PA_FLOOD, "PA_HEALTH": PA_HEALTH,
+        "NAIC_HOME": NAIC_HOME, "TDI_MOLD": TDI_MOLD,
+        "CONTACT": rel(depth, "contact-us.html"),
+        "PRICING": rel(depth, "pricing.html"),
+        "RESOURCES": rel(depth, "resources.html"),
+        "FIRST24": rel(depth, "water-damage-first-24-hours.html"),
+        "INSURANCE": rel(depth, "does-insurance-cover-mold.html"),
+        "COST": rel(depth, "mold-remediation-cost-philadelphia.html"),
+        "WATERDAMAGE": rel(depth, "services/water-damage.html"),
+        "MOLDREM": rel(depth, "services/mold-remediation.html"),
+        "LEAKDETECTION": rel(depth, "services/leak-detection.html"),
+    }
+
+
+def article_schema(g):
+    return {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "%s/%s#article" % (SITE["url"], g["slug"]),
+        "headline": g["h1"],
+        "description": g["desc"],
+        "inLanguage": "en-US",
+        "datePublished": "2026-12-28",
+        "dateModified": BUILD_DATE,
+        "mainEntityOfPage": "%s/%s" % (SITE["url"], g["slug"]),
+        "author": {"@type": "Organization", "name": SITE["name"], "url": SITE["url"]},
+        "publisher": {"@id": SITE["url"] + "/#business"},
+    }
+
+
+def howto_schema(g):
+    h = g["howto"]
+    return {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": h["name"],
+        "description": g["lede"],
+        "totalTime": "PT24H",
+        "step": [
+            {"@type": "HowToStep", "position": i + 1, "name": n, "text": t,
+             "url": "%s/%s#step-%d" % (SITE["url"], g["slug"], i + 1)}
+            for i, (n, t) in enumerate(h["steps"])
+        ],
+    }
+
+
+def guide_faq_html(g):
+    """Plain visible markup. The accordion needs JavaScript to open, and these
+    pages have to read with it switched off, which is also what keeps the FAQ
+    schema and the visible wording identical."""
+    out = ""
+    for f in g["faqs"]:
+        out += ('<div class="gq">\n<h3>%s</h3>\n<p>%s</p>\n</div>\n'
+                % (html.escape(f["q"]), html.escape(f["a"])))
+    return out
+
+
+def guide_steps_html(g):
+    if not g.get("howto"):
+        return ""
+    rows = ""
+    for i, (n, t) in enumerate(g["howto"]["steps"]):
+        rows += ('<li id="step-%d"><strong>%s.</strong> %s</li>\n'
+                 % (i + 1, html.escape(n), html.escape(t)))
+    return ('<div class="gsteps">\n<p class="gsteps-h">%s, in order</p>\n<ol>\n%s</ol>\n</div>\n'
+            % (html.escape(g["h1"]), rows))
+
+
+def build_guide(g):
+    L = guide_links(0)
+    body_html = g["body"] % L
+
+    others = [o for o in GUIDES if o["slug"] != g["slug"] and not o.get("noindex")]
+    more = "".join(
+        '<a class="gmore-i" href="%s"><b>%s</b><span>%s</span></a>'
+        % (rel(0, o["slug"]), html.escape(o["h1"]), html.escape(o["desc"]))
+        for o in others)
+
+    body = f"""<section class="panel panel-auto paper">
+  <div class="inner" style="max-width:760px">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="{L['RESOURCES']}">Resources</a> &rsaquo; <span>{html.escape(g['crumb'])}</span>
+    </nav>
+    <p class="kicker">Guide</p>
+    <h1 class="d2" style="margin-bottom:16px">{html.escape(g['h1'])}</h1>
+    <p class="t1">{html.escape(g['lede'])}</p>
+    <p class="legal-dates">Last updated {GUIDE_UPDATED} &middot; Written by the
+      {html.escape(SITE['name'])} team</p>
+    <div class="row" style="margin-top:22px">
+      <a class="b" href="tel:{SITE['tel_href']}">{icon('phone')} {SITE['tel']}</a>
+      <a class="b b-line" href="{L['CONTACT']}">Email An Expert</a>
+    </div>
+  </div>
+</section>
+
+<section class="panel panel-auto">
+  <div class="inner legal" style="max-width:760px">
+{guide_steps_html(g)}{body_html}
+    <h2>Questions people ask</h2>
+{guide_faq_html(g)}
+  </div>
+</section>
+
+<section class="panel panel-auto paper">
+  <div class="inner" style="max-width:760px">
+    <p class="kicker">Keep reading</p>
+    <div class="gmore">{more}</div>
+  </div>
+</section>
+"""
+
+    ld = [LOCAL_BUSINESS,
+          article_schema(g),
+          faq_schema(g["faqs"]),
+          crumb_schema([("Home", ""), ("Resources", "resources.html"),
+                        (g["crumb"], g["slug"])])]
+    if g.get("howto"):
+        ld.insert(2, howto_schema(g))
+
+    if g.get("noindex"):
+        NOINDEX.add(g["slug"])
+
+    write(g["slug"], g["title"], g["desc"], body, depth=0, active="resources", jsonld=ld)
+
+
+def guides_home():
+    """The homepage link into Resources. The QA checklist wants every new
+    page reachable by clicking from the homepage, and a nav link alone is
+    weaker than a link in context."""
+    live = [g for g in GUIDES if not g.get("noindex")]
+    cards = "".join(
+        '<a class="gmore-i" href="%s"><b>%s</b><span>%s</span></a>'
+        % (rel(0, g["slug"]), html.escape(g["h1"]), html.escape(g["desc"]))
+        for g in live)
+    return cards
+
+
+def build_resources():
+    L = guide_links(0)
+    live = [g for g in GUIDES if not g.get("noindex")]
+    items = "".join(
+        '<a class="gmore-i" href="%s"><b>%s</b><span>%s</span></a>'
+        % (rel(0, g["slug"]), html.escape(g["h1"]), html.escape(g["desc"]))
+        for g in live)
+
+    body = f"""<section class="panel panel-auto paper">
+  <div class="inner" style="max-width:760px">
+    <p class="kicker">Resources</p>
+    <h1 class="d2" style="margin-bottom:16px">Guides to water, damp and mold</h1>
+    <p class="t1">Plain answers to the questions we get asked most, written from the
+      work rather than from a keyword list. Every factual claim on these pages carries
+      a link to the EPA, the CDC, FEMA or a state regulator so you can check it
+      yourself.</p>
+  </div>
+</section>
+
+<section class="panel panel-auto">
+  <div class="inner" style="max-width:760px">
+    <div class="gmore">{items}</div>
+    <p class="legal" style="margin-top:34px">Looking for what something costs? Our
+      inspection pricing is published in full on the
+      <a href="{L['PRICING']}">pricing page</a>. If you would rather just describe
+      what you are seeing, <a href="{L['CONTACT']}">send it over</a> and someone who
+      does this work will come back to you.</p>
+  </div>
+</section>
+"""
+    write("resources.html", "Guides & Resources | Moisture Master Pros",
+          "Plain, sourced guides on water damage, mold and insurance from the "
+          "Moisture Master Pros team, serving Greater Philadelphia and Northern Delaware.",
+          body, depth=0, active="resources",
+          jsonld=[LOCAL_BUSINESS,
+                  crumb_schema([("Home", ""), ("Resources", "resources.html")]),
+                  {"@context": "https://schema.org", "@type": "CollectionPage",
+                   "name": "Guides & Resources",
+                   "url": SITE["url"] + "/resources.html",
+                   "mainEntity": {
+                       "@type": "ItemList",
+                       "itemListElement": [
+                           {"@type": "ListItem", "position": i + 1, "name": g["h1"],
+                            "url": "%s/%s" % (SITE["url"], g["slug"])}
+                           for i, g in enumerate(live)]}}])
+
+
+
 def main():
     PAGE_META = {
         "index.html": ("Leak Detection & Mold Remediation, Philadelphia | MMP",
@@ -1627,6 +2277,11 @@ def main():
 
     for s in SERVICES:
         build_service(s)
+
+    # Informational guides and the Resources index that lists them.
+    build_resources()
+    for g in GUIDES:
+        build_guide(g)
 
     # Each case gets its own page. "others" is the three that follow it
     # alphabetically, wrapping round, so every case points at three more and
