@@ -23,7 +23,7 @@ OUT = ROOT
 LEAD_ENDPOINT = "/api/lead"
 LEAD_CC = "info@moisturemasterpros.com"
 
-ASSET_V = "178"   # bump to bust the CSS/JS cache after a change
+ASSET_V = "179"   # bump to bust the CSS/JS cache after a change
 
 # Josh's directive of 16 December 2026, relayed by Quennie. The pixel id
 # from the conversions tab of MMP's ChatGPT Ads Manager. It is public by

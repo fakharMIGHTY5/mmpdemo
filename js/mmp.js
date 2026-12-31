@@ -315,7 +315,7 @@
      in here once MMP confirms it. Everything downstream (hero
      gate, booking funnel, contact form) reads this one source.
      ========================================================= */
-  /* Exactly the 126 ZIP codes MMP confirmed, not prefix ranges. A ZIP is
+  /* Exactly the 128 ZIP codes MMP confirmed, not prefix ranges. A ZIP is
      either on this list or it is not covered; there is no guessing at the
      edges of a county. Add or remove codes here and every gate on the site
      follows, because they all read this one table.
@@ -324,12 +324,18 @@
      inspection bookings fell by about two a day. His list did not include
      the northern Delaware codes, so those are kept rather than dropped:
      the site says Northern Delaware in the footer, the hero and the
-     schema, and removing them is a copy change nobody asked for. */
+     schema, and removing them is a copy change nobody asked for.
+
+     19134 added on 31 December 2026 at Quennie's request. It is a
+     Philadelphia code, Kensington and Port Richmond, and it was simply
+     missing from Josh's November list. Note that the list already held 127
+     rather than the 126 that paragraph records, so the count above is the
+     one to trust. */
   var AREA = [
     { name: 'Philadelphia', zips:
       '19102 19103 19104 19106 19107 19114 19118 19119 19122 19123 19125 ' +
-      '19127 19128 19129 19130 19131 19137 19144 19145 19146 19147 19148 ' +
-      '19151 19154 ' },
+      '19127 19128 19129 19130 19131 19134 19137 19144 19145 19146 19147 ' +
+      '19148 19151 19154 ' },
     { name: 'the Philadelphia suburbs', zips:
       '18041 18054 18070 18073 18074 18076 18901 18902 18914 18915 18925 ' +
       '19007 ' +
